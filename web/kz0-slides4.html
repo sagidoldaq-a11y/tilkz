@@ -281,7 +281,8 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
 .room{background:#FFFDF6;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding-top:20px}
 .room.yard{background:#DDF3D8}
 .rn{position:absolute;top:6px;left:12px;font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.who{font-size:44px;background:none;border:3px solid transparent;border-radius:16px;padding:2px 8px;line-height:1.1}
+.who{background:#fff;border:3px solid var(--line);border-radius:16px;padding:4px 12px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:120px}
+.who .we{font-size:40px}.who b{font-family:var(--display);font-size:20px}.who i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
 .who:hover,.who.on{border-color:var(--gold);background:#FFF3D4}
 .mimecard{width:420px;height:300px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:6px solid var(--gold);text-align:center;padding:20px}
 .mimecard .e{font-size:110px;line-height:1}
@@ -467,18 +468,19 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
   <div class="tag"><span class="dot"></span>Сөйлеу · отбасы</div>
   <h2>Біздің үйде қазір не болып жатыр?</h2>
   <div class="house" id="house">
-    <div class="room"><span class="rn">Ас үй</span><button class="who" data-s="Анам ас үйде шай ішіп отыр.">👩🍵</button></div>
-    <div class="room"><span class="rn">Қонақ бөлме</span><button class="who" data-s="Әкем газет оқып отыр.">👨📰</button><button class="who" data-s="Әпкем музыка тыңдап отыр.">👩‍🦰🎧</button></div>
-    <div class="room"><span class="rn">Жатын бөлме</span><button class="who" data-s="Әжем ұйықтап жатыр.">👵💤</button></div>
-    <div class="room"><span class="rn">Дәліз</span><button class="who" data-s="Ағам телефонмен сөйлеп тұр.">🧑📱</button></div>
-    <div class="room yard"><span class="rn">Аула</span><button class="who" data-s="Інім доп ойнап жүр.">👦⚽</button><button class="who" data-s="Достарым жүгіріп жүр.">🏃🏃</button></div>
-    <div class="room"><span class="rn">Менің бөлмем</span><button class="who" data-s="Мен сурет салып отырмын.">🧒🎨</button></div>
+    <div class="room"><span class="rn">Ас үй</span><button class="who" data-s="Анам ас үйде шай ішіп отыр."><span class="we">👩‍🍳🍵</span><b>Анам</b><i>пьёт чай</i></button></div>
+    <div class="room"><span class="rn">Қонақ бөлме</span><button class="who" data-s="Әкем газет оқып отыр."><span class="we">👨📰</span><b>Әкем</b><i>читает газету</i></button><button class="who" data-s="Інім телефон ойнап отыр."><span class="we">👦📱</span><b>Інім</b><i>играет в телефон</i></button></div>
+    <div class="room"><span class="rn">Жатын бөлме</span><button class="who" data-s="Әжем ұйықтап жатыр."><span class="we">👵😴</span><b>Әжем</b><i>спит</i></button><button class="who" data-s="Әпкем музыка тыңдап отыр."><span class="we">👧🎧</span><b>Әпкем</b><i>слушает музыку</i></button></div>
+    <div class="room"><span class="rn">Дәліз</span><button class="who" data-s="Ағам телефонмен сөйлесіп тұр."><span class="we">🧑☎️</span><b>Ағам</b><i>разговаривает по телефону</i></button></div>
+    <div class="room yard"><span class="rn">Аула</span><button class="who" data-s="Достарым доп ойнап жүр."><span class="we">🏃⚽</span><b>Достарым</b><i>играют в мяч</i></button></div>
+    <div class="room"><span class="rn">Менің бөлмем</span><button class="who" data-s="Мен сурет салып отырмын."><span class="we">🧒🎨</span><b>Мен</b><i>рисую</i></button></div>
   </div>
   <div class="out" id="houseOut" style="font-size:38px;min-height:84px">Адамды бас — алдымен өзің айт!</div>
   <div class="notes">
     <h4>Мақсаты (5 мин)</h4>
     <p>Нақ осы шақ + 1-сабақтағы тәуелдік (анам, әкем, інім) + 2-сабақтағы сөздер (достарым). Оқушы әр адам туралы бір сөйлем айтады, сосын басып, тексереді.</p>
     <ul><li>Сұрақ үлгісі: «Әжең не істеп жатыр?» — «Әжем ұйықтап жатыр.»</li>
+    <li>Назар аударыңыз: телефонмен <b>сөйлесу</b> (сөйлес+іп тұр), себебі екі адам сөйлеседі. «Сөйлеу» — жалпы «говорить» (Мұғалім сөйлеп тұр). Телефон <b>ойнау</b> — ойын ойнау (Інім телефон ойнап отыр).</li>
     <li>Соңында өз үйі туралы: «Қазір сенің анаң не істеп жатыр?»</li></ul>
   </div>
 </section>
@@ -658,7 +660,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.
   document.querySelectorAll('#house .who').forEach(w=>w.onclick=()=>{document.querySelectorAll('#house .who').forEach(x=>x.classList.toggle('on',x===w));ho.textContent=w.dataset.s;});
 
   /* 5) пантомима */
-  const MIME=[['📖','кітап оқып отыр'],['✍️','хат жазып отыр'],['⚽','доп ойнап жүр'],['🍵','шай ішіп отыр'],['😴','ұйықтап жатыр'],['🏃','жүгіріп жүр'],['📱','телефонмен сөйлеп тұр'],['🎧','музыка тыңдап отыр'],['🎨','сурет салып отыр'],['🤲','анасына көмектесіп жүр']];
+  const MIME=[['📖','кітап оқып отыр'],['✍️','хат жазып отыр'],['⚽','доп ойнап жүр'],['🍵','шай ішіп отыр'],['😴','ұйықтап жатыр'],['🏃','жүгіріп жүр'],['☎️','телефонмен сөйлесіп тұр'],['📱','телефон ойнап отыр'],['🎧','музыка тыңдап отыр'],['🎨','сурет салып отыр'],['🤲','анасына көмектесіп жүр']];
   let deck=[],mint=null,ml=30;const mc=document.getElementById('mime'),mt=document.getElementById('mT');
   document.getElementById('mDraw').onclick=()=>{if(!deck.length)deck=[...MIME].sort(()=>Math.random()-.5);const [e,t]=deck.pop();
     mc.classList.remove('flip');void mc.offsetWidth;mc.classList.add('flip');mc.innerHTML=`<span class="e">${e}</span><b>${t}</b>`;
