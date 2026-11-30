@@ -115,8 +115,20 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         </div>
       </div>
     </li>
-    <li class="lesson soon" aria-disabled="true">
+    <li class="lesson">
       <div class="num" aria-hidden="true">4</div>
+      <div>
+        <h2>Что ты сейчас делаешь? <span lang="kk">· Қазір не істеп жатырсың?</span><span class="done" id="done4" hidden>✓ <span id="score4"></span></span></h2>
+        <p>Настоящее время глагола: оқып отырмын, ойнап жүрміз, ұйықтап жатыр. Новые игры: найди пару, молния на скорость, впиши окончание сам.</p>
+        <div class="tags" lang="kk"><span>оқу · жазу · ойнау</span><span>отыр · тұр · жатыр · жүр</span><span>нақ осы шақ</span></div>
+        <div class="acts">
+          <a class="btn primary" href="4/">Домашнее задание</a>
+          <a class="btn" href="4/slides/">Презентация урока</a>
+        </div>
+      </div>
+    </li>
+    <li class="lesson soon" aria-disabled="true">
+      <div class="num" aria-hidden="true">5</div>
       <div>
         <h2>Следующий урок</h2>
         <p>Появится здесь после занятия.</p>
@@ -128,7 +140,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 <script>
 try{
   const s=JSON.parse(localStorage.getItem("kz0-progress")||"null");
-  [0,1,2,3].forEach(n=>{ const best=s?(s["hw"+n]||0):0;
+  [0,1,2,3,4].forEach(n=>{ const best=s?(s["hw"+n]||0):0;
     if(best>0){document.getElementById("done"+n).hidden=false;document.getElementById("score"+n).textContent="лучший результат: "+best;} });
 }catch(e){}
 </script>

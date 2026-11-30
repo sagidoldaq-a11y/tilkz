@@ -111,6 +111,22 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .mistakes div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
 .mistakes b{color:var(--ok)}
 .streak{display:inline-block;background:var(--gold-soft);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mbtn{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:17px;font-weight:700;padding:8px 10px;transition:transform .15s}
+.mbtn.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.mbtn.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mbtn.shake{transform:translateX(4px)}
+.gap{color:var(--accent);border-bottom:3px solid var(--accent);padding:0 6px}
+#ti{font-size:22px;text-align:center;margin-top:8px}
+#ti.ok{border-color:var(--ok);background:var(--ok-soft)}#ti.bad{border-color:var(--bad);background:var(--bad-soft)}
+.kzkeys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.kzkeys .tile{min-width:44px;min-height:44px;font-size:20px}
+.bolt{font-size:56px;text-align:center;line-height:1;margin-top:6px}
+.tbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .1s linear}
+.opt.tf{text-align:center;font-size:20px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
@@ -217,6 +233,9 @@ function taskScreen(){
   if(r.type==="pick") return pickTask(head,r,it);
   if(r.type==="letters") return lettersTask(head,it);
   if(r.type==="words") return wordsTask(head,it);
+  if(r.type==="match") return matchTask(head,r,it);
+  if(r.type==="type") return typeTask(head,r,it);
+  if(r.type==="tf") return tfTask(head,r,it);
 }
 function pickTask(head,r,it){
   const opts=shuffle(it.o);
@@ -271,6 +290,60 @@ function wireBuild(src,built,need,getStr,target,it,sep){
   paint();
 }
 
+
+/* ---------- жаңа ойын түрлері: сәйкестендіру, жазу, найзағай ---------- */
+function matchTask(head,r,it){
+  const L=it.pairs.map((p,i)=>({t:p[0],i})), Rr=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
+  let selL=null, done=0, miss=0;
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Нажми слово слева, потом его пару справа")}</div>
+   <div class="match"><div class="mcol" lang="kk">${shuffle(L).map(x=>`<button class="mbtn" type="button" data-s="l" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="mcol">${Rr.map(x=>`<button class="mbtn" type="button" data-s="r" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
+  app.querySelectorAll(".mbtn").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("ok")) return;
+    if(b.dataset.s==="l"){ app.querySelectorAll('.mbtn[data-s="l"]').forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); selL=b; return; }
+    if(!selL){ b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); return; }
+    if(selL.dataset.i===b.dataset.i){ selL.classList.remove("sel"); selL.classList.add("ok"); b.classList.add("ok"); selL.disabled=b.disabled=true; selL=null; done++;
+      if(done===it.pairs.length){ tries=miss?1:0; setTimeout(()=>answer(true,it),250); } }
+    else { miss++; wrongs.push(selL.textContent+" → "+b.textContent); b.classList.add("bad"); selL.classList.add("bad"); const s1=selL; setTimeout(()=>{b.classList.remove("bad");s1.classList.remove("bad");},500); }
+  });
+}
+const KZ_KEYS=["ә","і","ң","ғ","ү","ұ","қ","ө","һ"];
+function typeTask(head,r,it){
+  app.innerHTML=`${head}${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}
+   <div class="prompt" lang="kk">${esc(it.p).replace("…",'<span class="gap">…</span>')}</div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <input type="text" id="ti" lang="kk" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(r.ph||"окончание")}">
+   <div class="kzkeys">${KZ_KEYS.map(k=>`<button class="tile" type="button" data-k="${k}">${k}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in"><button class="btn primary block" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  const ti=document.getElementById("ti"), chk=document.getElementById("chk");
+  const norm=v=>v.trim().toLowerCase().replace(/^[-–—]+/,"").replace(/\s+/g," ");
+  const upd=()=>{chk.disabled=!norm(ti.value);}; ti.oninput=upd;
+  app.querySelectorAll(".kzkeys .tile").forEach(k=>k.onclick=()=>{ti.value+=k.dataset.k; ti.focus(); upd();});
+  const go=()=>{ if(chk.disabled) return; const v=norm(ti.value), ok=(it.acc||[it.a]).map(norm).includes(v);
+    if(ok){ ti.classList.add("ok"); ti.disabled=true; chk.disabled=true; answer(true,it,null,it.full); }
+    else { tries++; wrongs.push(v); ti.classList.add("bad");
+      if(tries>=2){ ti.disabled=true; chk.disabled=true; answer(false,it,v,it.full); }
+      else softWrong(()=>{ti.classList.remove("bad"); ti.value=""; upd(); ti.focus();}); } };
+  chk.onclick=go; ti.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});
+  setTimeout(()=>ti.focus(),50);
+}
+let speedBonus=0, tfTimer=null;
+function tfTask(head,r,it){
+  const T=r.secs||6; let left=T*10;
+  app.innerHTML=`${head}<div class="bolt" aria-hidden="true">⚡</div>
+   <div class="prompt" lang="kk">${esc(it.p)}</div>${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <div class="tbar"><i id="tb"></i></div><div class="hint" id="tl">Ответь за ${T} секунд — получишь <b>+3</b> за скорость!</div>
+   <div class="opts two"><button class="opt tf ok" type="button" data-v="Дұрыс">✓ Дұрыс</button><button class="opt tf no" type="button" data-v="Қате">✗ Қате</button></div>`;
+  const tb=document.getElementById("tb");
+  clearInterval(tfTimer); tfTimer=setInterval(()=>{left--; tb.style.width=Math.max(0,left/(T*10)*100)+"%"; if(left<=0){clearInterval(tfTimer); document.getElementById("tl").textContent="Время вышло — бонуса нет, но ответить ещё можно.";}},100);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    clearInterval(tfTimer); app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.v===it.a)x.classList.add("right");});
+    const ok=b.dataset.v===it.a; if(!ok){ b.classList.add("wrong"); wrongs.push(b.dataset.v); tries=2; }
+    speedBonus=(ok&&left>0)?3:0;
+    answer(ok,it,null,it.a+(it.fix?" · "+it.fix:""));
+  });
+}
+
 /* ---------- scoring ---------- */
 const PRAISE=["Дұрыс!","Жарайсың!","Керемет!","Тамаша!","Өте жақсы!","Міне, солай!"];
 function softWrong(after){
@@ -287,6 +360,7 @@ function answer(ok,it,given,target){
     if(S.streak>0 && S.streak%3===0){bonus=5;}
     S.best=Math.max(S.best,S.streak);
   } else S.streak=0;
+  const sp=speedBonus; speedBonus=0; if(ok&&!S.inRetry) bonus+=sp;
   S.pts+=gain+bonus;
   if(firstTime){ S.log.push({k:key,first:ok&&tries===0,ok});
     const {r}=current(); S.dirty[it.id]={item_id:it.id, skill:it.skill||r.skill, level:1, tries:wrongs.slice(), status:ok?"ok":"revealed", first_correct:ok&&tries===0}; }
@@ -295,7 +369,7 @@ function answer(ok,it,given,target){
   save(); paintTop(); flush();
   const ans=target||it.a, ru=it.pic&&PIC_RU[it.a]?` — ${PIC_RU[it.a]}`:"";
   if(ok){
-    showSheet("ok",pick(PRAISE)+(bonus?" 🔥":""),`<span class="pts">+${gain}</span>${bonus?` и <span class="pts">+${bonus}</span> за серию из ${S.streak}!`:""} <span lang="kk">${esc(Array.isArray(ans)?ans.join(" "):ans)}</span>${esc(ru)}`,"Дальше",next);
+    showSheet("ok",pick(PRAISE)+(bonus?" 🔥":""),`<span class="pts">+${gain}</span>${bonus?` и <span class="pts">+${bonus}</span> бонус${sp?" ⚡ за скорость":""}${(S.streak>0&&S.streak%3===0)?` 🔥 серия ${S.streak}`:""}!`:""} <span lang="kk">${esc(Array.isArray(ans)?ans.join(" "):ans)}</span>${esc(ru)}`,"Дальше",next);
   } else {
     showSheet("bad","Ничего страшного!",`Правильно: <b lang="kk">${esc(Array.isArray(ans)?ans.join(" "):ans)}</b>${esc(ru)}.${S.inRetry?" Запомни этот ответ!":" Это задание вернётся в конце, и ты его победишь."}`,"Дальше",next);
   }
@@ -350,7 +424,7 @@ function resultScreen(){
   else {emoji="🌱";title=`Рахмет за старание${nm?", "+nm:""}!`;
     msg=`Казахский язык для тебя новый, и ошибаться сейчас нормально: так растёт мозг. Ты дошёл(ла) до конца и исправил(а) ошибки, это главное. Пройди задание ещё раз завтра: увидишь, насколько станет легче!`;}
   S.bestScore=Math.max(S.bestScore||0,S.pts); if(!S.finDone){S.finDirty=true; S.finDone=true;} save(); flush().then(paintSaved);
-  const miss=S.retry.map(k=>{const [ri,qi]=k.split(":").map(Number); const it=ROUNDS[ri].items[qi]; const a=Array.isArray(it.a)?it.a.join(" "):it.a; const q=it.p?it.p.replace(/ → \?$/,""):(PIC_RU[it.a]||it.pic); return `<div>${esc(q)} → <b lang="kk">${esc(a)}</b></div>`;}).join("");
+  const miss=S.retry.map(k=>{const [ri,qi]=k.split(":").map(Number); const it=ROUNDS[ri].items[qi]; const a=it.pairs?it.pairs.map(p=>p[0]+" — "+p[1]).join(", "):(it.full||(Array.isArray(it.a)?it.a.join(" "):it.a)+(it.fix?" · "+it.fix:"")); const q=it.pairs?"Пары":it.p?it.p.replace(/ → \?$/,""):(PIC_RU[it.a]||it.pic); return `<div>${esc(q)} → <b lang="kk">${esc(a)}</b></div>`;}).join("");
   const report=`Домашнее задание · Урок ${M.n} «${M.ru}»\nУченик: ${S.name||"—"}\nС первой попытки: ${S.first}/${TOTAL} (${pct}%)\nОчки: ${S.pts}\nЛучшая серия: ${S.best}\nОшибки: ${S.retry.length}\n${M.about.label}: ${S.about.trim()||"—"}`;
   app.innerHTML=`<div class="big" aria-hidden="true">${emoji}</div>
   <h1 class="center" lang="kk">${title}</h1>

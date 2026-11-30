@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="kk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 4. Что ты сейчас делаешь? — презентация | Қазақша. Старт</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Layout idea: 16:9 stage scaled to window; every rule slide = left: rule card, right: live examples; teacher drawer on the right */
+  --bg:#E9F2FA;--paper:#FFFFFF;--ink:#15304A;--muted:#5B7189;--blue:#1A86C7;--gold:#F0B12B;--mint:#23A47C;--coral:#E0603F;--line:#CFE0EE;
+  --back:#1A86C7;--front:#C2477A;
+  --display:"Rubik","Segoe UI",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0F2236;font-family:var(--body);color:var(--ink);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+#viewport{position:fixed;inset:0 0 56px 0}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.slide{position:absolute;inset:0;padding:44px 60px 40px;display:none;flex-direction:column;gap:18px}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.tag .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.slide h2{font-size:42px;line-height:1.1}
+.sub{font-size:21px;color:var(--muted);margin:0}
+.row{display:flex;gap:22px}
+.grow{flex:1;min-width:0}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.frame{background:#FFF7E3;border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:21px;line-height:1.45}
+.frame b{color:var(--coral)}
+.btn{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 18px;font-weight:800;font-size:17px}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.solid{background:var(--blue);color:#fff}
+.hidden{display:none !important}
+.lvl{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;color:#fff;font-family:var(--display);letter-spacing:.03em}
+.l1{background:var(--mint)}.l2{background:var(--gold);color:var(--ink)}.l3{background:var(--coral)}
+.bk{color:var(--back);font-weight:800}.fr{color:var(--front);font-weight:800}
+.suf{background:#FFF0C2;border-radius:6px;padding:0 4px;font-weight:800;color:var(--coral)}
+.suf2{background:#DDF3EA;border-radius:6px;padding:0 4px;font-weight:800;color:var(--mint)}
+
+/* title */
+.title-wrap{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.title-wrap h1{font-size:80px;line-height:1;margin-top:12px}
+.title-wrap h1 span{color:var(--blue)}
+.plan{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.plan span{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.photo{width:100%;border-radius:22px;border:3px solid var(--ink);display:block;object-fit:cover}
+
+/* warmup */
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flip{background:var(--blue);color:#fff;border:none;border-radius:16px;min-height:120px;padding:14px;font-family:var(--display);font-weight:600;font-size:24px;display:grid;place-items:center;text-align:center}
+.flip .a{display:none;font-size:20px;color:var(--mint);margin-top:6px}
+.flip.open{background:var(--paper);color:var(--ink);border:3px solid var(--blue)}
+.flip.open .a{display:block}
+
+/* words */
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wcard{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.wcard .e{font-size:54px;line-height:1.1}
+.wcard .k{font-family:var(--display);font-size:26px;font-weight:700}
+.wcard .r{font-size:16px;color:var(--muted);min-height:22px;visibility:hidden}
+.wcard.show .r{visibility:visible}
+.wcard .lvl{font-size:12px;padding:2px 10px}
+
+/* phrases */
+.ph{display:flex;flex-direction:column;gap:12px}
+.ph button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;text-align:left}
+.ph .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.ph .k{font-family:var(--display);font-size:29px;font-weight:600}
+.ph .r{margin-left:auto;font-size:19px;color:var(--muted);visibility:hidden}
+.ph button.show .r{visibility:visible}
+
+/* rule tables */
+.rt{border-collapse:separate;border-spacing:0;font-size:22px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.rt th,.rt td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{background:#F1F6FB;font-family:var(--display);font-size:18px;color:var(--muted);font-weight:600}
+.rt tr:last-child td{border-bottom:none}
+.rt td.c{font-weight:800}
+.rt .ex{font-size:19px;color:var(--muted)}
+.vowels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vbox{border-radius:18px;padding:16px 20px;color:#fff}
+.vbox.b{background:var(--back)}.vbox.f{background:var(--front)}
+.vbox h3{font-size:24px;margin-bottom:6px}
+.vbox .v{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:.12em}
+.vbox p{margin:6px 0 0;font-size:20px}
+.no{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.no .card{display:flex;flex-direction:column;gap:6px}
+.no .big{font-family:var(--display);font-size:32px;font-weight:700}
+.no .big s{color:var(--coral);text-decoration-thickness:3px}
+.no .ru{font-size:18px;color:var(--muted)}
+
+/* plural quiz */
+.pq{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;justify-content:center}
+.pq .w{font-family:var(--display);font-size:84px;font-weight:700}
+.pq .w .s{color:var(--coral)}
+.pq .ru{font-size:22px;color:var(--muted);margin-top:-12px}
+.sufs{display:grid;grid-template-columns:repeat(3,150px);gap:12px}
+.sufs button{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px;font-family:var(--display);font-size:30px;font-weight:700}
+.sufs button.right{border-color:var(--mint);background:#E4F6EF}
+.sufs button.wrong{border-color:var(--coral);background:#FDEBE5}
+.dots{display:flex;gap:8px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--line);display:block}
+.dots i.r{background:var(--mint)}.dots i.w{background:var(--coral)}.dots i.c{box-shadow:0 0 0 3px var(--ink)}
+.why{font-size:19px;color:var(--muted);min-height:28px;text-align:center}
+
+/* possessive table */
+.pt{border-collapse:separate;border-spacing:0;font-size:21px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.pt th,.pt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.pt th{background:#F1F6FB;font-family:var(--display);font-size:17px;color:var(--muted);font-weight:600}
+.pt td.p{font-weight:700;color:var(--muted)}
+.pt td.f{font-family:var(--display);font-size:23px;font-weight:600}
+.pt tr.sep td{border-top:3px solid var(--ink)}
+.pt tr.hl td{background:#FFF7E3}
+
+/* builder */
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:7px 14px;font-weight:800;font-size:19px}
+.pick button.on{border-color:var(--blue);background:#DDEFFB}
+.plab{font-weight:800;font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.out{font-family:var(--display);font-size:52px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:20px 28px;line-height:1.2}
+.out .pr{color:#A9C4DC;font-size:34px}
+.out .r{color:#fff}.out .pl{color:var(--gold)}.out .po{color:#7FE0BE}
+.out small{display:block;font-family:var(--body);font-size:21px;color:#A9C4DC;font-weight:600;margin-top:8px}
+
+/* formula */
+.formula{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:40px;font-weight:700;flex-wrap:wrap}
+.formula span.b{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:8px 18px}
+.formula span.pl{border-color:var(--gold);background:#FFF3D4}
+.formula span.po{border-color:var(--mint);background:#E4F6EF}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .card{font-size:30px;font-family:var(--display);font-weight:600}
+.ok{color:var(--mint)}.bad{color:var(--coral)}
+
+/* speaking */
+.q ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px;font-size:22px;font-weight:700}
+
+/* reflection */
+.faces{display:flex;gap:16px}
+.face{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:17px;width:170px;text-align:center}
+.face .e{font-size:50px}
+.face.on{border-color:var(--gold);background:#FFF3D4}
+.hw{background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;font-size:21px;line-height:1.5}
+.hw h3{font-size:27px;color:var(--gold);margin-bottom:8px}
+.hw ol{margin:0;padding-left:24px}
+.hw b{color:#FFE08A}
+
+/* bar + drawer */
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;background:#0F2236;color:#DCE8F3;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px}
+#bar button,#bar a{background:#1E3A57;border:1px solid #2E5378;color:#fff;border-radius:10px;padding:7px 14px;font-weight:700;text-decoration:none}
+#bar button:hover{background:#2A4E73}
+#bar .sp{flex:1}
+#prog{position:absolute;left:0;top:0;height:3px;background:var(--gold);transition:width .3s}
+#stitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;color:#fff}
+#clock.late{color:#FFB199}
+.kbd{opacity:.6;font-size:13px}
+#drawer{position:fixed;top:0;right:0;bottom:56px;width:min(440px,92vw);background:#F7FAFD;color:var(--ink);box-shadow:-10px 0 40px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;z-index:20}
+#drawer.open{transform:none}
+#drawer header{padding:14px 20px;border-bottom:2px solid var(--line);font-family:var(--display);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#drawer header button{background:none;border:none;font-size:22px;color:var(--muted)}
+.dbody{flex:1;overflow:auto;padding:16px 20px 30px;font-size:15.5px;line-height:1.5}
+.dbody h4{font-family:var(--display);font-size:17px;margin:16px 0 6px}
+.dbody h4:first-child{margin-top:0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.dbody .say{background:#FFF7E3;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin:8px 0}
+.dbody .watch{background:#EAF4FB;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.jk{background:#DCEBFF;border-radius:6px;padding:0 4px;font-weight:800;color:#1A5FB4}
+.jkt{color:#1A5FB4}
+.goal{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.goal .gl{margin:0;font-weight:800;color:var(--muted);font-size:18px;text-transform:uppercase;letter-spacing:.05em}
+.goal .gs{margin:0;font-family:var(--display);font-size:36px;font-weight:600;line-height:1.25}
+.goal .gr{margin:0;font-size:19px;color:var(--muted)}
+.pt.jt td.f{font-size:24px}
+.chain{display:flex;flex-direction:column;gap:18px}
+.formula .fx{font-family:var(--body);font-size:22px;font-weight:700;color:var(--muted);margin-left:8px}
+.formula span.jkb{border-color:#1A5FB4;background:#DCEBFF}
+.legend{display:flex;gap:22px;align-items:center;font-weight:700;font-size:17px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:6px;vertical-align:-3px;border:2px solid}
+.legend i.pl{background:#FFF3D4;border-color:var(--gold)}.legend i.po{background:#E4F6EF;border-color:var(--mint)}.legend i.jkb{background:#DCEBFF;border-color:#1A5FB4}
+.quote{background:var(--ink);color:#fff;border-radius:20px;padding:24px 30px}
+.quote p{margin:0;font-family:var(--display);font-size:40px;font-weight:600;line-height:1.2}
+.quote .jk{background:#2D6FC4;color:#fff}
+.quote span{display:block;margin-top:8px;color:var(--gold);font-weight:800;font-size:19px}
+.prov{display:flex;flex-direction:column;gap:10px}
+.prov button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px;text-align:left}
+.prov .k{font-family:var(--display);font-size:24px;font-weight:600}
+.prov .r{margin-left:auto;font-size:18px;color:var(--muted);visibility:hidden;text-align:right}
+.prov button.show .r{visibility:visible}
+.sufs.six{grid-template-columns:repeat(3,170px)}
+.out .jkc{color:#8EC5FF}
+.basket{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bcard{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:96px}
+.bcard .e{grid-row:1/3;font-size:44px;line-height:1}
+.bcard .k{font-family:var(--display);font-size:24px;font-weight:700;visibility:hidden}
+.bcard .t{font-size:18px;color:var(--muted);font-weight:700}
+.bcard .a{display:none;font-family:var(--display);font-size:22px;font-weight:600;color:var(--mint)}
+.bcard.s1 .k{visibility:visible}
+.bcard.s2 .t{display:none}.bcard.s2 .a{display:block}
+.bcard.s2{border-color:var(--mint);background:#F2FBF7}
+.train{display:flex;gap:10px;align-items:stretch}
+.wagon{flex:1;border-radius:18px;border:3px solid var(--ink);background:var(--paper);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:120px;position:relative}
+.wagon:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:16px;height:6px;background:var(--ink)}
+.wagon .wl{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wagon .wv{font-family:var(--display);font-size:40px;font-weight:700;min-height:48px}
+.wagon.w0{background:#EAF2FA}.wagon.w1{border-color:var(--gold);background:#FFF3D4}.wagon.w2{border-color:var(--mint);background:#E4F6EF}.wagon.w3{border-color:#1A5FB4;background:#DCEBFF}
+.wagon.off{opacity:.35}
+.wagon.empty .wv{color:var(--muted);font-size:24px}
+.tout{font-family:var(--display);font-size:50px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:16px 26px;min-height:92px}
+.tout .pl{color:var(--gold)}.tout .po{color:#7FE0BE}.tout .jkc{color:#8EC5FF}
+.tru{font-size:22px;color:var(--muted);font-weight:700}
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ecard{background:var(--paper);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.ecard .w{font-family:var(--display);font-size:25px;font-weight:600;color:var(--coral)}
+.ecard .c,.ecard .x{display:none}
+.ecard.open{border-color:var(--mint)}
+.ecard.open .w{text-decoration:line-through;font-size:19px;color:var(--muted)}
+.ecard.open .c{display:block;font-family:var(--display);font-size:25px;font-weight:600;color:var(--mint)}
+.ecard.open .x{display:block;font-size:16px;color:var(--muted);font-weight:700}
+.mt{font-size:24px;line-height:1.65}
+.mt i{font-style:normal}
+.mt.on i.l{background:#FFF0C2;color:#B07A00;border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.p{background:#DDF3EA;color:var(--mint);border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.j{background:#DCEBFF;color:#1A5FB4;border-radius:5px;padding:0 3px;font-weight:800}
+.legend.col{flex-direction:column;align-items:flex-start;gap:8px}
+.quote .qs{background:#5A4A12;color:#FFE08A}
+.topic{display:flex;align-items:center;gap:14px;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:23px;font-weight:600;text-align:left}
+.topic .e{font-size:34px}
+.topic.on{border-color:var(--blue);background:#DDEFFB}
+.timer{display:flex;align-items:center;gap:14px;margin-top:6px}
+.timer span{font-family:var(--display);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer span.done{color:var(--coral)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check button{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:700;font-size:16px}
+.check button.on{border-color:var(--mint);background:#E4F6EF}
+.check .b{font-size:22px}
+.chair{font-size:150px;line-height:1;width:300px;text-align:center}
+.star{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--gold);border-radius:16px;padding:14px 18px;font-size:24px;font-weight:700}
+.star span{font-size:30px}
+.star.wish{border-color:var(--blue)}
+.kos{background:#FBE3EE;border-radius:6px;padding:0 4px;font-weight:800;color:#B0346A}
+.formula span.kosb{border-color:#C2477A;background:#FBE3EE}
+.formula span.auxb{border-color:#7A4FC2;background:#EEE6FB}
+.slot{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:10px}
+.reel{min-width:520px;min-height:130px;background:var(--ink);color:#fff;border-radius:24px;border:6px solid var(--gold);font-family:var(--display);font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:10px 26px;text-align:center;box-shadow:inset 0 -10px 0 rgba(255,255,255,.08)}
+.reel.spin{animation:rl .09s linear infinite}
+@keyframes rl{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.reel.sm{min-width:0;flex:1;font-size:44px;min-height:120px}
+.reels{display:flex;gap:16px;margin-top:6px}
+.reels .reel:nth-child(2){border-color:#C2477A}.reels .reel:nth-child(3){border-color:#7A4FC2}
+.btn.big{font-size:24px;padding:14px 34px}
+.ransw{font-family:var(--display);font-size:40px;font-weight:700;color:var(--mint);min-width:420px}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pose{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pose .e{font-size:60px;line-height:1.1}
+.pose b{font-family:var(--display);font-size:34px}
+.pose>span:not(.e){font-size:17px;color:var(--muted);font-weight:700}
+.pose i{font-style:normal;font-family:var(--display);font-size:22px;font-weight:600;visibility:hidden}
+.pose i u{text-decoration:none;color:#1A5FB4;background:#DCEBFF;border-radius:5px;padding:0 3px}
+.pose.on{border-color:var(--blue);background:#EAF4FC}.pose.on i{visibility:visible}
+.ct td{font-family:var(--display);font-size:21px;font-weight:600;text-align:center}.ct th{text-align:center}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}
+.chips2 button{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-family:var(--display);font-size:22px;font-weight:600}
+.chips2 button.sel{background:var(--gold);border-color:var(--gold)}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1}
+.bucket{background:var(--paper);border:3px dashed var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:background .2s}
+.bucket .e{font-size:44px}.bucket b{font-family:var(--display);font-size:28px}
+.bucket .in{display:flex;flex-direction:column;gap:6px;width:100%}
+.bucket .in span{background:#E4F6EF;border-radius:10px;padding:4px 8px;font-weight:700;font-size:17px;text-align:center}
+.bucket.bad{background:#FDE7E1;border-color:var(--coral)}.bucket.good{background:#E4F6EF;border-color:var(--mint)}
+.house{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;flex:1;background:#C9DCEB;border-radius:22px;padding:10px;position:relative}
+.room{background:#FFFDF6;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding-top:20px}
+.room.yard{background:#DDF3D8}
+.rn{position:absolute;top:6px;left:12px;font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.who{font-size:44px;background:none;border:3px solid transparent;border-radius:16px;padding:2px 8px;line-height:1.1}
+.who:hover,.who.on{border-color:var(--gold);background:#FFF3D4}
+.mimecard{width:420px;height:300px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:6px solid var(--gold);text-align:center;padding:20px}
+.mimecard .e{font-size:110px;line-height:1}
+.mimecard b{font-family:var(--display);font-size:34px}
+.mimecard.flip{animation:fl .4s}
+@keyframes fl{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.mt2{font-family:var(--display);font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;min-width:90px}
+.mt2.done{color:var(--coral)}
+.phone{width:440px;height:520px;background:#EDE7DE;border:10px solid var(--ink);border-radius:36px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
+.phone .ph{background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;align-self:stretch;text-align:center;margin-bottom:auto}
+.msg{max-width:80%;border-radius:16px;padding:8px 14px;font-size:21px;font-weight:600;line-height:1.3;animation:pop .25s}
+.msg.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#D6F5C8;align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+
+#drawer,#clock,#clockBtn,#bar .kbd{display:none!important}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<!-- 1 -->
+<section class="slide" data-time="2" data-title="Сәлемдесу">
+  <div class="title-wrap">
+    <div>
+      <div class="tag"><span class="dot"></span>Қазақша. Старт · 4-сабақ</div>
+      <h1>Қазір не істеп <span>жатырсың?</span></h1>
+      <p class="sub" style="margin-top:14px">Что ты сейчас делаешь? · Етістіктің нақ осы шағы</p>
+      <div class="plan"><span>Айналмалы барабан</span><span>10 етістік</span><span>отыр · тұр · жатыр · жүр</span><span>Пантомима</span><span>Чат</span></div>
+    </div>
+    <div class="goal">
+      <p class="gl">Сабақтың соңында айта аламын:</p>
+      <p class="gs">Мен кітап оқы<span class="kos">п</span> отыр<span class="jk">мын</span>.</p>
+      <p class="gs">Біз аулада ойна<span class="kos">п</span> жүр<span class="jk">міз</span>.</p>
+      <p class="gr">Я читаю книгу. · Мы играем во дворе.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Жаңа грамматика: етістіктің нақ осы шағы (Рысбаева, «Нақ осы шақ», 101-кесте). Бұл сабақта тапсырмалардың түрі бұрынғыдан бөлек: барабан, сұрыптау, пантомима, чат. Бала көп қозғалады, көп сөйлейді.</p>
+    <div class="say">«Бүгін сен "қазір не істеп жатырмын" деп айтуды үйренесің. Сабақта көп ойнаймыз: тіпті актер боласың!»</div>
+    <h4>Үй тапсырмаларына шолу</h4>
+    <p>Мұғалім кабинетінен 1–3-сабақтардың нәтижесін алдын ала қараңыз.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-time="4" data-title="Айналмалы барабан: қайталау">
+  <div class="tag"><span class="dot"></span>Қайталау · 1, 2, 3-сабақтар</div>
+  <h2>Барабанды айналдыр — жалғауын қос!</h2>
+  <div class="slot">
+    <div class="reel" id="rv">?</div>
+    <button class="btn solid big" id="rSpin">Айналдыр!</button>
+  </div>
+  <div class="row" style="align-items:center;justify-content:center">
+    <button class="btn" id="rShow">Жауабын көрсету</button>
+    <div class="ransw" id="ra"></div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>Өткен үш сабақтың жалғауларын жылдам қайталау. Барабан кездейсоқ тапсырма шығарады: «біздің + мұғалім», «екі + кітап», «Мен + оның досы».</p>
+    <ul><li>Оқушы айналдырады, жауабын ауызша айтады, сосын «Жауабын көрсету» арқылы тексереді.</li>
+    <li>5–6 рет айналдырсаңыз жеткілікті. Қиын шыққанына бір минут тоқталыңыз.</li></ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-time="4" data-title="10 етістік">
+  <div class="tag"><span class="dot"></span>Жаңа сөздер · етістіктер</div>
+  <h2>Не істейміз? 10 етістік</h2>
+  <div class="wgrid" id="words">
+    <button class="wcard"><span class="lvl l1">жеңіл</span><span class="e">📖</span><span class="k">оқу</span><span class="r">читать</span></button>
+    <button class="wcard"><span class="lvl l1">жеңіл</span><span class="e">✍️</span><span class="k">жазу</span><span class="r">писать</span></button>
+    <button class="wcard"><span class="lvl l2">орта</span><span class="e">⚽</span><span class="k">ойнау</span><span class="r">играть</span></button>
+    <button class="wcard"><span class="lvl l2">орта</span><span class="e">🍵</span><span class="k">ішу</span><span class="r">пить</span></button>
+    <button class="wcard"><span class="lvl l2">орта</span><span class="e">😴</span><span class="k">ұйықтау</span><span class="r">спать</span></button>
+    <button class="wcard"><span class="lvl l2">орта</span><span class="e">🏃</span><span class="k">жүгіру</span><span class="r">бегать</span></button>
+    <button class="wcard"><span class="lvl l2">орта</span><span class="e">🗣️</span><span class="k">сөйлеу</span><span class="r">говорить</span></button>
+    <button class="wcard"><span class="lvl l3">қиын</span><span class="e">🎧</span><span class="k">тыңдау</span><span class="r">слушать</span></button>
+    <button class="wcard"><span class="lvl l3">қиын</span><span class="e">🤲</span><span class="k">көмектесу</span><span class="r">помогать</span></button>
+    <button class="wcard"><span class="lvl l3">қиын</span><span class="e">🎨</span><span class="k">сурет салу</span><span class="r">рисовать</span></button>
+  </div>
+  <div class="row" style="align-items:center">
+    <button class="btn" id="wAll">Барлық аудармасын көрсету</button>
+    <div class="frame grow" style="font-size:18px">Карточканы басқанда — <b>қимылмен көрсет!</b> Оқушы сөзді айтып, әрекетін жасайды.</div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>Бұл жолы сөздер — етістіктер, себебі шақ етістікке жалғанады. Әдіс: TPR (дене қимылы арқылы үйрену). Әр сөзді айтқанда оқушы қимылын жасайды: оқу — кітап ашады, ұйықтау — басын қолына қояды.</p>
+    <ul><li>Сөздікте етістіктің -у формасы (оқу, жазу). Шақ жасағанда -у түсіп қалады: оқы-п, жаз-ып.</li>
+    <li>Ойын «Симон айтады»: «Жүгір! Оқы! Ұйықта!» — оқушы бұйрықты орындайды.</li></ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-time="5" data-title="Теория: жай түрі">
+  <div class="tag"><span class="dot"></span>Грамматика · 1</div>
+  <h2>Төрт сиқырлы етістік: отыр, тұр, жатыр, жүр</h2>
+  <div class="poses">
+    <button class="pose"><span class="e">🪑</span><b>отыр</b><span>сидит</span><i>Мен отыр<u>мын</u></i></button>
+    <button class="pose"><span class="e">🧍</span><b>тұр</b><span>стоит</span><i>Мен тұр<u>мын</u></i></button>
+    <button class="pose"><span class="e">🛌</span><b>жатыр</b><span>лежит</span><i>Мен жатыр<u>мын</u></i></button>
+    <button class="pose"><span class="e">🚶</span><b>жүр</b><span>ходит</span><i>Мен жүр<u>мін</u></i></button>
+  </div>
+  <table class="pt jt ct">
+    <tr><th>Мен</th><th>Сен</th><th>Сіз</th><th>Ол</th><th>Біз</th><th>Сендер</th><th>Сіздер</th><th>Олар</th></tr>
+    <tr><td>отыр<span class="jk">мын</span></td><td>отыр<span class="jk">сың</span></td><td>отыр<span class="jk">сыз</span></td><td>отыр</td><td>отыр<span class="jk">мыз</span></td><td>отыр<span class="jk">сыңдар</span></td><td>отыр<span class="jk">сыздар</span></td><td>отыр</td></tr>
+    <tr><td>жүр<span class="jk">мін</span></td><td>жүр<span class="jk">сің</span></td><td>жүр<span class="jk">сіз</span></td><td>жүр</td><td>жүр<span class="jk">міз</span></td><td>жүр<span class="jk">сіңдер</span></td><td>жүр<span class="jk">сіздер</span></td><td>жүр</td></tr>
+  </table>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Анықтамалық бойынша: нақ осы шақтың <b>жай түрі</b> — отыр, тұр, жатыр, жүр етістіктерінің жіктелуі. Олар «қалып етістіктері» деп аталады; жіктік жалғауы тікелей жалғанады (есімдерше), тек III жақта жалғаусыз: Мен отырмын, Сен тұрсың, Ол жатыр, Сендер жүрсіңдер.</p>
+    <ul><li>TPR: «Тұр!» — оқушы орнынан тұрады: «Мен тұрмын». «Отыр!» — «Мен отырмын».</li>
+    <li>Бұл жалғаулар 2-сабақтан таныс (оқушымын, оқушысың). Енді дәл солай етістікке жалғанады.</li>
+    <li>Жүр — жіңішке: жүрмін, жүрсің, жүрміз.</li></ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-time="5" data-title="Теория: күрделі түрі">
+  <div class="tag"><span class="dot"></span>Грамматика · 2</div>
+  <h2>Не істеп жатырсың? Етістік + көмекші</h2>
+  <div class="formula"><span class="b">оқы</span>+<span class="b kosb">п</span><span class="b auxb">отыр</span>+<span class="b jkb">мын</span>=<span class="b" style="border-color:var(--blue)">оқып отырмын</span></div>
+  <table class="rt">
+    <tr><th>Етістіктің соңы</th><th>Жалғау</th><th>Мысал</th></tr>
+    <tr><td>дауысты</td><td class="c">-п</td><td>оқы<span class="kos">п</span>, ойна<span class="kos">п</span>, сөйле<span class="kos">п</span>, тыңда<span class="kos">п</span></td></tr>
+    <tr><td>дауыссыз, жуан сөз</td><td class="c">-ып</td><td>жаз<span class="kos">ып</span>, сал<span class="kos">ып</span></td></tr>
+    <tr><td>дауыссыз, жіңішке сөз</td><td class="c">-іп</td><td>іш<span class="kos">іп</span>, жүгір<span class="kos">іп</span>, көмектес<span class="kos">іп</span></td></tr>
+  </table>
+  <div class="frame" style="font-size:19px">Анықтамалықтан: Мен кітап <b>оқып отырмын</b>. Сен <b>жазып тұрсың</b>. Самат маған <b>келіп жүр</b>. — Жіктік жалғау тек көмекшіге жалғанады!</div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Күрделі түрі (Рысбаева): негізгі етістік -ып, -іп, -п көсемше түрінде өзгермейді, ал соңындағы көмекші (отыр, тұр, жатыр, жүр) жіктеледі.</p>
+    <ul><li>Түстер: қызғылт — көсемше (-п/-ып/-іп), күлгін — көмекші, көк — жіктік.</li>
+    <li>Ең жиі қате: «Мен оқыпмын отыр», «оқыйп». Жалғау тек ең соңында, көмекшіде.</li>
+    <li>Анықтамалықта -а/-е көсемшесі де бар (бара жатырмын). Бүгін оны тек мысал ретінде айтыңыз.</li></ul>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-time="4" data-title="Ойын: қай көмекші?">
+  <div class="tag"><span class="dot"></span>Ойын · сұрыпта</div>
+  <h2>Қай көмекші? Денеңнің қалпына қара!</h2>
+  <div class="chips2" id="sortChips"></div>
+  <div class="buckets" id="buckets">
+    <div class="bucket" data-b="отыр"><span class="e">🪑</span><b>отыр</b><div class="in"></div></div>
+    <div class="bucket" data-b="тұр"><span class="e">🧍</span><b>тұр</b><div class="in"></div></div>
+    <div class="bucket" data-b="жатыр"><span class="e">🛌</span><b>жатыр</b><div class="in"></div></div>
+    <div class="bucket" data-b="жүр"><span class="e">🚶</span><b>жүр</b><div class="in"></div></div>
+  </div>
+  <div class="why" id="sortMsg">Сөзді бас, сосын қорапты бас.</div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>Көмекшінің мағынасы: отырып істейтін іс → отыр (кітап оқып отыр), тұрып → тұр (сөйлеп тұр), жатып → жатыр (ұйықтап жатыр), қозғалыста → жүр (жүгіріп жүр).</p>
+    <ul><li>Оқушы сөзді басады, сосын қорапты таңдайды. Дұрыс болса, сөз қорапқа түседі; қате болса, қорап қызарады.</li>
+    <li>Ескерту: ауызекі тілде «жатыр» жалпы мағынада да жиі қолданылады (не істеп жатырсың?). Бүгін бастысы — дене қалпының логикасы.</li></ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-time="5" data-title="Ойын: үш барабан">
+  <div class="tag"><span class="dot"></span>Ойын · үш барабан</div>
+  <h2>Кім? + Не істеп? + Қалай? — сөйлем құра!</h2>
+  <div class="reels">
+    <div class="reel sm" id="r1">Мен</div>
+    <div class="reel sm" id="r2">оқу</div>
+    <div class="reel sm" id="r3">отыр</div>
+  </div>
+  <div class="row" style="align-items:center;justify-content:center">
+    <button class="btn solid big" id="r3Spin">Айналдыр!</button>
+    <button class="btn" id="r3Show">Жауабын көрсету</button>
+  </div>
+  <div class="out" id="r3Out" style="text-align:center">Барабанды айналдыр, сосын сөйлемді өзің айт.</div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Жіктеуді автоматтандыру. Үш барабан: есімдік (8 жақ), етістік (10 сөз), көмекші (етістікке сай). Оқушы сөйлемді айтады, сосын тексереді.</p>
+    <ul><li>Жылдамдыққа ойнаңыз: 5 секундта айтсаң — ұпай.</li>
+    <li>Көп қате кететін жақтар: Ол/Олар (жалғау жоқ!) және Сендер (-сыңдар).</li></ul>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-time="5" data-title="Біздің үй қазір">
+  <div class="tag"><span class="dot"></span>Сөйлеу · отбасы</div>
+  <h2>Біздің үйде қазір не болып жатыр?</h2>
+  <div class="house" id="house">
+    <div class="room"><span class="rn">Ас үй</span><button class="who" data-s="Анам ас үйде шай ішіп отыр.">👩🍵</button></div>
+    <div class="room"><span class="rn">Қонақ бөлме</span><button class="who" data-s="Әкем газет оқып отыр.">👨📰</button><button class="who" data-s="Әпкем музыка тыңдап отыр.">👩‍🦰🎧</button></div>
+    <div class="room"><span class="rn">Жатын бөлме</span><button class="who" data-s="Әжем ұйықтап жатыр.">👵💤</button></div>
+    <div class="room"><span class="rn">Дәліз</span><button class="who" data-s="Ағам телефонмен сөйлеп тұр.">🧑📱</button></div>
+    <div class="room yard"><span class="rn">Аула</span><button class="who" data-s="Інім доп ойнап жүр.">👦⚽</button><button class="who" data-s="Достарым жүгіріп жүр.">🏃🏃</button></div>
+    <div class="room"><span class="rn">Менің бөлмем</span><button class="who" data-s="Мен сурет салып отырмын.">🧒🎨</button></div>
+  </div>
+  <div class="out" id="houseOut" style="font-size:38px;min-height:84px">Адамды бас — алдымен өзің айт!</div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Нақ осы шақ + 1-сабақтағы тәуелдік (анам, әкем, інім) + 2-сабақтағы сөздер (достарым). Оқушы әр адам туралы бір сөйлем айтады, сосын басып, тексереді.</p>
+    <ul><li>Сұрақ үлгісі: «Әжең не істеп жатыр?» — «Әжем ұйықтап жатыр.»</li>
+    <li>Соңында өз үйі туралы: «Қазір сенің анаң не істеп жатыр?»</li></ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-time="5" data-title="Пантомима">
+  <div class="tag"><span class="dot"></span>Ойын · пантомима</div>
+  <h2>Сен — актер! Көрсет, мен табамын</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="mimecard" id="mime"><span class="e">🎭</span><b>Картаны ал!</b></div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="row"><button class="btn solid big" id="mDraw">Карта ал</button><span class="mt2" id="mT">30</span></div>
+      <div class="frame" style="font-size:21px">Мұғалім табады: <b>Сен … -ып отырсың / жүрсің!</b><br>Сен жауап бересің: <b>Иә, мен … -ып отырмын!</b> / <b>Жоқ!</b></div>
+      <div class="frame" style="font-size:21px">Рөл ауыстыр: мұғалім көрсетеді, сен табасың: <b>Сіз … -ып отырсыз!</b></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Ең қозғалмалы бөлім: TPR + сөйлеу. Оқушы картаны алады (сіз көрмей тұрыңыз), 30 секунд ішінде қимылмен көрсетеді. Сіз толық сөйлеммен табасыз: «Сен кітап оқып отырсың!»</p>
+    <ul><li>Сосын рөл ауысады: сіз көрсетесіз, оқушы «Сіз … -ып отырсыз!» деп табады. Бұл — сыпайы түрді (Сіз) табиғи жаттықтыру.</li>
+    <li>Ұпай санап отырыңыз: кім көп тапты?</li></ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-time="4" data-title="Чат">
+  <div class="tag"><span class="dot"></span>Сөйлеу · чат</div>
+  <h2>Досың хабарлама жазды!</h2>
+  <div class="row grow">
+    <div class="phone" id="chat"></div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:12px;justify-content:center">
+      <button class="btn solid big" id="cNext">Келесі хабарлама</button>
+      <button class="btn" id="cAns">Үлгі жауапты көрсету</button>
+      <div class="frame" style="font-size:19px">Ерланға жауап бер. Толық сөйлеммен: <b>Мен … -ып отырмын.</b></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>Шынайы коммуникация: баланың күнделікті өміріндегі чат. Ерланның хабарламасы шыққан сайын оқушы ауызша жауап береді, сосын үлгі жауапты ашып салыстырасыз.</p>
+    <ul><li>Үлгі жауап — тек бір нұсқа. Оқушы өз шынайы жауабын айтса, бұл тіпті жақсы.</li>
+    <li>4-хабарламада «Сендер не істеп отырсыңдар?» — Сендер формасын тыңдау және «Біз … -мыз» деп жауап беру.</li></ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-time="2" data-title="Қорытынды және үй тапсырмасы">
+  <div class="tag"><span class="dot"></span>Қорытынды</div>
+  <h2>Ал қазір сен не істеп отырсың?</h2>
+  <div class="row grow">
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="faces" id="faces">
+        <button class="face"><span class="e">🤩</span>Өте қызық болды!</button>
+        <button class="face"><span class="e">🙂</span>Жақсы, бірақ қайталау керек</button>
+        <button class="face"><span class="e">😕</span>Шақ әлі қиын</button>
+      </div>
+      <div class="frame">Мен қазір сабақ оқы<b>п</b> отыр<b>мын</b>! 😊<br>Етістік + -ып/-іп/-п + отыр/тұр/жатыр/жүр + жіктік.</div>
+    </div>
+    <div class="hw" style="width:470px;align-self:flex-start">
+      <h3>Үй тапсырмасы</h3>
+      <ol>
+        <li>aitil.kz/kz0/4/ — <b>жаңа ойындар:</b> пар тап, «Найзағай» ⚡, жалғауды өзің жаз.</li>
+        <li>Кешке отбасың не істеп жатқанын <b>4 сөйлеммен</b> жаз.</li>
+        <li>Бонус: досыңа қазақша хабарлама жаз: «Не істеп жатырсың?»</li>
+      </ol>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <ul><li>Соңғы сұрақ: «Ал қазір сен не істеп отырсың?» — «Мен сабақ оқып отырмын!»</li>
+    <li>Үй тапсырмасы: aitil.kz/kz0/4/. Бұл жолы ойын түрлері жаңа: сәйкестендіру, уақытқа жарыс, өзі жазу.</li></ul>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <div id="prog"></div>
+  <button id="prev" aria-label="Алдыңғы слайд">◀</button>
+  <span id="counter" style="font-variant-numeric:tabular-nums;font-weight:700"></span>
+  <button id="next" aria-label="Келесі слайд">▶</button>
+  <span id="stitle"></span>
+  <span class="sp"></span>
+  <span class="kbd">жоспар: <span id="plan"></span></span>
+  <span id="clock">00:00</span><span class="kbd">/ 45:00</span>
+  <button id="clockBtn">Бастау</button>
+  <button id="fsBtn">Толық экран</button>
+  <a href="../../">← К курсу</a>
+</div>
+
+<aside id="drawer" aria-label="Мұғалім панелі">
+  <header><span>Мұғалімге нұсқаулық</span><button id="drawerClose" aria-label="Жабу">×</button></header>
+  <div class="dbody" id="notesBox"></div>
+</aside>
+
+<script>
+
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let cur=0;
+  function fit(){const w=innerWidth-24,h=innerHeight-56-24;const s=Math.min(w/1280,h/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  const starts=[];let acc=0;slides.forEach(s=>{starts.push(acc);acc+=+s.dataset.time;});
+  const mm=m=>String(Math.floor(m)).padStart(2,'0')+':00';
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    const sl=slides[cur];
+    document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('stitle').textContent=sl.dataset.title+' · '+sl.dataset.time+' мин';
+    document.getElementById('plan').textContent=mm(starts[cur])+'–'+mm(starts[cur]+(+sl.dataset.time));
+    document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+    const n=sl.querySelector('.notes');
+    document.getElementById('notesBox').innerHTML='<h4 style="margin-top:0">'+(cur+1)+'. '+sl.dataset.title+'</h4>'+(n?n.innerHTML:'');
+    try{history.replaceState(null,'','#s'+(cur+1));}catch(e){}
+  }
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  const drawer=document.getElementById('drawer');
+  const toggleDrawer=()=>drawer.classList.toggle('open');
+  
+  document.getElementById('drawerClose').onclick=toggleDrawer;
+  document.addEventListener('keydown',e=>{
+    const t=e.target; if(t.isContentEditable||/TEXTAREA|INPUT/.test(t.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    
+  });
+  const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0);
+
+  let t0=null,el=0,tick=null;const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  function draw(){const s=Math.floor((el+(t0?Date.now()-t0:0))/1000);clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');clock.classList.toggle('late',s>(starts[cur]+(+slides[cur].dataset.time))*60);}
+  cb.onclick=()=>{if(t0){el+=Date.now()-t0;t0=null;clearInterval(tick);cb.textContent='Жалғастыру';}else{t0=Date.now();tick=setInterval(draw,500);cb.textContent='Пауза';}draw();};
+  document.getElementById('fsBtn').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+
+  
+  /* words, faces, poses */
+  document.querySelectorAll('#words .wcard').forEach(c=>c.onclick=()=>c.classList.toggle('show'));
+  document.getElementById('wAll').onclick=()=>{const all=[...document.querySelectorAll('#words .wcard')];const on=!all.every(c=>c.classList.contains('show'));all.forEach(c=>c.classList.toggle('show',on));};
+  document.querySelectorAll('#faces .face').forEach(f=>f.onclick=()=>document.querySelectorAll('#faces .face').forEach(x=>x.classList.toggle('on',x===f)));
+  document.querySelectorAll('.pose').forEach(p=>p.onclick=()=>p.classList.toggle('on'));
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  function spin(el,list,fin,cb){el.classList.add('spin');let k=0;const t=setInterval(()=>{el.textContent=rnd(list);if(++k>14){clearInterval(t);el.classList.remove('spin');el.textContent=fin;cb&&cb();}},70);}
+
+  /* 1) қайталау барабаны: 1–3-сабақтар */
+  const RV=[['біздің + мұғалім','мұғаліміміз'],['екі + кітап','екі кітап'],['менің + әже','әжем'],['сенің + дос','досың'],['Мен + оқушы','Мен оқушымын.'],['Біз + сыныптас','Біз сыныптаспыз.'],['оның + ана','анасы'],['сендердің + бауыр','бауырларың'],['кітап + көптік','кітаптар'],['менің + дәптер','дәптерім'],['Сен + менің досым','Сен менің досымсың.'],['Біз + оның достары','Біз оның достарымыз.']];
+  let rvi=-1;const rv=document.getElementById('rv'),ra=document.getElementById('ra');
+  document.getElementById('rSpin').onclick=()=>{let n;do{n=Math.floor(Math.random()*RV.length);}while(n===rvi);rvi=n;ra.textContent='';spin(rv,RV.map(x=>x[0]),RV[n][0]);};
+  document.getElementById('rShow').onclick=()=>{if(rvi>=0)ra.textContent='→ '+RV[rvi][1];};
+
+  /* нақ осы шақ: етістік → көсемше + көмекші + жіктік (Рысбаева, 101-кесте) */
+  const V=[['оқу','оқып','отыр'],['жазу','жазып','отыр'],['ойнау','ойнап','жүр'],['ішу','ішіп','отыр'],['ұйықтау','ұйықтап','жатыр'],['жүгіру','жүгіріп','жүр'],['сөйлеу','сөйлеп','тұр'],['тыңдау','тыңдап','отыр'],['көмектесу','көмектесіп','жүр'],['сурет салу','сурет салып','отыр']];
+  const P=['Мен','Сен','Сіз','Ол','Біз','Сендер','Сіздер','Олар'];
+  const JB={Мен:'мын',Сен:'сың',Сіз:'сыз',Ол:'',Біз:'мыз',Сендер:'сыңдар',Сіздер:'сыздар',Олар:''};
+  const JF={Мен:'мін',Сен:'сің',Сіз:'сіз',Ол:'',Біз:'міз',Сендер:'сіңдер',Сіздер:'сіздер',Олар:''};
+  const conj=(p,aux)=>aux+(aux==='жүр'?JF:JB)[p];
+  /* 2) үш барабан */
+  const r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=document.getElementById('r3'),o3=document.getElementById('r3Out');
+  let cp='Мен',cv=V[0];
+  document.getElementById('r3Spin').onclick=()=>{cp=rnd(P);cv=rnd(V);o3.innerHTML='Сөйлемді өзің айт! ⏱';
+    spin(r1,P,cp);spin(r2,V.map(x=>x[0]),cv[0]);spin(r3,['отыр','тұр','жатыр','жүр'],cv[2]);};
+  document.getElementById('r3Show').onclick=()=>{const j=(cv[2]==='жүр'?JF:JB)[cp];
+    o3.innerHTML=`${cp} <span style="color:#F7A8C8">${cv[1]}</span> <span style="color:#C9B2F2">${cv[2]}</span>${j?'<span class="jkc">'+j+'</span>':''}.${!j?'<small style="display:block;font-size:20px;color:#9FB3C8">Ол / Олар — жіктік жалғауы жоқ</small>':''}`;};
+
+  /* 3) сұрыптау */
+  const SORT=[['кітап оқып','отыр'],['хат жазып','отыр'],['шай ішіп','отыр'],['тақтаның алдында сөйлеп','тұр'],['ұйықтап','жатыр'],['төсекте музыка тыңдап','жатыр'],['аулада жүгіріп','жүр'],['доп ойнап','жүр']];
+  const sc=document.getElementById('sortChips'),sm=document.getElementById('sortMsg');let sel=null,left=SORT.length;
+  [...SORT].sort(()=>Math.random()-.5).forEach(([t,b])=>{const c=document.createElement('button');c.textContent=t+' …';c.dataset.b=b;c.onclick=()=>{sc.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=c;sm.textContent='Енді қорапты таңда: отыр, тұр, жатыр әлде жүр?';};sc.appendChild(c);});
+  document.querySelectorAll('#buckets .bucket').forEach(bk=>bk.onclick=()=>{if(!sel)return;
+    if(sel.dataset.b===bk.dataset.b){const s=document.createElement('span');s.textContent=sel.textContent.replace(' …',' '+bk.dataset.b);bk.querySelector('.in').appendChild(s);sel.remove();sel=null;left--;bk.classList.add('good');setTimeout(()=>bk.classList.remove('good'),400);
+      sm.textContent=left?'Дұрыс! Жалғастыр.':'Керемет! Барлығы өз орнында 🎉';}
+    else{bk.classList.add('bad');setTimeout(()=>bk.classList.remove('bad'),500);sm.textContent='Ойланып көр: бұл әрекетті қандай қалыпта істейміз?';}});
+
+  /* 4) үй */
+  const ho=document.getElementById('houseOut');
+  document.querySelectorAll('#house .who').forEach(w=>w.onclick=()=>{document.querySelectorAll('#house .who').forEach(x=>x.classList.toggle('on',x===w));ho.textContent=w.dataset.s;});
+
+  /* 5) пантомима */
+  const MIME=[['📖','кітап оқып отыр'],['✍️','хат жазып отыр'],['⚽','доп ойнап жүр'],['🍵','шай ішіп отыр'],['😴','ұйықтап жатыр'],['🏃','жүгіріп жүр'],['📱','телефонмен сөйлеп тұр'],['🎧','музыка тыңдап отыр'],['🎨','сурет салып отыр'],['🤲','анасына көмектесіп жүр']];
+  let deck=[],mint=null,ml=30;const mc=document.getElementById('mime'),mt=document.getElementById('mT');
+  document.getElementById('mDraw').onclick=()=>{if(!deck.length)deck=[...MIME].sort(()=>Math.random()-.5);const [e,t]=deck.pop();
+    mc.classList.remove('flip');void mc.offsetWidth;mc.classList.add('flip');mc.innerHTML=`<span class="e">${e}</span><b>${t}</b>`;
+    clearInterval(mint);ml=30;mt.textContent=ml;mt.classList.remove('done');mint=setInterval(()=>{ml--;mt.textContent=ml;if(ml<=0){clearInterval(mint);mt.classList.add('done');}},1000);};
+
+  /* 6) чат */
+  const CH=[['Сәлем! Не істеп жатырсың? 🙂','Сәлем! Мен үй тапсырмасын жазып отырмын.'],['Інің қайда? Не істеп жүр?','Інім аулада доп ойнап жүр.'],['Анаң не істеп жатыр?','Анам ас үйде шай ішіп отыр.'],['Сендер не істеп отырсыңдар?','Біз сурет салып отырмыз.'],['Мен футбол ойнап жүрмін ⚽ Ал сен?','Мен кітап оқып отырмын 📖']];
+  const chat=document.getElementById('chat');let ci=-1,shown=false;
+  const drawChat=()=>{chat.innerHTML='<div class="ph">Ерлан 👦 · онлайн</div>'+CH.slice(Math.max(0,ci-1),ci+1).map((m,k,arr)=>{const idx=Math.max(0,ci-1)+k;return `<div class="msg in">${m[0]}</div>`+((idx<ci||shown)?`<div class="msg me">${m[1]}</div>`:'');}).join('');};
+  document.getElementById('cNext').onclick=()=>{if(ci<CH.length-1){ci++;shown=false;drawChat();}};
+  document.getElementById('cAns').onclick=()=>{if(ci>=0){shown=true;drawChat();}};
+  drawChat();
+})();
+
+</script>
+</body>
+</html>

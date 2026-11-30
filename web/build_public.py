@@ -69,7 +69,10 @@ def hw_bank(hw):
     for r in hw["rounds"]:
         for it in r["items"]:
             n += 1
-            ans = " ".join(it["a"]) if isinstance(it["a"], list) else it["a"]
+            if "pairs" in it:
+                ans = "; ".join(f"{x[0]} — {x[1]}" for x in it["pairs"])
+            else:
+                ans = it.get("full") or (" ".join(it["a"]) if isinstance(it["a"], list) else it["a"])
             stem = r["title"] + ": " + (it.get("p") or it.get("pic") or "")
             items.append({"id": it["id"], "number": n, "stem": stem, "options": {"✓": ans}, "key": "✓", "skill": it.get("skill", r["skill"]), "level": 1})
     return {"bank_id": hw["bank_id"], "track": "kz0", "label": "Қазақша. Старт · " + hw["title"], "skills": hw["skills"], "items": items, "texts": []}
