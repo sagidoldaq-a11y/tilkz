@@ -152,7 +152,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 const SB_CFG = /*__SUPABASE__*/null;
 const BANKS = /*__BANKS__*/[];
 const LOGIN_DOMAIN = "oqushy.tilkz.app";
-const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт", O:"Оқы. Түсін. Айт. (оқу тренажері)"};
+const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт", O:"Оқы. Түсін. Мазмұнда. (оқу тренажері)"};
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Оқушының мектебі (кодпен тіркелгендер) не WhatsApp нөмірлері (кодсыз тіркелгендер) */
@@ -322,7 +322,7 @@ function studentStats(uid){
   const finish=mine.reduce((m,a)=>a.finished_at&&(!m||a.finished_at>m)?a.finished_at:m,"");
   return {n:rows.length, first, p:pct(first,rows.length), fin, last, start, finish};
 }
-function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option><option value="oqy"${trackF==="oqy"?" selected":""}>Оқы. Түсін. Айт. (оқу тренажері)</option></select></label>`; }
+function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option><option value="oqy"${trackF==="oqy"?" selected":""}>Оқы. Түсін. Мазмұнда. (оқу тренажері)</option></select></label>`; }
 
 function renderClass(){
   const c=cur, S=data.students;
@@ -361,9 +361,9 @@ function oqyTable(uid){
   const rows=latestAnswers(data.answers.filter(r=>r.user_id===uid && /^oqy-/.test(r.bank_id))); if(!rows.length) return "";
   const by={}; for(const r of rows){ const n=+r.bank_id.slice(4); (by[n] ||= {}); by[n][r.item_id.replace(/^oqy\d+-/,"")]=r; }
   const cell=r=>r?`${esc((r.tries[0]||"").replace(/, дәлдік/,"<br>дәлдік"))}`.replace("&lt;br&gt;","<br>"):"—";
-  return `<h2 style="margin-top:22px">Оқы. Түсін. Айт. – оқу тренажері</h2><div class="tablewrap"><table><thead><tr><th>Сабақ</th><th>Суық оқу</th><th>Ыстық оқу</th><th>Сұрақ (бірден дұрыс)</th><th>Мазмұндау</th></tr></thead><tbody>
+  return `<h2 style="margin-top:22px">Оқы. Түсін. Мазмұнда. – оқу тренажері</h2><div class="tablewrap"><table><thead><tr><th>Сабақ</th><th>Суық оқу</th><th>Ыстық оқу</th><th>Сұрақ (бірден дұрыс)</th><th>Мазмұндау</th></tr></thead><tbody>
     ${Object.keys(by).sort((a,b)=>a-b).map(n=>{ const x=by[n], q=["q1","q2","q3","q4"].filter(k=>x[k]); const qf=q.filter(k=>x[k].first_correct).length;
-      return `<tr><td>${esc(bankLabel("oqy-"+n).replace("Оқы. Түсін. Айт. · ",""))}</td><td>${cell(x.cold)}</td><td>${cell(x.hot)}</td><td class="n">${q.length?`${qf}/${q.length}`:"—"}</td><td class="n">${x.retell?esc(x.retell.tries[0]||""):"—"}</td></tr>`; }).join("")}
+      return `<tr><td>${esc(bankLabel("oqy-"+n).replace("Оқы. Түсін. Мазмұнда. · ",""))}</td><td>${cell(x.cold)}</td><td>${cell(x.hot)}</td><td class="n">${q.length?`${qf}/${q.length}`:"—"}</td><td class="n">${x.retell?esc(x.retell.tries[0]||""):"—"}</td></tr>`; }).join("")}
     </tbody></table></div><p class="meta" style="margin-top:8px">Әр сабақтың соңғы өтуі. Суық оқу – алғашқы оқу, ыстық оқу – жаттығудан кейінгі оқу.</p>`;
 }
 function skillBars(rows){

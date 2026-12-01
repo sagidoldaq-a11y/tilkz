@@ -77,7 +77,7 @@ def hw_bank(hw):
             items.append({"id": it["id"], "number": n, "stem": stem, "options": {"✓": ans}, "key": "✓", "skill": it.get("skill", r["skill"]), "level": 1})
     return {"bank_id": hw["bank_id"], "track": "kz0", "label": "Қазақша. Старт · " + hw["title"], "skills": hw["skills"], "items": items, "texts": []}
 banks_all = banks_all + [hw_bank(h) for h in kz0_hw]
-# «Оқы. Түсін. Айт.»: әр сабақ мұғалім кабинетінде бір «нұсқа» болып көрінеді (web/oqy-lessons/N.json)
+# «Оқы. Түсін. Мазмұнда.»: әр сабақ мұғалім кабинетінде бір «нұсқа» болып көрінеді (web/oqy-lessons/N.json)
 OQ_SKILLS = {"O1": "Мәтіннен ақпарат табу", "O2": "Жай қорытынды жасау", "O3": "Түсіндіру, біріктіру", "O4": "Бағалау",
              "O5": "Мазмұндау (5 белгінің кемінде 4-і)", "O6": "Ыстық оқу: мақсатқа жетті", "O7": "Суық оқу: мақсатқа жетті"}
 def oqy_bank(L):
@@ -88,7 +88,7 @@ def oqy_bank(L):
         items.append({"id": p + f"q{i+1}", "number": 3 + i, "stem": q["q"], "options": {str(j): o for j, o in enumerate(q["o"])},
                       "key": str(q["a"]), "skill": q.get("skill") or ["O1", "O2", "O3", "O4"][i], "level": n})
     items.append({"id": p + "retell", "number": 3 + len(L["quiz"]), "stem": "Мазмұндау: үлкен кісі белгілеген тұстар", "options": {}, "key": "", "skill": "O5", "level": n, "metric": True})
-    return {"bank_id": f"oqy-{n}", "track": "oqy", "label": f"Оқы. Түсін. Айт. · {n}-сабақ «{L['title']}»", "skills": OQ_SKILLS, "items": items, "texts": []}
+    return {"bank_id": f"oqy-{n}", "track": "oqy", "label": f"Оқы. Түсін. Мазмұнда. · {n}-сабақ «{L['title']}»", "skills": OQ_SKILLS, "items": items, "texts": []}
 oqy_lessons = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((here / "oqy-lessons").glob("*.json"), key=lambda x: int(x.stem))]
 banks_all = banks_all + [oqy_bank(L) for L in oqy_lessons]
 tt = (here / "teacher.template.html").read_text(encoding="utf-8")
@@ -124,7 +124,7 @@ for hw in kz0_hw:
              .replace("/*__T_DESC__*/", html.escape(hw["meta"]["desc"])))
     (d / "index.html").write_text(ht, encoding="utf-8")
     shutil.copyfile(here / f"kz0-slides{n}.html", d / "slides" / "index.html")
-# 6) «Оқы. Түсін. Айт.» – 2–4-сыныпқа арналған оқу тренажері
+# 6) «Оқы. Түсін. Мазмұнда.» – 2–5-сыныпқа арналған оқу тренажері
 #    web/oqy.html – курс беті; web/oqy-lesson.html – сабақ үлгісі; web/oqy-lessons/N.json – әр сабақтың мазмұны
 import json as _json, html as _html
 (root / "oqy").mkdir(exist_ok=True)
