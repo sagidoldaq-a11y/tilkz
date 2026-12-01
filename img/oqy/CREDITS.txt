@@ -11,8 +11,8 @@ play.webp     https://www.pexels.com/photo/4453130/
 
 2-сабақ «Түйе» (img/oqy/2/)
 desert.webp   https://www.pexels.com/photo/35972428/
-hump.webp     https://www.pexels.com/photo/5493109/
-foot.webp     https://www.pexels.com/photo/37754436/
+hump.webp     https://www.pexels.com/photo/13652206/
+foot.webp     өзіміз салған сурет (aitil)
 lashes.webp   https://www.pexels.com/photo/20712940/
 camel.webp    https://www.pexels.com/photo/11042744/
 caravan.webp  https://www.pexels.com/photo/33566019/
