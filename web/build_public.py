@@ -56,7 +56,7 @@ out = root / "nzm-bil"
 out.mkdir(exist_ok=True)
 (out / "index.html").write_text(head + body + "</body></html>", encoding="utf-8")
 # 2а) Сынақ беті: орыс сыныптарына арналған тек 1-нұсқа (сатып алмас бұрын көріп шығуға).
-#     Бетке басқа нұсқалар мүлде енгізілмейді; тіл ауыстырылса да сол бір нұсқа көрінеді.
+#     Бетке басқа нұсқалар мүлде енгізілмейді; тіл ауыстырылса да сол бір нұсқа көрінеді. Тіркелу жоқ.
 demo = tpl
 for ph in [m for m in __import__("re").findall(r"/\*__BANK[A-Z0-9_]*__\*/null", demo)]:
     demo = demo.replace(ph, json.dumps(bank3, ensure_ascii=False).replace("</", "<\\/") if ph == "/*__BANK_L2_V2__*/null" else "null")
@@ -64,13 +64,17 @@ assert "/*__BANK" not in demo
 demo_let = "let BANK = BANKS.kk[0];"
 assert demo.count(demo_let) == 1
 demo = demo.replace(demo_let, "BANKS.kk = BANKS.ru; " + demo_let)
-demo = demo.replace("/*__SUPABASE__*/null", json.dumps(SUPABASE))
+# Тіркелусіз: Supabase қосылмайды, кіру терезесі шықпайды, нәтиже тек браузерде сақталады.
+# Бет нұсқалар тізімінсіз, бірден тесттен ашылады; «ЖИ» белгісі көрсетілмейді.
+assert demo.count('let view="landing";') == 1 and demo.count("if(!(IS_TEACHER || !sb)) return \"\";") == 1
+demo = demo.replace('let view="landing";', 'let view="practice";')
+demo = demo.replace("if(!(IS_TEACHER || !sb)) return \"\";", "return \"\";")
 demo = demo.replace(brand_old, '<div class="brand"><a href="../../" class="home" title="Басты бет"><span class="ai">ai</span>til</a>')
 demo = demo.replace("</style>", ".brand a.home{font-family:var(--f-ui);font-weight:800;font-size:22px;letter-spacing:-.3px;text-decoration:none;color:var(--ink)}\n"
                                  ".brand a.home .ai{color:var(--accent);font:inherit;letter-spacing:inherit}\n"
                                  "@media (max-width:880px){.brand a.home{font-size:19px}}\n@media (orientation:landscape) and (max-height:520px){.brand a.home{font-size:18px}}\n</style>", 1)
 demo = demo.replace("<title>aitil</title>", "<title>НЗМ, БИЛ. Қазақ тілі – aitil</title>", 1)
-demo_head = head.replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{localStorage.setItem("tilkz-lang","ru")}catch(e){}</script>', 1)
+demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{localStorage.setItem("tilkz-lang","ru")}catch(e){}</script>', 1)
 (out / "probnyi").mkdir(exist_ok=True)
 (out / "probnyi" / "index.html").write_text(demo_head + demo + "</body></html>", encoding="utf-8")
 # 2б) Құпиялық саясаты

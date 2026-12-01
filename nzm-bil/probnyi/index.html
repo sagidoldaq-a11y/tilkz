@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru" translate="no"><head><meta charset="utf-8"><meta name="robots" content="noindex"><script>try{localStorage.setItem("tilkz-lang","ru")}catch(e){}</script><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="НЗМ, БИЛ емтихандарына дайындық: қазақ тілі, оқу сауаттылығы. Мәтін, тест, түсініктеме, дағдылар бойынша есеп."><meta property="og:title" content="НЗМ, БИЛ. Қазақ тілі – aitil"><meta property="og:description" content="Оқу сауаттылығы бойынша онлайн жаттықтырғыш. Автор: Қазбек Сағидолда"><meta property="og:image" content="https://aitil.kz/img/og.jpg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>НЗМ, БИЛ. Қазақ тілі – aitil</title>
+<!doctype html><html lang="ru" translate="no"><head><meta charset="utf-8"><meta name="robots" content="noindex"><script>try{localStorage.setItem("tilkz-lang","ru")}catch(e){}</script><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="НЗМ, БИЛ емтихандарына дайындық: қазақ тілі, оқу сауаттылығы. Мәтін, тест, түсініктеме, дағдылар бойынша есеп."><meta property="og:title" content="НЗМ, БИЛ. Қазақ тілі – aitil"><meta property="og:description" content="Оқу сауаттылығы бойынша онлайн жаттықтырғыш. Автор: Қазбек Сағидолда"><meta property="og:image" content="https://aitil.kz/img/og.jpg"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>НЗМ, БИЛ. Қазақ тілі – aitil</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>(function(){try{var th=localStorage.getItem("tilkz-theme");if(th)document.documentElement.dataset.theme=th;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1409,12 +1409,12 @@ function setLang(l){
 document.getElementById("langKk").onclick=()=>setLang("kk");
 document.getElementById("langRu").onclick=()=>setLang("ru");
 
-let view="landing";
+let view="practice";
 const ruPlural=(n,a,b,c)=>{ const m=n%10, h=n%100; return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<12||h>14))?b:c; };
 /* Нұсқаның шығу тегі – тек мұғалімге көрінеді: ББ – мұғалім берген нұсқа, ЖИ – жасанды интеллект құрастырған нұсқа */
 const BB_BANKS = new Set(["kaz-L1-sagidolda-2026-v1","kaz-L1-nis-sample-v1","kaz-L2-nis-sample-v1"]);
 function originTag(b){
-  if(!(IS_TEACHER || !sb)) return "";
+  return "";
   const bb=BB_BANKS.has(b.bank_id), ru=S.lang==="ru";
   const t = bb ? (ru?"Вариант, предоставленный учителем":"Мұғалім берген нұсқа") : (ru?"Вариант, составленный ИИ":"Жасанды интеллект құрастырған нұсқа");
   return `<span class="vtag ${bb?"bb":"ai"}" title="${t}">${bb?"ББ":"ЖИ"}</span>`;
@@ -1505,7 +1505,7 @@ function renderAll(){
 }
 /* ---------- Тіркелу, кіру және нәтижелерді серверге сақтау (Supabase) ----------
    Сайтта ғана қосылады (build_public.py баптауды енгізеді); артефакт-нұсқа бұрынғыдай кірусіз жұмыс істейді. */
-const SB_CFG = {"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"};
+const SB_CFG = /*__SUPABASE__*/null;
 const LOGIN_DOMAIN = "oqushy.tilkz.app";   // оқушының поштасы жоқ: логин ішкі «пошта» түрінде сақталады
 let sb=null, USER=null, PROFILE=null, IS_TEACHER=false, authMode="login", authMsg="", authBusy=false;
 const authOn = () => !!sb;
