@@ -34,7 +34,18 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
 :focus-visible{outline:3px solid #FFC93C;outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-.top{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;display:flex;align-items:center}
+.top{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acct{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--ink-2)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}
+.login{margin-bottom:22px;display:grid;gap:10px}
+.login h2{margin:0;font-size:21px}
+.login .hint{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}
+.login form{display:grid;gap:12px}
+.login label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.login input{font:inherit;font-size:17px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px}
+.err{margin:0;color:#C2410C;font-weight:700;font-size:15px;min-height:1.2em}
+.hello{margin:0 0 18px;background:var(--ok-soft);color:var(--ok);border-radius:16px;padding:12px 16px;font-weight:700;font-size:16px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:24px 20px 60px}
@@ -65,8 +76,19 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="../"><span>ai</span>til</a></header>
+<header class="top"><a class="logo" href="../"><span>ai</span>til</a><span class="acct" id="acct"><button class="btn sm" type="button" id="loginBtn">Кіру</button></span></header>
 <main>
+  <section class="card login" id="loginBox" hidden aria-labelledby="loginH">
+    <h2 id="loginH">Оқушы ретінде кіру</h2>
+    <p class="hint">Логин мен құпиясөзді мұғалімің береді. Кірсең, нәтижелерің мұғаліміңе жіберіледі.</p>
+    <form id="loginForm" novalidate>
+      <label>Логин<input id="lgLogin" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Құпиясөз<input id="lgPw" name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" id="lgErr" role="alert"></p>
+      <div class="acts"><button class="btn primary" type="submit" id="lgGo">Кіру</button><button class="btn" type="button" id="lgCancel">Болдырмау</button></div>
+    </form>
+  </section>
+  <p class="hello" id="hello" hidden></p>
   <p class="eyebrow">2–4-сынып оқушыларына</p>
   <h1>Оқы. Түсін. Айт.</h1>
   <p class="lead">Оқу жылдамдығын, мәтінді түсінуді және мазмұндауды бірге дамытатын тренажер. Күніне бір мәтін, 15 минут.</p>
@@ -102,7 +124,44 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   <div class="note"><b>Ата-анаға</b>Кей қадамда үлкен кісі көмектеседі: бала дауыстап оқығанда тыңдап, ол жеткен сөзді экраннан белгілейді. Сабақ соңында оқу жылдамдығы, сұрақтар мен мазмұндау бойынша есеп шығады.</div>
   <p class="teacher">Тренажер авторы: Қазбек Сағидолда, қазақ тілі мен әдебиеті мұғалімі. Сұрақтар: <a href="https://wa.me/77082141226" target="_blank" rel="noopener">WhatsApp</a> (+7 708 214 12 26)</p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
+const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app";
+const $=s=>document.querySelector(s);
+const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
+const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const ph=normPhone(v);if(ph)v=ph;}return v+"@"+LOGIN_DOMAIN;};
+let sb=null;
+function openLogin(){$("#loginBox").hidden=false;$("#lgLogin").focus();}
+function closeLogin(){$("#loginBox").hidden=true;if(location.hash==="#login")history.replaceState(null,"",location.pathname);}
+async function showUser(user){
+  let p=null;try{const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle();p=r.data;}catch(e){}
+  const name=p?p.first_name:"";
+  $("#acct").innerHTML=`<span>${name?name.replace(/[&<>"']/g,""):"Кірдің"}</span><button class="btn sm" type="button" id="outBtn">Шығу</button>`;
+  $("#outBtn").addEventListener("click",async()=>{try{await sb.auth.signOut();}catch(e){}location.reload();});
+  const hi=$("#hello");hi.hidden=false;hi.textContent=(name?"Сәлем, "+name+"! ":"")+"Нәтижелерің мұғаліміңе жіберіледі.";
+  try{const r=await sb.from("answers").select("item_id,tries").eq("user_id",user.id).like("item_id","oqy%-hot");
+    const best={};for(const a of r.data||[]){const n=+a.item_id.match(/^oqy(\d+)/)[1],v=parseInt(a.tries[0]);if(v&&(!best[n]||v>best[n]))best[n]=v;}
+    for(const n in best)mark(+n,best[n]);}catch(e){}
+}
+function mark(n,v){const d=document.getElementById("done"+n),g=document.getElementById("go"+n);if(!d)return;d.hidden=false;d.textContent="✓ рекорд: "+v+" сөз/мин";if(g)g.textContent="Қайта өту";}
+$("#loginBtn").addEventListener("click",openLogin);
+$("#lgCancel").addEventListener("click",closeLogin);
+$("#loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const l=$("#lgLogin").value.trim(),pw=$("#lgPw").value,err=$("#lgErr"),btn=$("#lgGo");
+  if(!l||!pw){err.textContent="Логин мен құпиясөзді жаз.";return;}
+  if(!sb){err.textContent="Байланыс жоқ. Бетті жаңартып көр.";return;}
+  btn.disabled=true;btn.textContent="Кіріп жатыр…";err.textContent="";
+  try{const {data,error}=await sb.auth.signInWithPassword({email:loginEmail(l),password:pw});
+    if(error){err.textContent=/fetch|network/i.test(error.message)?"Интернет жоқ. Қайталап көр.":"Логин не құпиясөз қате.";return;}
+    closeLogin();showUser(data.user);
+  }catch(x){err.textContent="Интернет жоқ. Қайталап көр.";}
+  finally{btn.disabled=false;btn.textContent="Кіру";}
+});
+(async()=>{
+  if(SB_CFG&&window.supabase){sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
+    try{const {data:{session}}=await sb.auth.getSession();if(session){showUser(session.user);return;}}catch(e){}}
+  if(location.hash==="#login")openLogin();
+})();
 for(const n of [1,2]){try{
   const s=JSON.parse(localStorage.getItem("oqy-l"+n)||"null");
   if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}

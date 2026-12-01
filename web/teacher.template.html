@@ -152,7 +152,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 const SB_CFG = /*__SUPABASE__*/null;
 const BANKS = /*__BANKS__*/[];
 const LOGIN_DOMAIN = "oqushy.tilkz.app";
-const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт"};
+const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт", O:"Оқы. Түсін. Айт. (оқу тренажері)"};
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Оқушының мектебі (кодпен тіркелгендер) не WhatsApp нөмірлері (кодсыз тіркелгендер) */
@@ -322,7 +322,7 @@ function studentStats(uid){
   const finish=mine.reduce((m,a)=>a.finished_at&&(!m||a.finished_at>m)?a.finished_at:m,"");
   return {n:rows.length, first, p:pct(first,rows.length), fin, last, start, finish};
 }
-function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option></select></label>`; }
+function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option><option value="oqy"${trackF==="oqy"?" selected":""}>Оқы. Түсін. Айт. (оқу тренажері)</option></select></label>`; }
 
 function renderClass(){
   const c=cur, S=data.students;
@@ -357,6 +357,15 @@ function renderClass(){
    <div class="vtabs"><button data-tab="students" aria-pressed="${tab==="students"}">Оқушылар</button><button data-tab="skills" aria-pressed="${tab==="skills"}">Дағдылар</button><button data-tab="items" aria-pressed="${tab==="items"}">Қиын сұрақтар</button></div>
    <div class="filters">${trackSelect()}</div>${body}`;
 }
+function oqyTable(uid){
+  const rows=latestAnswers(data.answers.filter(r=>r.user_id===uid && /^oqy-/.test(r.bank_id))); if(!rows.length) return "";
+  const by={}; for(const r of rows){ const n=+r.bank_id.slice(4); (by[n] ||= {}); by[n][r.item_id.replace(/^oqy\d+-/,"")]=r; }
+  const cell=r=>r?`${esc((r.tries[0]||"").replace(/, дәлдік/,"<br>дәлдік"))}`.replace("&lt;br&gt;","<br>"):"—";
+  return `<h2 style="margin-top:22px">Оқы. Түсін. Айт. – оқу тренажері</h2><div class="tablewrap"><table><thead><tr><th>Сабақ</th><th>Суық оқу</th><th>Ыстық оқу</th><th>Сұрақ (бірден дұрыс)</th><th>Мазмұндау</th></tr></thead><tbody>
+    ${Object.keys(by).sort((a,b)=>a-b).map(n=>{ const x=by[n], q=["q1","q2","q3","q4"].filter(k=>x[k]); const qf=q.filter(k=>x[k].first_correct).length;
+      return `<tr><td>${esc(bankLabel("oqy-"+n).replace("Оқы. Түсін. Айт. · ",""))}</td><td>${cell(x.cold)}</td><td>${cell(x.hot)}</td><td class="n">${q.length?`${qf}/${q.length}`:"—"}</td><td class="n">${x.retell?esc(x.retell.tries[0]||""):"—"}</td></tr>`; }).join("")}
+    </tbody></table></div><p class="meta" style="margin-top:8px">Әр сабақтың соңғы өтуі. Суық оқу – алғашқы оқу, ыстық оқу – жаттығудан кейінгі оқу.</p>`;
+}
 function skillBars(rows){
   if(!rows.length) return `<div class="panel empty">Әлі жауап жоқ.</div>`;
   const by={}; for(const r of rows){ if(!r.skill) continue; (by[r.skill] ||= {n:0,f:0}); by[r.skill].n++; if(r.first_correct) by[r.skill].f++; }
@@ -373,7 +382,7 @@ function renderStudent(){
   const rows=latestAnswers(data.answers.filter(r=>r.user_id===s.user_id && inTrack(r)));
   const atts=data.attempts.filter(a=>a.user_id===s.user_id && inTrack(a)).sort((a,b)=>b.started_at<a.started_at?-1:1);
   const mist=rows.filter(r=>!r.first_correct && itemById[r.item_id]).sort((a,b)=>(a.bank_id+a.item_id).localeCompare(b.bank_id+b.item_id,undefined,{numeric:true}));
-  const stat = r => r.first_correct ? `<span class="status ok">✓ бірден дұрыс</span>` : r.status==="ok" ? `<span class="status second">↻ екінші мүмкіндікте дұрыс</span>` : r.status==="revealed" ? `<span class="status bad">✗ қате</span>` : `<span class="status bad">… бір рет қателесті</span>`;
+  const stat = r => (itemById[r.item_id]||{}).metric ? (r.first_correct?`<span class="status ok">✓ мақсатқа жетті</span>`:`<span class="status second">мақсатқа әлі жетпеді</span>`) : r.first_correct ? `<span class="status ok">✓ бірден дұрыс</span>` : r.status==="ok" ? `<span class="status second">↻ екінші мүмкіндікте дұрыс</span>` : r.status==="revealed" ? `<span class="status bad">✗ қате</span>` : `<span class="status bad">… бір рет қателесті</span>`;
   app.innerHTML=`<div class="crumbs"><button data-nav="classes">Сыныптарым</button> / <button data-nav="class">${esc(cur.name)}</button></div>
    <span class="eyebrow">Оқушы</span><h1>${esc(s.last_name)} ${esc(s.first_name)}</h1>
    <p class="sub">${s.grade}-сынып · ${whereOf(s,true)} · логин: <b>${esc(s.login)}</b> · тіркелген күні ${fmtDate(s.created_at)}</p>
@@ -387,11 +396,12 @@ function renderStudent(){
       ${atts.map(a=>{ const n=data.answers.filter(r=>r.attempt_id===a.id).length, tot=(bankById[a.bank_id]||{items:[]}).items.length;
         return `<tr><td>${esc(bankLabel(a.bank_id))}</td><td>${fmtDT(a.started_at)}</td><td>${fmtDT(a.finished_at)}</td><td>${a.finished_at?`${a.first_correct}/${a.total} ${pill(pct(a.first_correct,a.total))}`:`<span class="meta">орындалуда: ${n}/${tot}</span>`}</td></tr>`; }).join("")}
       </tbody></table></div>`:`<div class="panel empty">Әлі тест бастамаған.</div>`}</div></div>
+   ${oqyTable(s.user_id)}
    <h2 style="margin-top:22px">Қателер банкі (${mist.length})</h2>
    <p class="sub">Оқушы бірінші реттен дұрыс жауап бере алмаған сұрақтар. Кейін осылар бойынша оқушыға жеке нұсқа құрастырылады.</p>
    ${mist.length?`<div class="qlist">${mist.map(r=>{ const it=itemById[r.item_id];
-      return `<div class="qi"><div class="h"><b>${esc(bankLabel(r.bank_id))} · ${it.number}-сұрақ</b><span>${esc(SKILLS[it.skill]||it.skill)} · ${it.level}-деңгей</span>${stat(r)}</div>
-        <div class="stem">${esc(it.stem)}</div><div class="ans">${r.tries.map(l=>`<span class="w">✗ Таңдағаны: ${esc(it.options[l]||l)}</span>`).join("")}<span class="k">✓ Дұрыс жауап: ${esc(it.options[it.key])}</span></div></div>`; }).join("")}</div>`
+      return `<div class="qi"><div class="h"><b>${esc(bankLabel(r.bank_id))} · ${it.number}-${it.bank.track==="oqy"?"тапсырма":"сұрақ"}</b><span>${esc(SKILLS[it.skill]||it.skill)} · ${it.level}-деңгей</span>${stat(r)}</div>
+        <div class="stem">${esc(it.stem)}</div><div class="ans">${it.metric?`<span class="k">Нәтиже: ${esc(r.tries.join("; "))}</span>`:r.tries.map(l=>`<span class="w">✗ Таңдағаны: ${esc(it.options[l]||l)}</span>`).join("")+`<span class="k">✓ Дұрыс жауап: ${esc(it.options[it.key])}</span>`}</div></div>`; }).join("")}</div>`
    :`<div class="panel empty">Қате жоқ.</div>`}`;
 }
 

@@ -158,6 +158,10 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
 .lock .k{width:44px;height:44px;border-radius:12px;background:var(--line);display:grid;place-items:center;flex:none}
 .link{border:0;background:none;color:var(--sky);font-weight:900;padding:8px;justify-self:center;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .center{text-align:center}
+.who{margin:4px 0 0;background:var(--okbg);color:var(--ok);border-radius:14px;padding:10px 14px;font-weight:800;font-size:16px;max-width:420px}
+.saved{margin:4px 0 0;font-size:15px;font-weight:800;color:var(--soft);min-height:1.4em}
+.saved.ok{color:var(--ok)}
+.saved button{border:0;background:none;color:var(--sky);font-weight:900;text-decoration:underline;padding:4px}
 #fx{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:5}
 @media(max-width:520px){.sc{aspect-ratio:4/5}.buddy{grid-template-columns:60px minmax(0,1fr)}.pup{width:60px;height:60px}.bubble{font-size:16px}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}.cards3{gap:6px}.txt{padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -177,9 +181,12 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
   <footer class="bottom"><button class="main" id="main">Бастайық!</button></footer>
 </div>
 <canvas id="fx"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 {
 const L={"n": 1, "title": "Ақбота мен күшік", "desc": "2-сыныпқа арналған қазақша оқу сабағы: «Ақбота мен күшік» әңгімесі. Кілт сөздер, бір минуттық оқу, түсіну сұрақтары, суретпен мазмұндау. Ойын түрінде, 15 минут.", "welcome": "Бүгін бірге «Ақбота мен күшік» әңгімесін оқимыз.", "goal": 40, "sentences": ["Ақбота мектептен келе жатты.", "Жол жиегінде кішкентай күшік отыр екен.", "Күшік қалтырап, қыңсылап тұр.", "Ақбота оны құшағына алды.", "Үйге әкеліп, жылы сүт берді.", "Күшік сүтті тез ішіп қойды.", "Сосын құйрығын бұлғаңдатып, ойнай бастады.", "Ақбота оған Ақтөс деп ат қойды.", "Енді екеуі ажырамас дос."], "keys": [{"w": "қалтырап", "m": "тоңғаннан дірілдеп", "p": "cold"}, {"w": "қыңсылап", "m": "жіңішке дауыспен жылап", "p": "whine"}, {"w": "құшағына алды", "m": "екі қолымен көтеріп, өзіне қысты", "p": "hug"}, {"w": "ажырамас дос", "m": "ешқашан айырылмайтын дос", "p": "friends"}], "photos": {"cold": "42% 60%", "whine": "50% 55%", "hug": "50% 78%", "friends": "40% 60%", "road": "50% 50%", "home": "45% 60%", "play": "50% 60%"}, "pred": {"scene": "road", "ask": "Тақырып пен суретке қара. Әңгіме не туралы болады?", "opts": ["Қыз бен күшік дос болады", "Күшік қашып кетеді", "Ақбота мектепке кешігеді"], "a": 0, "ok": "Болжамың дәл шықты: қыз бен күшік дос болды!", "no": "Ал шынында қыз бен күшік дос болды!"}, "quiz": [{"q": "Ақбота күшікті қай жерден көрді?", "o": ["Мектептен", "Жол жиегінен", "Ауладан"], "a": 1, "ev": [1]}, {"q": "Күшік неге қалтырап тұрды?", "o": ["Тоңып, жалғыз қалғандықтан", "Ойнағысы келгендіктен", "Тойып алғандықтан"], "a": 0, "ev": [2]}, {"q": "Ақбота қандай қыз?", "o": ["Ашуланшақ", "Мейірімді", "Жалқау"], "a": 1, "ev": [3, 4]}, {"q": "Күшіктің қуанғанын қайдан білеміз?", "o": ["Күшік «рақмет» деді", "Күшік ұйықтап қалды", "Құйрығын бұлғаңдатып, ойнай бастады"], "a": 2, "ev": [6]}], "scenes": [{"k": "road", "c": "Жолда", "p": "Басында…"}, {"k": "home", "c": "Үйде", "p": "Сосын…"}, {"k": "play", "c": "Дос болды", "p": "Соңында…"}], "order": [2, 0, 1], "retell": {"ask": "Суреттерді әңгімедегі ретпен түрт. Не бірінші болды?", "hintFirst": "Әңгіме қалай басталды? Ойланып көр.", "hintNext": "Сосын не болды? Ойланып көр.", "tell": "Енді суреттерге қарап, әңгімені өз сөзіңмен айтып бер. Үлкен кісі тыңдасын."}, "check": ["Күшік жолда қалтырап отырды", "Ақбота оны үйге әкелді", "Күшікке жылы сүт берді", "Ат қойып, екеуі дос болды", "Толық сөйлеммен, өз сөзімен айтты"], "sticker": {"name": "Ақтөс"}, "next": {"n": 2, "title": "Түйе", "note": "Танымдық мәтін. Түйе шөлде қалай өмір сүреді?"}};
+const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"},LOGIN_DOMAIN='oqushy.tilkz.app';
+let sb=null,USER=null,PROF=null;
 const S=L.sentences,GOAL=L.goal,KEYS=L.keys,PRED=L.pred.opts,QUIZ=L.quiz,SCN=L.scenes,CHECK=L.check;
 const W=[];S.forEach((s,si)=>s.split(' ').forEach(t=>{if(!/[\p{L}\d]/u.test(t)&&W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else W.push({t,si})}));
 const STEPS=['Кілт сөздер','Болжау','Суық оқу','Үлгімен оқу','Қайталап оқу','Сұрақтар','Мазмұндау','Ыстық оқу'];
@@ -189,7 +196,7 @@ const stage=$('#stage'),mainBtn=$('#main'),scroller=$('#scroll');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st,onMain=null,timers=[];
-function fresh(){st={step:0,name:'',stars:0,cold:null,hot:null,pred:null,flipped:new Set(),practice:[],quiz:[],retell:0,awarded:{}};}
+function fresh(){st={step:0,name:(PROF&&PROF.first_name)||'',qw:[],qs:[],retellOn:[],started:null,stars:0,cold:null,hot:null,pred:null,flipped:new Set(),practice:[],quiz:[],retell:0,awarded:{}};}
 fresh();
 let best=null;try{best=JSON.parse(localStorage.getItem('oqy-l'+L.n)||'null')}catch(e){}
 
@@ -248,9 +255,9 @@ const roadObs=new ResizeObserver(drawRoad);roadObs.observe($('#road'));
 function go(n){clearAll();st.step=n;drawRoad();scroller.scrollTop=0;[welcome,words,predict,()=>reading('cold'),model,practice,quiz,retell,()=>reading('hot'),finish][n]();}
 
 /* 0 */
-function welcome(){stage.innerHTML=`<div class="hero"><div class="pup">${pup('happy')}</div><h1>Сәлем! Мен Ақтөспін.</h1><p class="sub">${L.welcome}</p><div class="facts"><span class="fact">8 қадам</span><span class="fact">15 минуттай</span><span class="fact">Жұлдыз жинайсың</span></div><label class="field" for="name"><span>Атың кім?</span><input id="name" maxlength="20" autocomplete="off" placeholder="Атыңды жаз"></label><a class="link" href="../">Барлық сабақтар</a></div>`;
- const inp=$('#name');inp.value=st.name;inp.addEventListener('keydown',e=>{if(e.key==='Enter')mainBtn.click()});
- setMain('Бастайық!',()=>{st.name=inp.value.trim();go(1)});}
+function welcome(){stage.innerHTML=`<div class="hero"><div class="pup">${pup('happy')}</div><h1>Сәлем! Мен Ақтөспін.</h1><p class="sub">${L.welcome}</p><div class="facts"><span class="fact">8 қадам</span><span class="fact">15 минуттай</span><span class="fact">Жұлдыз жинайсың</span></div>${PROF?`<p class="who">✓ ${esc(PROF.first_name)} ${esc(PROF.last_name)} болып кірдің. Нәтижең мұғаліміңе жіберіледі.</p>`:`<label class="field" for="name"><span>Атың кім?</span><input id="name" maxlength="20" autocomplete="off" placeholder="Атыңды жаз"></label><a class="link" href="../#login">Оқушы логинімен кіру</a>`}<a class="link" href="../">Барлық сабақтар</a></div>`;
+ const inp=$('#name');if(inp){inp.value=st.name;inp.addEventListener('keydown',e=>{if(e.key==='Enter')mainBtn.click()})}
+ setMain('Бастайық!',()=>{if(inp)st.name=inp.value.trim();st.started=new Date().toISOString();go(1)});}
 /* 1 */
 function words(){stage.innerHTML=buddy(`${st.name?esc(st.name)+', а':'А'}лдымен жаңа сөздермен танысайық. Карточканы түрт!`)+`<div class="grid2">${KEYS.map((k,i)=>`<button class="flip${st.flipped.has(i)?' open':''}" data-i="${i}" aria-label="${k.w}"><div class="in"><div class="face front"><b>${k.w}</b><small>түрт</small></div><div class="face back">${scene(k.p)}<p><b>${k.w}</b>${k.m}</p></div></div></button>`).join('')}</div>`;
  const upd=()=>{const left=4-st.flipped.size;setMain(left?`Тағы ${left} карточка`:'Жалғастыру',()=>go(2),!left)};
@@ -300,10 +307,10 @@ function quiz(){let qi=0;show();
   setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',null,false);
   const ev=`«${Q.ev.map(i=>S[i]).join(' ')}»`;
   stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;
-   if(i===Q.a){b.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);snd('ok');st.quiz[qi]=tries===0;stars(tries===0?3:1);say(PRAISE[qi],'wow');if(!qt.hidden)openText(true);$('#qh').innerHTML=`<div class="hint"><small>Мәтінде былай жазылған:</small>${ev}</div>`;setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)});return}
-   tries++;b.classList.add('no');b.disabled=true;snd('no');
+   if(i===Q.a){b.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);snd('ok');st.quiz[qi]=tries===0;st.qs[qi]='ok';stars(tries===0?3:1);say(PRAISE[qi],'wow');if(!qt.hidden)openText(true);$('#qh').innerHTML=`<div class="hint"><small>Мәтінде былай жазылған:</small>${ev}</div>`;setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)});return}
+   tries++;(st.qw[qi]||(st.qw[qi]=[])).push(String(i));b.classList.add('no');b.disabled=true;snd('no');
    if(tries===1){say('Мәтінге тағы бір қара. Жауап сары түспен белгіленген сөйлемде.','sad');openText(true)}
-   else{const r=stage.querySelector(`.opt[data-i="${Q.a}"]`);r.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);st.quiz[qi]=false;say('Дұрыс жауап – осы. Келесіде өзің табасың!');setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)})}}));}}
+   else{const r=stage.querySelector(`.opt[data-i="${Q.a}"]`);r.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);st.quiz[qi]=false;st.qs[qi]='revealed';say('Дұрыс жауап – осы. Келесіде өзің табасың!');setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)})}}));}}
 /* 7 */
 function retell(){const order=L.order;let next=0;
  stage.innerHTML=buddy(L.retell.ask)+`<div class="cards3">${order.map(k=>`<button class="sc" data-k="${k}" aria-label="${SCN[k].c}">${scene(SCN[k].k)}<span class="n"></span></button>`).join('')}</div>`;
@@ -314,23 +321,54 @@ function retell(){const order=L.order;let next=0;
  function tell(){stage.innerHTML=buddy(L.retell.tell)+`<div class="cards3">${SCN.map((s,i)=>`<div><div class="sc ok">${scene(s.k)}<span class="n">${i+1}</span></div><p class="cap">${s.p}</p></div>`).join('')}</div>`;setMain('Айтып болдым',check);}
  function check(){const on=new Set();stage.innerHTML=adult('бала нені айтты? Айтқанын белгілеңіз.')+`<div class="checks">${CHECK.map((c,i)=>`<button class="check" data-i="${i}"><i></i>${c}</button>`).join('')}</div>`;
   stage.querySelectorAll('.check').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.classList.toggle('on');snd('tap')}));
-  setMain('Дайын',()=>{st.retell=on.size;stars(on.size,'retell');go(8)});}}
+  setMain('Дайын',()=>{st.retell=on.size;st.retellOn=[...on].sort((a,b)=>a-b);stars(on.size,'retell');go(8)});}}
 /* 9 */
 function finish(){const q=st.quiz.filter(Boolean).length,d=st.hot.wcpm-st.cold.wcpm;
  const B=[{n:L.n===1?'Алғашқы сабақ':`${L.n}-сабақ`,on:true,i:'<path d="M9 30 V6 M9 7 h17 l-4 6 l4 6 H9" stroke="#7a5600" stroke-width="3.4" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>'},{n:'Жылдамдық',on:d>0,i:'<path d="M20 3 L8 20 h9 l-3 13 L27 15 h-9z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'},{n:'Зерек',on:q>=3,i:'<circle cx="17" cy="17" r="13" fill="#fff" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="2.5" fill="#7a5600"/>'},{n:'Әңгімеші',on:st.retell>=4,i:'<path d="M5 7 h24 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 H14 l-7 6 v-6 H5 a3 3 0 0 1 -3 -3 V10 a3 3 0 0 1 3 -3z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'}];
  const prevBest=best&&best.hot;try{localStorage.setItem('oqy-l'+L.n,JSON.stringify({hot:Math.max(st.hot.wcpm,prevBest||0),stars:Math.max(st.stars,best&&best.stars||0)}))}catch(e){}
- stage.innerHTML=`<div class="hero"><div class="pup">${pup('wow')}</div><h1>Жарайсың${st.name?', '+esc(st.name):''}!</h1><p class="sub">${L.n}-сабақ аяқталды. Сен ${st.stars} жұлдыз жинадың.</p></div>
+ stage.innerHTML=`<div class="hero"><div class="pup">${pup('wow')}</div><h1>Жарайсың${st.name?', '+esc(st.name):''}!</h1><p class="sub">${L.n}-сабақ аяқталды. Сен ${st.stars} жұлдыз жинадың.</p><p class="saved" id="saved" role="status"></p></div>
  <div class="card"><div class="badges">${B.map(b=>`<div class="badge${b.on?'':' off'}"><div class="m"><svg viewBox="0 0 34 34">${b.i}</svg></div>${b.n}</div>`).join('')}</div></div>
  <div class="card sticker"><div class="s">${L.sticker.photo?`<img class="ph" style="border-radius:18px" src="../../img/oqy/${L.n}/${L.sticker.photo}.webp" alt="">`:pup('happy')}</div><div><h2>Жаңа стикер: ${L.sticker.name}</h2><p class="sub">Стикер жинағы: ${L.n}/40. Әр сабақ жаңа стикер береді.</p></div></div>
  <div class="card"><p style="margin:0;font-weight:800">${st.pred===L.pred.a?L.pred.ok:'Сен «'+esc(PRED[st.pred??0])+'» деп болжадың. '+L.pred.no}</p></div>
  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Ата-анаға есеп</h2><table class="report"><tr><td>Суық оқу</td><td>${st.cold.wcpm} сөз/мин</td></tr><tr><td>Ыстық оқу</td><td>${st.hot.wcpm} сөз/мин</td></tr><tr><td>Дәлдік (ыстық оқу)</td><td>${st.hot.acc}%</td></tr><tr><td>Деңгей мақсаты</td><td>${GOAL} сөз/мин</td></tr><tr><td>Сұраққа бірінші реттен жауап</td><td>${q}/4</td></tr><tr><td>Мазмұндау белгілері</td><td>${st.retell}/5</td></tr>${prevBest?`<tr><td>Бұрынғы рекорд</td><td>${prevBest} сөз/мин</td></tr>`:''}</table></div>
  ${L.next?`<a class="card lock next" href="../${L.next.n}/"><div class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div><b>Келесі: ${L.next.n}-сабақ «${L.next.title}»</b><p class="sub" style="font-size:15px">${L.next.note}</p></div></a>`:`<div class="card lock"><div class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><div><b>${L.n+1}-сабақ</b><p class="sub" style="font-size:15px">Жақында ашылады.</p></div></div>`}<a class="link" href="../">Барлық сабақтар</a>`;
- snd('win');later(confetti,200);setMain('Сабақты қайта өту',()=>{fresh();$('#stars').textContent=0;go(0)});}
+ saveResult();snd('win');later(confetti,200);setMain('Сабақты қайта өту',()=>{fresh();$('#stars').textContent=0;go(0)});}
+
+/* account: login shared with the whole site (storageKey tilkz-auth); results go to attempts/answers, the teacher sees them */
+const pendKey=()=>'oqy-pending:'+(USER?USER.id:'');
+function readPend(){try{return JSON.parse(localStorage.getItem(pendKey())||'[]')}catch(e){return []}}
+function writePend(a){try{localStorage.setItem(pendKey(),JSON.stringify(a))}catch(e){}}
+function resultRows(){const p=`oqy${L.n}-`,sp=x=>`${x.wcpm} сөз/мин, дәлдік ${x.acc}%`,met=x=>x.wcpm>=GOAL;
+ const r=[{item_id:p+'cold',skill:'O7',level:L.n,tries:[sp(st.cold)],status:met(st.cold)?'ok':'retry',first_correct:met(st.cold)},
+  {item_id:p+'hot',skill:'O6',level:L.n,tries:[sp(st.hot)],status:met(st.hot)?'ok':'retry',first_correct:met(st.hot)}];
+ QUIZ.forEach((q,i)=>r.push({item_id:p+'q'+(i+1),skill:q.skill||['O1','O2','O3','O4'][i]||'O3',level:L.n,tries:st.qw[i]||[],status:st.qs[i]||'revealed',first_correct:!!st.quiz[i]}));
+ r.push({item_id:p+'retell',skill:'O5',level:L.n,tries:[`${st.retell}/${CHECK.length}`,...st.retellOn.map(i=>CHECK[i])],status:st.retell>=4?'ok':'retry',first_correct:st.retell>=4});
+ return r;}
+async function pushResult(res){
+ const a=await sb.from('attempts').insert({bank_id:res.bank_id,mode:'practice',started_at:res.started}).select('id').single();if(a.error)throw a.error;
+ const now=new Date().toISOString();
+ const b=await sb.from('answers').insert(res.rows.map(r=>({...r,attempt_id:a.data.id,bank_id:res.bank_id,updated_at:now})));if(b.error)throw b.error;
+ const c=await sb.from('attempts').update({finished_at:now,first_correct:res.rows.filter(r=>r.first_correct).length,total:res.rows.length}).eq('id',a.data.id);if(c.error)throw c.error;}
+function paintSaved(state){const el=$('#saved');if(!el)return;el.className='saved'+(state==='ok'?' ok':'');
+ el.innerHTML=state==='ok'?'✓ Нәтиже сақталды. Мұғалімің оны көреді.':state==='wait'?'Нәтиже сақталып жатыр…':state==='fail'?'Нәтиже әлі жіберілмеді: интернетті тексер. <button type="button" id="retry">Қайта жіберу</button>':'Нәтиже осы құрылғыда ғана сақталды.';
+ const b=$('#retry');if(b)b.addEventListener('click',()=>{paintSaved('wait');flushPending().then(ok=>paintSaved(ok?'ok':'fail'))});}
+async function flushPending(){if(!sb||!USER)return false;const q=readPend();let ok=true;
+ for(const res of q.slice()){try{await pushResult(res);writePend(readPend().filter(x=>x.key!==res.key))}catch(e){console.warn(e);ok=false;break}}
+ return ok;}
+function saveResult(){if(!USER){paintSaved('guest');return}
+ const res={key:Date.now()+'-'+Math.random().toString(36).slice(2,7),bank_id:'oqy-'+L.n,started:st.started||new Date().toISOString(),rows:resultRows()};
+ writePend(readPend().concat(res));paintSaved('wait');flushPending().then(ok=>paintSaved(ok?'ok':'fail'));}
+async function authBoot(){try{if(!SB_CFG||!window.supabase)return;
+ sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'tilkz-auth'}});
+ const {data:{session}}=await sb.auth.getSession();if(!session)return;USER=session.user;
+ const r=await sb.from('students').select('first_name,last_name').eq('user_id',USER.id).maybeSingle();PROF=r.data||null;
+ if(PROF&&!st.name)st.name=PROF.first_name;if(st.step===0)welcome();flushPending();}catch(e){console.warn(e)}}
+addEventListener('online',()=>flushPending());
 
 /* confetti */
 function confetti(){if(reduce)return;const c=$('#fx'),x=c.getContext('2d'),dpr=devicePixelRatio||1;c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.scale(dpr,dpr);const cols=['#ffc22e','#ff6a48','#3ea6f5','#23a862','#ff9c9c'];let p=Array.from({length:110},()=>({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,r:Math.random()*6+4,a:Math.random()*6,c:cols[Math.floor(Math.random()*5)]}));let f=0;
  const fr=()=>{x.clearRect(0,0,innerWidth,innerHeight);p.forEach(q=>{q.vy+=.32;q.x+=q.vx;q.y+=q.vy;q.a+=.2;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=q.c;x.fillRect(-q.r/2,-q.r/3,q.r,q.r/1.6);x.restore()});if(++f<150)requestAnimationFrame(fr);else x.clearRect(0,0,innerWidth,innerHeight)};fr();}
-go(0);
+go(0);authBoot();
 }
 </script>
 </body>
