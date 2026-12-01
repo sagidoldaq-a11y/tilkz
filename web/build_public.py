@@ -110,11 +110,19 @@ for hw in kz0_hw:
              .replace("/*__T_DESC__*/", html.escape(hw["meta"]["desc"])))
     (d / "index.html").write_text(ht, encoding="utf-8")
     shutil.copyfile(here / f"kz0-slides{n}.html", d / "slides" / "index.html")
-# 6) «Оқы. Түсін. Айт.» – 2–4-сыныпқа арналған оқу тренажері: web/oqy.html (курс беті) + web/oqy-N.html (сабақтар)
+# 6) «Оқы. Түсін. Айт.» – 2–4-сыныпқа арналған оқу тренажері
+#    web/oqy.html – курс беті; web/oqy-lesson.html – сабақ үлгісі; web/oqy-lessons/N.json – әр сабақтың мазмұны
+import json as _json, html as _html
 (root / "oqy").mkdir(exist_ok=True)
 shutil.copyfile(here / "oqy.html", root / "oqy" / "index.html")
-for f in sorted(here.glob("oqy-*.html")):
-    d = root / "oqy" / f.stem.split("-")[1]
+_tpl = (here / "oqy-lesson.html").read_text(encoding="utf-8")
+for f in sorted((here / "oqy-lessons").glob("*.json"), key=lambda x: int(x.stem)):
+    L = _json.loads(f.read_text(encoding="utf-8"))
+    page = (_tpl.replace("/*LESSON*/", _json.dumps(L, ensure_ascii=False).replace("</", "<\\/"))
+                .replace("{{TITLE}}", _html.escape(L["title"]))
+                .replace("{{DESC}}", _html.escape(L["desc"]))
+                .replace("{{N}}", str(L["n"])))
+    d = root / "oqy" / str(L["n"])
     d.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(f, d / "index.html")
+    (d / "index.html").write_text(page, encoding="utf-8")
 print("ok", root / "index.html", out / "index.html", tout / "index.html", gout / "index.html")

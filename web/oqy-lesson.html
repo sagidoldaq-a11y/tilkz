@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<title>Ақбота мен күшік — 1-сабақ | Оқы. Түсін. Айт. | aitil</title>
-<meta name="description" content="2-сыныпқа арналған қазақша оқу сабағы: кілт сөздер, бір минуттық оқу, түсіну сұрақтары, суретпен мазмұндау. Ойын түрінде, 15 минут.">
-<link rel="canonical" href="https://aitil.kz/oqy/1/">
-<meta property="og:title" content="Ақбота мен күшік — 1-сабақ">
+<title>{{TITLE}} — {{N}}-сабақ | Оқы. Түсін. Айт. | aitil</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="https://aitil.kz/oqy/{{N}}/">
+<meta property="og:title" content="{{TITLE}} — {{N}}-сабақ">
 <meta property="og:description" content="Оқы. Түсін. Айт. — 2–4-сыныпқа арналған оқу тренажері">
 <meta property="og:image" content="https://aitil.kz/img/og.jpg">
 <script>try{var t=localStorage.getItem("tilkz-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE children's reading game: warm, bright, one clear task per screen
-   IDEA the story's own road: Ақбота walks from school to home; the lesson is that road, 8 stations
+   IDEA the lesson is a road from school to home with 8 stations; Ақтөс the puppy walks it
    PICTURE Ақтөс the puppy (mascot) travelling the road; drawn story scenes for cards and retelling
    COLOUR sky blue band, white ground, coral action, sun-yellow stars; deep night blue in dark
    TYPE Nunito 800/900 for headings and the reading text, Nunito 600 body
@@ -153,6 +153,8 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
 .report td{padding:8px 0;border-bottom:1px solid var(--line)}
 .report td:last-child{text-align:right;font-weight:900;white-space:nowrap}
 .lock{display:flex;gap:12px;align-items:center;opacity:.8}
+.lock.next{opacity:1;text-decoration:none;color:var(--ink);border-color:var(--sky)}
+.lock.next .k{background:var(--sky);color:#fff}
 .lock .k{width:44px;height:44px;border-radius:12px;background:var(--line);display:grid;place-items:center;flex:none}
 .link{border:0;background:none;color:var(--sky);font-weight:900;padding:8px;justify-self:center;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
 .center{text-align:center}
@@ -165,7 +167,7 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
 <div class="app">
   <header class="top">
     <div class="toprow">
-      <div class="steplabel" id="steplabel">1-сабақ</div>
+      <div class="steplabel" id="steplabel">{{N}}-сабақ</div>
       <span class="chip" id="starchip" aria-label="Жұлдыздар"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffc22e" stroke="#e0a000" stroke-width="1"/></svg><b id="stars">0</b></span>
       <button class="mute" id="mute" aria-label="Дыбыс"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
     </div>
@@ -177,20 +179,11 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
 <canvas id="fx"></canvas>
 <script>
 {
-const S=["Ақбота мектептен келе жатты.","Жол жиегінде кішкентай күшік отыр екен.","Күшік қалтырап, қыңсылап тұр.","Ақбота оны құшағына алды.","Үйге әкеліп, жылы сүт берді.","Күшік сүтті тез ішіп қойды.","Сосын құйрығын бұлғаңдатып, ойнай бастады.","Ақбота оған Ақтөс деп ат қойды.","Енді екеуі ажырамас дос."];
-const W=[];S.forEach((s,si)=>s.split(' ').forEach(t=>W.push({t,si})));
-const GOAL=40;
+const L=/*LESSON*/;
+const S=L.sentences,GOAL=L.goal,KEYS=L.keys,PRED=L.pred.opts,QUIZ=L.quiz,SCN=L.scenes,CHECK=L.check;
+const W=[];S.forEach((s,si)=>s.split(' ').forEach(t=>{if(!/[\p{L}\d]/u.test(t)&&W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else W.push({t,si})}));
 const STEPS=['Кілт сөздер','Болжау','Суық оқу','Үлгімен оқу','Қайталап оқу','Сұрақтар','Мазмұндау','Ыстық оқу'];
-const KEYS=[{w:'қалтырап',m:'тоңғаннан дірілдеп',p:'cold'},{w:'қыңсылап',m:'жіңішке дауыспен жылап',p:'whine'},{w:'құшағына алды',m:'екі қолымен көтеріп, өзіне қысты',p:'hug'},{w:'ажырамас дос',m:'ешқашан айырылмайтын дос',p:'friends'}];
-const PRED=['Қыз бен күшік дос болады','Күшік қашып кетеді','Ақбота мектепке кешігеді'];
-const QUIZ=[
- {q:'Ақбота күшікті қай жерден көрді?',o:['Мектептен','Жол жиегінен','Ауладан'],a:1,ev:[1]},
- {q:'Күшік неге қалтырап тұрды?',o:['Тоңып, жалғыз қалғандықтан','Ойнағысы келгендіктен','Тойып алғандықтан'],a:0,ev:[2]},
- {q:'Ақбота қандай қыз?',o:['Ашуланшақ','Мейірімді','Жалқау'],a:1,ev:[3,4]},
- {q:'Күшіктің қуанғанын қайдан білеміз?',o:['Күшік «рақмет» деді','Күшік ұйықтап қалды','Құйрығын бұлғаңдатып, ойнай бастады'],a:2,ev:[6]}];
 const PRAISE=['Дұрыс!','Жарайсың!','Тамаша!','Дәл таптың!'];
-const SCN=[{k:'road',c:'Жолда'},{k:'home',c:'Үйде'},{k:'play',c:'Дос болды'}];
-const CHECK=['Күшік жолда қалтырап отырды','Ақбота оны үйге әкелді','Күшікке жылы сүт берді','Ат қойып, екеуі дос болды','Толық сөйлеммен, өз сөзімен айтты'];
 const $=s=>document.querySelector(s);
 const stage=$('#stage'),mainBtn=$('#main'),scroller=$('#scroll');
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -198,7 +191,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st,onMain=null,timers=[];
 function fresh(){st={step:0,name:'',stars:0,cold:null,hot:null,pred:null,flipped:new Set(),practice:[],quiz:[],retell:0,awarded:{}};}
 fresh();
-let best=null;try{best=JSON.parse(localStorage.getItem('oqy-l1')||'null')}catch(e){}
+let best=null;try{best=JSON.parse(localStorage.getItem('oqy-l'+L.n)||'null')}catch(e){}
 
 /* drawings */
 function head(m){const sad=m==='sad'||m==='cold';const mouth=m==='wow'?'<ellipse cx="50" cy="69" rx="5" ry="6" fill="#23201e"/>':sad?'<path d="M43 70 Q50 65 57 70" stroke="#23201e" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M42 66 Q50 72 58 66" stroke="#23201e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 69 Q50 79 54 69Z" fill="#ff7a8a"/>';
@@ -211,8 +204,8 @@ function girl(x,y,s,pose='walk',bag=false){const sk='#f2c49b',arms={walk:'M22 54
  return `<g transform="translate(${x} ${y}) scale(${s})">${bag?'<rect x="34" y="50" width="16" height="26" rx="5" fill="#ff8a3d"/>':''}<circle cx="11" cy="30" r="7" fill="#2e1e18"/><circle cx="49" cy="30" r="7" fill="#2e1e18"/><circle cx="13" cy="21" r="4.5" fill="#ff6a48"/><circle cx="47" cy="21" r="4.5" fill="#ff6a48"/><rect x="21" y="86" width="7" height="24" rx="3" fill="${sk}"/><rect x="32" y="86" width="7" height="24" rx="3" fill="${sk}"/><rect x="18" y="107" width="12" height="7" rx="3.5" fill="#33302e"/><rect x="31" y="107" width="12" height="7" rx="3.5" fill="#33302e"/><path d="M15 92 L22 50 Q30 46 38 50 L45 92Z" fill="#3557a6"/><path d="M24 50 L30 58 L36 50Z" fill="#fff"/><path d="${arms}" stroke="${sk}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="32" r="14" fill="${sk}"/><path d="M16 32 Q16 16 30 16 Q44 16 44 32 Q40 22 30 23 Q20 22 16 32Z" fill="#2e1e18"/><circle cx="25" cy="33" r="1.9" fill="#2e1e18"/><circle cx="35" cy="33" r="1.9" fill="#2e1e18"/><path d="M26 38 Q30 41.5 34 38" stroke="#2e1e18" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="21.5" cy="37" r="2.6" fill="#ff9c9c" opacity=".6"/><circle cx="38.5" cy="37" r="2.6" fill="#ff9c9c" opacity=".6"/></g>`;}
 const heart=(x,y,s,c='#ff6a48')=>`<path transform="translate(${x} ${y}) scale(${s})" d="M10 6 C10 -1 0 -1 0 6 C0 13 10 18 10 22 C10 18 20 13 20 6 C20 -1 10 -1 10 6Z" fill="${c}"/>`;
 const sky=(id,a,b)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>`;
-const PHOTO=['cold','whine','hug','friends','road','home','play'],POS={cold:'42% 60%',whine:'50% 55%',hug:'50% 78%',friends:'40% 60%',road:'50% 50%',home:'45% 60%',play:'50% 60%'};
-function scene(k){if(PHOTO.includes(k))return `<img class="ph" src="../../img/oqy/${k}.webp" style="object-position:${POS[k]}" alt="" draggable="false">`;let g='';
+const PHOTO=Object.keys(L.photos),POS=L.photos;
+function scene(k){if(PHOTO.includes(k))return `<img class="ph" src="../../img/oqy/${L.n}/${k}.webp" style="object-position:${POS[k]}" alt="" draggable="false">`;let g='';
  if(k==='road')g=`${sky('gr','#9fd8ff','#e8f6ff')}<rect width="300" height="190" fill="url(#gr)"/><circle cx="258" cy="36" r="17" fill="#ffd35c"/><path d="M0 120 Q70 92 150 112 T300 104 V190 H0Z" fill="#a8de8e"/><path d="M0 136 Q90 120 300 132 V190 H0Z" fill="#8bcf74"/><path d="M0 170 Q150 132 300 150 L300 168 Q150 152 0 190Z" fill="#eadfcd"/><rect x="18" y="74" width="54" height="44" rx="3" fill="#f4b860"/><path d="M12 76 L45 52 L78 76Z" fill="#e2704b"/><rect x="38" y="96" width="14" height="22" fill="#9a5b34"/><rect x="24" y="84" width="10" height="9" fill="#fff"/><rect x="56" y="84" width="10" height="9" fill="#fff"/><path d="M45 52 V36" stroke="#555" stroke-width="2"/><path d="M45 36 h14 l-4 5 l4 5 h-14Z" fill="#3ea6f5"/>${girl(196,44,.98,'walk',true)}${dog(104,138,.5,'cold')}`;
  if(k==='home')g=`<rect width="300" height="190" fill="#ffe5c4"/><rect y="138" width="300" height="52" fill="#e2b887"/><rect x="26" y="26" width="76" height="58" rx="6" fill="#bfe6ff" stroke="#fff" stroke-width="6"/><path d="M64 26 V84 M26 55 H102" stroke="#fff" stroke-width="4"/><ellipse cx="150" cy="170" rx="70" ry="10" fill="#d49e6a"/><ellipse cx="160" cy="168" rx="24" ry="7" fill="#fff"/><ellipse cx="160" cy="166" rx="18" ry="4" fill="#fffdf4"/>${dog(132,124,.55,'happy',12)}${girl(206,48,.98,'hug')}`;
  if(k==='play')g=`${sky('gp','#a7deff','#effaff')}<rect width="300" height="190" fill="url(#gp)"/><circle cx="40" cy="34" r="17" fill="#ffd35c"/><path d="M0 132 Q150 112 300 130 V190 H0Z" fill="#8bcf74"/><circle cx="246" cy="158" r="13" fill="#ff6a48"/><path d="M234 156 Q246 150 258 156" stroke="#fff" stroke-width="3" fill="none"/>${girl(64,42,.98,'up')}${dog(176,110,.56,'happy',-12)}${heart(126,36,1.1)}${heart(150,18,.7,'#ff9c9c')}`;
@@ -250,12 +243,12 @@ function drawRoad(){const svg=$('#road'),w=svg.clientWidth||600,h=56,a=46,b=w-46
  <g transform="translate(${w-32} ${h/2-12})"><rect x="3" y="12" width="26" height="18" rx="2" fill="#fff"/><path d="M0 13 L16 0 L32 13Z" fill="#ff6a48"/><rect x="12" y="19" width="8" height="11" fill="#ffc22e"/></g>
  ${xs.map((x,i)=>{const done=i+1<step||step>8,cur=i+1===step;return `<circle cx="${x}" cy="${ys[i]}" r="${cur?12:9}" fill="${done?'#ffc22e':'#fff'}" fill-opacity="${done||cur?1:.45}" stroke="${cur?'#ffc22e':'none'}" stroke-width="3"/>${done?`<path d="M${x-4} ${ys[i]} l3 3 l5 -6" stroke="#7a5600" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:''}`}).join('')}
  <svg x="${pos[0]-19}" y="${pos[1]-34}" width="38" height="38" viewBox="0 0 100 100">${head('happy')}</svg>`;
- $('#steplabel').textContent=step<1?'1-сабақ · Ақбота мен күшік':step>8?'1-сабақ аяқталды':`${step}/8 · ${STEPS[step-1]}`;}
+ $('#steplabel').textContent=step<1?`${L.n}-сабақ · ${L.title}`:step>8?`${L.n}-сабақ аяқталды`:`${step}/8 · ${STEPS[step-1]}`;}
 const roadObs=new ResizeObserver(drawRoad);roadObs.observe($('#road'));
 function go(n){clearAll();st.step=n;drawRoad();scroller.scrollTop=0;[welcome,words,predict,()=>reading('cold'),model,practice,quiz,retell,()=>reading('hot'),finish][n]();}
 
 /* 0 */
-function welcome(){stage.innerHTML=`<div class="hero"><div class="pup">${pup('happy')}</div><h1>Сәлем! Мен Ақтөспін.</h1><p class="sub">Бүгін бірге «Ақбота мен күшік» әңгімесін оқимыз.</p><div class="facts"><span class="fact">8 қадам</span><span class="fact">15 минуттай</span><span class="fact">Жұлдыз жинайсың</span></div><label class="field" for="name"><span>Атың кім?</span><input id="name" maxlength="20" autocomplete="off" placeholder="Атыңды жаз"></label><a class="link" href="../">Барлық сабақтар</a></div>`;
+function welcome(){stage.innerHTML=`<div class="hero"><div class="pup">${pup('happy')}</div><h1>Сәлем! Мен Ақтөспін.</h1><p class="sub">${L.welcome}</p><div class="facts"><span class="fact">8 қадам</span><span class="fact">15 минуттай</span><span class="fact">Жұлдыз жинайсың</span></div><label class="field" for="name"><span>Атың кім?</span><input id="name" maxlength="20" autocomplete="off" placeholder="Атыңды жаз"></label><a class="link" href="../">Барлық сабақтар</a></div>`;
  const inp=$('#name');inp.value=st.name;inp.addEventListener('keydown',e=>{if(e.key==='Enter')mainBtn.click()});
  setMain('Бастайық!',()=>{st.name=inp.value.trim();go(1)});}
 /* 1 */
@@ -263,7 +256,7 @@ function words(){stage.innerHTML=buddy(`${st.name?esc(st.name)+', а':'А'}лд�
  const upd=()=>{const left=4-st.flipped.size;setMain(left?`Тағы ${left} карточка`:'Жалғастыру',()=>go(2),!left)};
  stage.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;b.classList.toggle('open');if(!st.flipped.has(i)){st.flipped.add(i);stars(1);if(st.flipped.size===4)say('Жарайсың! Төрт сөздің бәрін білесің.')}speak(KEYS[i].w);upd();}));upd();}
 /* 2 */
-function predict(){stage.innerHTML=`<h2>Ақбота мен күшік</h2><div class="scene">${scene('road')}</div>`+buddy('Тақырып пен суретке қара. Әңгіме не туралы болады?')+`<div class="opts">${PRED.map((p,i)=>`<button class="opt${st.pred===i?' sel':''}" data-i="${i}"><i>${'АӘБ'[i]}</i>${p}</button>`).join('')}</div>`;
+function predict(){stage.innerHTML=`<h2>${L.title}</h2><div class="scene">${scene(L.pred.scene)}</div>`+buddy(L.pred.ask)+`<div class="opts">${PRED.map((p,i)=>`<button class="opt${st.pred===i?' sel':''}" data-i="${i}"><i>${'АӘБ'[i]}</i>${p}</button>`).join('')}</div>`;
  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{st.pred=+b.dataset.i;stage.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));stars(1,'pred');say('Қызық болжам! Оқығанда тексереміз.');setMain('Жалғастыру',()=>go(3));}));
  setMain('Жалғастыру',()=>go(3),st.pred!==null);}
 /* 3 & 8 */
@@ -286,7 +279,7 @@ function reading(kind){const R={t0:0,el:60,last:null,err:new Set()},hot=kind==='
   stars(3+(wcpm>=GOAL?2:0),'hot');grow();if(d>0){snd('win');later(confetti,300)}setMain('Нәтижені көру',()=>go(9));}}
 /* 4 */
 function syl(t){return (t.match(/[аәеиоөұүуыіэюяё]/gi)||[1]).length}
-function model(){stage.innerHTML=buddy(kk?'Енді мен оқимын. Тыңда да, жарық жүгірген сөзді бірге сыбырлап оқы.':'Жарық жүгірген сөзді бақыла да, бірге сыбырлап оқы.')+`<h2>Ақбота мен күшік</h2>`+textHTML();
+function model(){stage.innerHTML=buddy(kk?'Енді мен оқимын. Тыңда да, жарық жүгірген сөзді бірге сыбырлап оқы.':'Жарық жүгірген сөзді бақыла да, бірге сыбырлап оқы.')+`<h2>${L.title}</h2>`+textHTML();
  let played=false;setMain('Бастау',play);
  function play(){clearAll();const sp=stage.querySelectorAll('.w');sp.forEach(s=>s.classList.remove('on','done'));setMain('Тыңдап отырмын…',null,false);let i=0,cur=-1;
   const tick=()=>{if(cur>=0)sp[cur].classList.replace('on','done');if(i>=W.length){end();return}if(W[i].si!==(W[i-1]||{}).si&&kk)speak(S[W[i].si],.8);cur=i;sp[i].classList.add('on');const t=W[i].t;i++;later(tick,260+210*syl(t)+(/[.!?]$/.test(t)?650:/,$/.test(t)?300:0))};tick();}
@@ -300,7 +293,7 @@ function practice(){const P={run:false,t0:0};
  render();}
 /* 6 */
 function quiz(){let qi=0;show();
- function show(){const Q=QUIZ[qi];let tries=0;stage.innerHTML=`<span class="qnum">${qi+1}/4 сұрақ</span><h2>${Q.q}</h2><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'АӘБ'[i]}</i>${o}</button>`).join('')}</div><div id="qh"></div>`+buddy('Ойланып, бір жауапты таңда.')+`<button class="link" id="tt">Мәтінді ашу</button><div id="qt" hidden><h2 style="margin-bottom:10px">Ақбота мен күшік</h2>${textHTML()}</div>`;
+ function show(){const Q=QUIZ[qi];let tries=0;stage.innerHTML=`<span class="qnum">${qi+1}/4 сұрақ</span><h2>${Q.q}</h2><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'АӘБ'[i]}</i>${o}</button>`).join('')}</div><div id="qh"></div>`+buddy('Ойланып, бір жауапты таңда.')+`<button class="link" id="tt">Мәтінді ашу</button><div id="qt" hidden><h2 style="margin-bottom:10px">${L.title}</h2>${textHTML()}</div>`;
   const qt=$('#qt'),tt=$('#tt');
   const openText=hl=>{qt.hidden=false;tt.textContent='Мәтінді жабу';if(hl)qt.querySelectorAll('.w').forEach(w=>{if(Q.ev.includes(W[+w.dataset.i].si))w.classList.add('ev')});later(()=>(qt.querySelector('.w.ev')||qt).scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),80)};
   tt.addEventListener('click',()=>{if(qt.hidden)openText(false);else{qt.hidden=true;tt.textContent='Мәтінді ашу'}});
@@ -312,26 +305,26 @@ function quiz(){let qi=0;show();
    if(tries===1){say('Мәтінге тағы бір қара. Жауап сары түспен белгіленген сөйлемде.','sad');openText(true)}
    else{const r=stage.querySelector(`.opt[data-i="${Q.a}"]`);r.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);st.quiz[qi]=false;say('Дұрыс жауап – осы. Келесіде өзің табасың!');setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)})}}));}}
 /* 7 */
-function retell(){const order=[2,0,1];let next=0;
- stage.innerHTML=buddy('Суреттерді әңгімедегі ретпен түрт. Не бірінші болды?')+`<div class="cards3">${order.map(k=>`<button class="sc" data-k="${k}" aria-label="${SCN[k].c}">${scene(SCN[k].k)}<span class="n"></span></button>`).join('')}</div>`;
+function retell(){const order=L.order;let next=0;
+ stage.innerHTML=buddy(L.retell.ask)+`<div class="cards3">${order.map(k=>`<button class="sc" data-k="${k}" aria-label="${SCN[k].c}">${scene(SCN[k].k)}<span class="n"></span></button>`).join('')}</div>`;
  setMain('Суреттерді ретте',null,false);
  stage.querySelectorAll('.sc').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('ok'))return;const k=+b.dataset.k;
   if(k===next){b.classList.add('ok');b.querySelector('.n').textContent=++next;snd('ok');if(next===3){stars(3,'order');say('Дұрыс ретпен қойдың!','wow');setMain('Әрі қарай',tell)}}
-  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');snd('no');say(next?'Сосын не болды? Ойланып көр.':'Әңгіме қалай басталды? Ойланып көр.','sad')}}));
- function tell(){stage.innerHTML=buddy('Енді суреттерге қарап, әңгімені өз сөзіңмен айтып бер. Үлкен кісі тыңдасын.')+`<div class="cards3">${SCN.map((s,i)=>`<div><div class="sc ok">${scene(s.k)}<span class="n">${i+1}</span></div><p class="cap">${['Басында…','Сосын…','Соңында…'][i]}</p></div>`).join('')}</div>`;setMain('Айтып болдым',check);}
+  else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no');snd('no');say(next?L.retell.hintNext:L.retell.hintFirst,'sad')}}));
+ function tell(){stage.innerHTML=buddy(L.retell.tell)+`<div class="cards3">${SCN.map((s,i)=>`<div><div class="sc ok">${scene(s.k)}<span class="n">${i+1}</span></div><p class="cap">${s.p}</p></div>`).join('')}</div>`;setMain('Айтып болдым',check);}
  function check(){const on=new Set();stage.innerHTML=adult('бала нені айтты? Айтқанын белгілеңіз.')+`<div class="checks">${CHECK.map((c,i)=>`<button class="check" data-i="${i}"><i></i>${c}</button>`).join('')}</div>`;
   stage.querySelectorAll('.check').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;on.has(i)?on.delete(i):on.add(i);b.classList.toggle('on');snd('tap')}));
   setMain('Дайын',()=>{st.retell=on.size;stars(on.size,'retell');go(8)});}}
 /* 9 */
 function finish(){const q=st.quiz.filter(Boolean).length,d=st.hot.wcpm-st.cold.wcpm;
- const B=[{n:'Алғашқы сабақ',on:true,i:'<path d="M9 30 V6 M9 7 h17 l-4 6 l4 6 H9" stroke="#7a5600" stroke-width="3.4" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>'},{n:'Жылдамдық',on:d>0,i:'<path d="M20 3 L8 20 h9 l-3 13 L27 15 h-9z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'},{n:'Зерек',on:q>=3,i:'<circle cx="17" cy="17" r="13" fill="#fff" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="2.5" fill="#7a5600"/>'},{n:'Әңгімеші',on:st.retell>=4,i:'<path d="M5 7 h24 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 H14 l-7 6 v-6 H5 a3 3 0 0 1 -3 -3 V10 a3 3 0 0 1 3 -3z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'}];
- const prevBest=best&&best.hot;try{localStorage.setItem('oqy-l1',JSON.stringify({hot:Math.max(st.hot.wcpm,prevBest||0),stars:Math.max(st.stars,best&&best.stars||0)}))}catch(e){}
- stage.innerHTML=`<div class="hero"><div class="pup">${pup('wow')}</div><h1>Жарайсың${st.name?', '+esc(st.name):''}!</h1><p class="sub">1-сабақ аяқталды. Сен ${st.stars} жұлдыз жинадың.</p></div>
+ const B=[{n:L.n===1?'Алғашқы сабақ':`${L.n}-сабақ`,on:true,i:'<path d="M9 30 V6 M9 7 h17 l-4 6 l4 6 H9" stroke="#7a5600" stroke-width="3.4" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>'},{n:'Жылдамдық',on:d>0,i:'<path d="M20 3 L8 20 h9 l-3 13 L27 15 h-9z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'},{n:'Зерек',on:q>=3,i:'<circle cx="17" cy="17" r="13" fill="#fff" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="2.5" fill="#7a5600"/>'},{n:'Әңгімеші',on:st.retell>=4,i:'<path d="M5 7 h24 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 H14 l-7 6 v-6 H5 a3 3 0 0 1 -3 -3 V10 a3 3 0 0 1 3 -3z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'}];
+ const prevBest=best&&best.hot;try{localStorage.setItem('oqy-l'+L.n,JSON.stringify({hot:Math.max(st.hot.wcpm,prevBest||0),stars:Math.max(st.stars,best&&best.stars||0)}))}catch(e){}
+ stage.innerHTML=`<div class="hero"><div class="pup">${pup('wow')}</div><h1>Жарайсың${st.name?', '+esc(st.name):''}!</h1><p class="sub">${L.n}-сабақ аяқталды. Сен ${st.stars} жұлдыз жинадың.</p></div>
  <div class="card"><div class="badges">${B.map(b=>`<div class="badge${b.on?'':' off'}"><div class="m"><svg viewBox="0 0 34 34">${b.i}</svg></div>${b.n}</div>`).join('')}</div></div>
- <div class="card sticker"><div class="s">${pup('happy')}</div><div><h2>Жаңа стикер: Ақтөс</h2><p class="sub">Стикер жинағы: 1/40. Әр сабақ жаңа стикер береді.</p></div></div>
- <div class="card"><p style="margin:0;font-weight:800">${st.pred===0?'Болжамың дәл шықты: қыз бен күшік дос болды!':'Сен «'+PRED[st.pred??1]+'» деп болжадың. Ал шынында қыз бен күшік дос болды!'}</p></div>
+ <div class="card sticker"><div class="s">${L.sticker.photo?`<img class="ph" style="border-radius:18px" src="../../img/oqy/${L.n}/${L.sticker.photo}.webp" alt="">`:pup('happy')}</div><div><h2>Жаңа стикер: ${L.sticker.name}</h2><p class="sub">Стикер жинағы: ${L.n}/40. Әр сабақ жаңа стикер береді.</p></div></div>
+ <div class="card"><p style="margin:0;font-weight:800">${st.pred===L.pred.a?L.pred.ok:'Сен «'+esc(PRED[st.pred??0])+'» деп болжадың. '+L.pred.no}</p></div>
  <div class="card"><h2 style="font-size:20px;margin-bottom:6px">Ата-анаға есеп</h2><table class="report"><tr><td>Суық оқу</td><td>${st.cold.wcpm} сөз/мин</td></tr><tr><td>Ыстық оқу</td><td>${st.hot.wcpm} сөз/мин</td></tr><tr><td>Дәлдік (ыстық оқу)</td><td>${st.hot.acc}%</td></tr><tr><td>Деңгей мақсаты</td><td>${GOAL} сөз/мин</td></tr><tr><td>Сұраққа бірінші реттен жауап</td><td>${q}/4</td></tr><tr><td>Мазмұндау белгілері</td><td>${st.retell}/5</td></tr>${prevBest?`<tr><td>Бұрынғы рекорд</td><td>${prevBest} сөз/мин</td></tr>`:''}</table></div>
- <div class="card lock"><div class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><div><b>2-сабақ: «Түйе»</b><p class="sub" style="font-size:15px">Жақында ашылады.</p></div></div><a class="link" href="../">Барлық сабақтар</a>`;
+ ${L.next?`<a class="card lock next" href="../${L.next.n}/"><div class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div><b>Келесі: ${L.next.n}-сабақ «${L.next.title}»</b><p class="sub" style="font-size:15px">${L.next.note}</p></div></a>`:`<div class="card lock"><div class="k"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--soft)" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><div><b>${L.n+1}-сабақ</b><p class="sub" style="font-size:15px">Жақында ашылады.</p></div></div>`}<a class="link" href="../">Барлық сабақтар</a>`;
  snd('win');later(confetti,200);setMain('Сабақты қайта өту',()=>{fresh();$('#stars').textContent=0;go(0)});}
 
 /* confetti */

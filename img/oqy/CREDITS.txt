@@ -1,4 +1,6 @@
-«Оқы. Түсін. Айт.» 1-сабақ фотолары – Pexels (pexels.com/license, тегін, коммерциялық қолдануға болады)
+«Оқы. Түсін. Айт.» сабақтарының фотолары – Pexels (pexels.com/license: тегін, коммерциялық қолдануға болады)
+
+1-сабақ «Ақбота мен күшік» (img/oqy/1/)
 cold.webp     https://www.pexels.com/photo/35524546/
 whine.webp    https://www.pexels.com/photo/33182938/
 hug.webp      https://www.pexels.com/photo/38979917/
@@ -6,3 +8,12 @@ friends.webp  https://www.pexels.com/photo/4453135/
 road.webp     https://www.pexels.com/photo/27577569/
 home.webp     https://www.pexels.com/photo/8057552/
 play.webp     https://www.pexels.com/photo/4453130/
+
+2-сабақ «Түйе» (img/oqy/2/)
+desert.webp   https://www.pexels.com/photo/35972428/
+hump.webp     https://www.pexels.com/photo/5493109/
+foot.webp     https://www.pexels.com/photo/37754436/
+lashes.webp   https://www.pexels.com/photo/20712940/
+camel.webp    https://www.pexels.com/photo/11042744/
+caravan.webp  https://www.pexels.com/photo/33566019/
+sticker.webp  https://www.pexels.com/photo/8379347/
