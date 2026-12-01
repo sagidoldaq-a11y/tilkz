@@ -57,6 +57,7 @@ out.mkdir(exist_ok=True)
 (out / "index.html").write_text(head + body + "</body></html>", encoding="utf-8")
 # 2а) Сынақ беті: орыс сыныптарына арналған тек 1-нұсқа (сатып алмас бұрын көріп шығуға).
 #     Бетке басқа нұсқалар мүлде енгізілмейді; тіл ауыстырылса да сол бір нұсқа көрінеді. Тіркелу жоқ.
+#     Алғаш ашылғанда интерфейс орысша; кейін ата-ана ауыстырған тіл сақталады (түсініктеме, кеңес сол тілде).
 demo = tpl
 for ph in [m for m in __import__("re").findall(r"/\*__BANK[A-Z0-9_]*__\*/null", demo)]:
     demo = demo.replace(ph, json.dumps(bank3, ensure_ascii=False).replace("</", "<\\/") if ph == "/*__BANK_L2_V2__*/null" else "null")
@@ -74,7 +75,7 @@ demo = demo.replace("</style>", ".brand a.home{font-family:var(--f-ui);font-weig
                                  ".brand a.home .ai{color:var(--accent);font:inherit;letter-spacing:inherit}\n"
                                  "@media (max-width:880px){.brand a.home{font-size:19px}}\n@media (orientation:landscape) and (max-height:520px){.brand a.home{font-size:18px}}\n</style>", 1)
 demo = demo.replace("<title>aitil</title>", "<title>НЗМ, БИЛ. Қазақ тілі – aitil</title>", 1)
-demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{localStorage.setItem("tilkz-lang","ru")}catch(e){}</script>', 1)
+demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{if(!localStorage.getItem("tilkz-probnyi")){localStorage.setItem("tilkz-lang","ru");localStorage.setItem("tilkz-probnyi","1")}}catch(e){}</script>', 1)
 (out / "probnyi").mkdir(exist_ok=True)
 (out / "probnyi" / "index.html").write_text(demo_head + demo + "</body></html>", encoding="utf-8")
 # 2б) Құпиялық саясаты
