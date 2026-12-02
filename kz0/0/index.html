@@ -127,6 +127,35 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .tbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .1s linear}
 .opt.tf{text-align:center;font-size:20px}
+.mem{display:grid;gap:8px;margin-top:6px}
+.mcard{min-height:74px;border-radius:14px;border:0;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:700;padding:6px;position:relative;transition:transform .25s}
+.mcard::before{content:"?";font-size:28px;font-weight:800;opacity:.85}
+.mcard .mf{display:none}
+.mcard.up{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);transform:rotateY(180deg) scaleX(-1)}
+.mcard.up::before{content:none}.mcard.up .mf{display:block}
+.mcard.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.mcard.no{background:var(--bad-soft);border-color:var(--bad)}
+.pond{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px;min-height:280px;align-content:center}
+.bub{border-radius:999px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);font-size:17px;font-weight:700;padding:12px 16px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.bub.pop{animation:popx .35s forwards;background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+@keyframes popx{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(.9);opacity:.55}}
+.bub.bad{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through;animation:none}
+.bub.miss{border-style:dashed;border-color:var(--ok);animation:none}
+.spot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+.sw{font-size:22px;font-weight:700;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+.sw.caught{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.sw.nope{opacity:.45}
+.chat{background:var(--accent-soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px;margin-top:6px}
+.chead{font-weight:800;font-size:14px;color:var(--muted);text-align:center}
+.cm{max-width:82%;padding:9px 13px;border-radius:16px;font-size:18px;font-weight:600;line-height:1.3;animation:cpop .25s}
+.cm.in{background:var(--surface);align-self:flex-start;border-bottom-left-radius:4px}
+.cm.me{background:var(--ok-soft);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes cpop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.cm.typing{display:flex;gap:4px;padding:14px}
+.cm.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
@@ -236,6 +265,10 @@ function taskScreen(){
   if(r.type==="match") return matchTask(head,r,it);
   if(r.type==="type") return typeTask(head,r,it);
   if(r.type==="tf") return tfTask(head,r,it);
+  if(r.type==="memory") return memoryTask(head,r,it);
+  if(r.type==="catch") return catchTask(head,r,it);
+  if(r.type==="spot") return spotTask(head,r,it);
+  if(r.type==="chat") return chatTask(head,r,it);
 }
 function pickTask(head,r,it){
   const opts=shuffle(it.o);
@@ -341,6 +374,74 @@ function tfTask(head,r,it){
     const ok=b.dataset.v===it.a; if(!ok){ b.classList.add("wrong"); wrongs.push(b.dataset.v); tries=2; }
     speedBonus=(ok&&left>0)?3:0;
     answer(ok,it,null,it.a+(it.fix?" · "+it.fix:""));
+  });
+}
+
+
+/* ---------- 5-сабақ: есте сақта, көпіршік, қатені тап, чат ---------- */
+function memoryTask(head,r,it){
+  const cards=shuffle(it.pairs.flatMap((p,i)=>[{t:p[0],i,kk:1},{t:p[1],i,kk:0}]));
+  let open=[], found=0, moves=0, busy=false;
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Переворачивай по две карточки и найди пары")}</div>
+   <div class="mem" style="grid-template-columns:repeat(${cards.length>12?4:3},1fr)">${cards.map((c,k)=>`<button class="mcard" type="button" data-k="${k}" aria-label="карточка"><span class="mf" ${c.kk?'lang="kk"':""}>${esc(c.t)}</span></button>`).join("")}</div>
+   <div class="hint" id="mv">Ходов: 0</div>`;
+  const mv=document.getElementById("mv");
+  app.querySelectorAll(".mcard").forEach(b=>b.onclick=()=>{
+    if(busy||b.classList.contains("up")) return;
+    b.classList.add("up"); open.push(b);
+    if(open.length<2) return;
+    moves++; mv.textContent="Ходов: "+moves;
+    const [x,y]=open; open=[]; const cx=cards[+x.dataset.k], cy=cards[+y.dataset.k];
+    if(cx.i===cy.i && cx.kk!==cy.kk){ x.classList.add("ok"); y.classList.add("ok"); x.disabled=y.disabled=true; found++;
+      if(found===it.pairs.length){ const extra=moves-it.pairs.length; tries=extra>it.pairs.length?1:0; if(tries) wrongs.push("ходов: "+moves); setTimeout(()=>answer(true,it),450); } }
+    else { busy=true; x.classList.add("no"); y.classList.add("no"); setTimeout(()=>{x.classList.remove("up","no"); y.classList.remove("up","no"); busy=false;},800); }
+  });
+}
+let catchTimer=null;
+function catchTask(head,r,it){
+  const T=r.secs||20; let left=T*10, miss=0, got=0, over=false;
+  const all=shuffle(it.good.map(t=>({t,g:1})).concat(it.bad.map(t=>({t,g:0}))));
+  app.innerHTML=`${head}<div class="prompt" style="font-size:20px">${esc(it.p)}</div>
+   <div class="tbar"><i id="tb"></i></div><div class="hint" id="tl">Найди все ${it.good.length} — быстро и без промахов!</div>
+   <div class="pond" lang="kk">${all.map((x,k)=>`<button class="bub" type="button" data-g="${x.g}" style="animation-delay:-${(k*0.37)%3}s">${esc(x.t)}</button>`).join("")}</div>`;
+  const tb=document.getElementById("tb"), tl=document.getElementById("tl");
+  const finish=(timeout)=>{ if(over) return; over=true; clearInterval(catchTimer);
+    app.querySelectorAll(".bub").forEach(b=>{b.disabled=true; if(b.dataset.g==="1"&&!b.classList.contains("pop")) b.classList.add("miss");});
+    if(timeout){ tries=2; wrongs.push("время вышло"); answer(false,it); }
+    else { tries=miss?1:0; speedBonus=(!miss&&left>T*5)?3:0; setTimeout(()=>answer(true,it),350); } };
+  clearInterval(catchTimer); catchTimer=setInterval(()=>{left--; tb.style.width=Math.max(0,left/(T*10)*100)+"%"; if(left<=0) finish(true);},100);
+  app.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{ if(over) return;
+    if(b.dataset.g==="1"){ b.classList.add("pop"); b.disabled=true; got++; if(got===it.good.length) finish(false); }
+    else { miss++; wrongs.push(b.textContent); b.classList.add("bad"); b.disabled=true; tl.textContent="Ой! Это неправильная форма. Ищи дальше!"; }
+  });
+}
+function spotTask(head,r,it){
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Нажми на слово с ошибкой")}</div>
+   ${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}
+   <div class="spot" lang="kk">${it.w.map((w,k)=>`<button class="sw" type="button" data-k="${k}">${esc(w)}</button>`).join("")}</div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}`;
+  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{
+    if(+b.dataset.k===it.bad){ b.classList.add("caught"); app.querySelectorAll(".sw").forEach(x=>x.disabled=true); answer(true,it,null,it.full); }
+    else { b.classList.add("nope"); b.disabled=true; tries++; wrongs.push(b.textContent);
+      if(tries>=2){ app.querySelectorAll(".sw").forEach(x=>{x.disabled=true; if(+x.dataset.k===it.bad) x.classList.add("caught");}); answer(false,it,b.textContent,it.full); }
+      else softWrong(); }
+  });
+}
+function chatTask(head,r,it){
+  const {qi}=current(); const hist=S.inRetry?[]:r.items.slice(Math.max(0,qi-2),qi);
+  const who=esc(r.who||"Друг");
+  app.innerHTML=`${head}<div class="chat" lang="kk"><div class="chead">${esc(r.avatar||"🙂")} ${who} · онлайн</div>
+    ${hist.map(h=>`<div class="cm in">${esc(h.p)}</div><div class="cm me">${esc(h.a)}</div>`).join("")}
+    <div class="cm in typing" id="cur"><i></i><i></i><i></i></div></div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <div class="opts" lang="kk" id="rep" style="visibility:hidden">${shuffle(it.o).map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  setTimeout(()=>{const c=document.getElementById("cur"); if(!c) return; c.classList.remove("typing"); c.textContent=it.p; document.getElementById("rep").style.visibility="visible";},700);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.o===it.a){ b.classList.add("right"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      const ch=app.querySelector(".chat"); const m=document.createElement("div"); m.className="cm me"; m.textContent=it.a; ch.appendChild(m); setTimeout(()=>answer(true,it),400); }
+    else { b.classList.add("wrong"); b.disabled=true; tries++; wrongs.push(b.dataset.o);
+      if(tries>=2){ app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("right");}); answer(false,it,b.dataset.o); }
+      else softWrong(); }
   });
 }
 

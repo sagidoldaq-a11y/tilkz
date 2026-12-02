@@ -127,8 +127,20 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         </div>
       </div>
     </li>
-    <li class="lesson soon" aria-disabled="true">
+    <li class="lesson">
       <div class="num" aria-hidden="true">5</div>
+      <div>
+        <h2>Кто ест торт? <span lang="kk">· Тортты кім жеп отыр?</span><span class="done" id="done5" hidden>✓ <span id="score5"></span></span></h2>
+        <p>Детектив! Учимся говорить «нет» в настоящем времени: ұйықтап жатқан жоқпын, оқып отырған жоқпын. Игры: карточки на память, пузыри на скорость, найди ошибку, чат с мамой.</p>
+        <div class="tags" lang="kk"><span>жеу · көру · іздеу</span><span>-ған жоқпын</span><span>детектив</span></div>
+        <div class="acts">
+          <a class="btn primary" href="5/">Домашнее задание</a>
+          <a class="btn" href="5/slides/">Презентация урока</a>
+        </div>
+      </div>
+    </li>
+    <li class="lesson soon" aria-disabled="true">
+      <div class="num" aria-hidden="true">6</div>
       <div>
         <h2>Следующий урок</h2>
         <p>Появится здесь после занятия.</p>
@@ -140,7 +152,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 <script>
 try{
   const s=JSON.parse(localStorage.getItem("kz0-progress")||"null");
-  [0,1,2,3,4].forEach(n=>{ const best=s?(s["hw"+n]||0):0;
+  [0,1,2,3,4,5].forEach(n=>{ const best=s?(s["hw"+n]||0):0;
     if(best>0){document.getElementById("done"+n).hidden=false;document.getElementById("score"+n).textContent="лучший результат: "+best;} });
 }catch(e){}
 </script>
