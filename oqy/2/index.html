@@ -198,7 +198,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let st,onMain=null,timers=[];
 function fresh(){st={step:0,name:(PROF&&PROF.first_name)||'',qw:[],qs:[],retellOn:[],started:null,stars:0,cold:null,hot:null,pred:null,flipped:new Set(),practice:[],quiz:[],retell:0,awarded:{}};}
 fresh();
-let best=null;try{best=JSON.parse(localStorage.getItem('oqy-l'+L.n)||'null')}catch(e){}
+/* рекорд әр оқушыға бөлек сақталады: бір құрылғыға бірнеше бала кіруі мүмкін */
+const bestKey=()=>'oqy-l'+L.n+':'+(USER?USER.id:'guest');
+const readBest=()=>{try{return JSON.parse(localStorage.getItem(bestKey())||'null')}catch(e){return null}};
 
 /* drawings */
 function head(m){const sad=m==='sad'||m==='cold';const mouth=m==='wow'?'<ellipse cx="50" cy="69" rx="5" ry="6" fill="#23201e"/>':sad?'<path d="M43 70 Q50 65 57 70" stroke="#23201e" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M42 66 Q50 72 58 66" stroke="#23201e" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 69 Q50 79 54 69Z" fill="#ff7a8a"/>';
@@ -325,7 +327,7 @@ function retell(){const order=L.order;let next=0;
 /* 9 */
 function finish(){const q=st.quiz.filter(Boolean).length,d=st.hot.wcpm-st.cold.wcpm;
  const B=[{n:L.n===1?'Алғашқы сабақ':`${L.n}-сабақ`,on:true,i:'<path d="M9 30 V6 M9 7 h17 l-4 6 l4 6 H9" stroke="#7a5600" stroke-width="3.4" fill="#fff" stroke-linejoin="round" stroke-linecap="round"/>'},{n:'Жылдамдық',on:d>0,i:'<path d="M20 3 L8 20 h9 l-3 13 L27 15 h-9z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'},{n:'Зерек',on:q>=3,i:'<circle cx="17" cy="17" r="13" fill="#fff" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="7" fill="none" stroke="#7a5600" stroke-width="3"/><circle cx="17" cy="17" r="2.5" fill="#7a5600"/>'},{n:'Әңгімеші',on:st.retell>=4,i:'<path d="M5 7 h24 a3 3 0 0 1 3 3 v12 a3 3 0 0 1 -3 3 H14 l-7 6 v-6 H5 a3 3 0 0 1 -3 -3 V10 a3 3 0 0 1 3 -3z" fill="#fff" stroke="#7a5600" stroke-width="2.6" stroke-linejoin="round"/>'}];
- const prevBest=best&&best.hot;try{localStorage.setItem('oqy-l'+L.n,JSON.stringify({hot:Math.max(st.hot.wcpm,prevBest||0),stars:Math.max(st.stars,best&&best.stars||0)}))}catch(e){}
+ const best=readBest(),prevBest=best&&best.hot;try{localStorage.setItem(bestKey(),JSON.stringify({hot:Math.max(st.hot.wcpm,prevBest||0),stars:Math.max(st.stars,best&&best.stars||0)}))}catch(e){}
  stage.innerHTML=`<div class="hero"><div class="pup">${pup('wow')}</div><h1>Жарайсың${st.name?', '+esc(st.name):''}!</h1><p class="sub">${L.n}-сабақ аяқталды. Сен ${st.stars} жұлдыз жинадың.</p><p class="saved" id="saved" role="status"></p></div>
  <div class="card"><div class="badges">${B.map(b=>`<div class="badge${b.on?'':' off'}"><div class="m"><svg viewBox="0 0 34 34">${b.i}</svg></div>${b.n}</div>`).join('')}</div></div>
  <div class="card sticker"><div class="s">${L.sticker.photo?`<img class="ph" style="border-radius:18px" src="../../img/oqy/${L.n}/${L.sticker.photo}.webp" alt="">`:pup('happy')}</div><div><h2>Жаңа стикер: ${L.sticker.name}</h2><p class="sub">Стикер жинағы: ${L.n}/40. Әр сабақ жаңа стикер береді.</p></div></div>

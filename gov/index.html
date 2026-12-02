@@ -544,7 +544,7 @@ app.addEventListener("click", async e=>{
 });
 app.addEventListener("keydown", e=>{ if(e.target.id==="flip" && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); e.target.click(); } });
 app.addEventListener("change", e=>{ const c=e.target.closest("[data-chk]"); if(!c) return; (S.checks[S.sit] ||= [])[+c.dataset.chk]=c.checked; save(); });
-function resetList(list){ for(const it of list) delete S.items[it.id]; if(doneCount()===0) S.attempts[LESSON.id]=null; save(); }
+function resetList(list){ const now=new Date().toISOString(); S.cleared ||= {}; for(const it of list){ delete S.items[it.id]; S.cleared[it.id]=now; } if(doneCount()===0) S.attempts[LESSON.id]=null; save(); }
 function answer(it, j){
   const s=st(it.id); if(isDone(it)) return; const Lt=LETTERS[j], bank=LESSON.id, items=LESSON.items;
   if(j===it.answer) s.status="ok";
@@ -641,7 +641,31 @@ async function enterAs(u){
   const {data:p}=await sb.from("students").select("first_name,last_name").eq("user_id",u.id).maybeSingle();
   const md=u.user_metadata||{};
   USER={id:u.id, name: p?`${p.first_name} ${p.last_name}`:(md.full_name||md.name||u.email||"")};
-  const lang=S.lang; KEY="gov-v1:"+u.id; S=load(); S.lang=lang; save(); render();
+  const lang=S.lang; KEY="gov-v1:"+u.id; S=load(); S.lang=lang;
+  await restoreFromServer();
+  save(); render();
+}
+/* Басқа құрылғыда берілген жауаптарды серверден қалпына келтіру: әр тапсырманың соңғы жауабы алынады.
+   Осы құрылғыда «қайта орындау» үшін тазаланған тапсырмаға (S.cleared) одан ескі жауап қайта жазылмайды. */
+async function restoreFromServer(){
+  try{
+    const ids=LESSONS.map(l=>l.id);
+    const [a,t]=await Promise.all([
+      sb.from("answers").select("bank_id,item_id,status,tries,updated_at").eq("user_id",USER.id).in("bank_id",ids).order("updated_at",{ascending:true}),
+      sb.from("attempts").select("id,bank_id,started_at,finished_at").eq("user_id",USER.id).in("bank_id",ids).order("started_at",{ascending:false})]);
+    if(a.error||t.error){ console.warn(a.error||t.error); return; }
+    const known={}; for(const l of LESSONS) for(const it of l.items) known[l.id+"|"+it.id]=1;
+    const last={}; for(const r of a.data||[]) if(known[r.bank_id+"|"+r.item_id]) last[r.item_id]=r;   // уақыт бойынша сұрыпталған: соңғысы қалады
+    const cleared=S.cleared||{}, done=x=>x && ["ok","revealed"].includes(x.status);
+    for(const [id,r] of Object.entries(last)){
+      if(cleared[id] && Date.parse(r.updated_at)<=Date.parse(cleared[id])) continue;
+      const loc=S.items[id];
+      if(!loc || loc.status==="open" || (done(r) && !done(loc)) || (!done(loc) && (r.tries||[]).length>(loc.tries||[]).length))
+        S.items[id]={tries:[...(r.tries||[])], status:r.status};
+    }
+    // Ашық (аяқталмаған) әрекет болса, келесі жауаптар соған жазылады
+    for(const l of LESSONS){ if(S.attempts[l.id]) continue; const o=(t.data||[]).find(x=>x.bank_id===l.id && !x.finished_at); if(o) S.attempts[l.id]=o.id; }
+  }catch(e){ console.warn(e); }
 }
 
 /* ---------- Кіру: курс бетімен ортақ сессия (tilkz-auth) ---------- */

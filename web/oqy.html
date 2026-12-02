@@ -171,8 +171,10 @@ $("#loginForm").addEventListener("submit",async e=>{
     try{const {data:{session}}=await sb.auth.getSession();if(session){showUser(session.user);return;}}catch(e){}}
   if(location.hash==="#login")openLogin();
 })();
+/* осы құрылғыдағы рекорд: кірген оқушының өз жазбасы, кірмесе – қонақтың жазбасы (oqy-lN:<user_id> / oqy-lN:guest) */
+let OQ_UID="guest";try{const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null");if(a&&a.user&&a.user.id)OQ_UID=a.user.id;}catch(e){}
 for(const n of [1,2,3]){try{
-  const s=JSON.parse(localStorage.getItem("oqy-l"+n)||"null");
+  const s=JSON.parse(localStorage.getItem("oqy-l"+n+":"+OQ_UID)||"null");
   if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}
 }catch(e){}}
 </script>
