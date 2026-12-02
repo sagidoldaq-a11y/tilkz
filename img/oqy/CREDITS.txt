@@ -22,7 +22,7 @@ sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/2-sticke
 pie.webp      https://www.pexels.com/photo/39070766/
 balloon.webp  https://www.pexels.com/photo/5200822/
 card.webp     https://www.pexels.com/photo/6157273/
-together.webp https://www.pexels.com/photo/8088096/
+tatu.webp     https://www.pexels.com/photo/5591277/
 bake.webp     https://www.pexels.com/photo/8176434/
 greet.webp    https://www.pexels.com/photo/7489225/
 hug.webp      https://www.pexels.com/photo/5692994/
