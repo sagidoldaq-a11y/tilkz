@@ -133,7 +133,9 @@ gout.mkdir(exist_ok=True)
 (gout / "index.html").write_text(gt, encoding="utf-8")
 # 5) «Қазақша. Старт» курсы (тек орысша беттен ашылады)
 (root / "kz0").mkdir(parents=True, exist_ok=True)
-shutil.copyfile(here / "kz0.html", root / "kz0" / "index.html")
+k0 = (here / "kz0.html").read_text(encoding="utf-8")
+assert k0.count("/*__SUPABASE__*/null") == 1
+(root / "kz0" / "index.html").write_text(k0.replace("/*__SUPABASE__*/null", json.dumps(SUPABASE)), encoding="utf-8")
 # Әр сабақ: content/kz0-hwN.json (үй тапсырмасы) + web/kz0-slidesN.html (презентацияның оқушы нұсқасы)
 hwt = (here / "kz0-hw.template.html").read_text(encoding="utf-8")
 assert hwt.count("/*__HW__*/null") == 1 and hwt.count("/*__SUPABASE__*/null") == 1

@@ -149,12 +149,31 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   </ol>
   <p class="teacher">Автор курса: Казбек Сагидолда, учитель казахского языка. Вопросы: <a href="https://wa.me/77082141226" target="_blank" rel="noopener">WhatsApp</a> (+7 708 214 12 26)</p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-try{
-  const s=JSON.parse(localStorage.getItem("kz0-progress")||"null");
-  [0,1,2,3,4,5].forEach(n=>{ const best=s?(s["hw"+n]||0):0;
-    if(best>0){document.getElementById("done"+n).hidden=false;document.getElementById("score"+n).textContent="лучший результат: "+best;} });
-}catch(e){}
+/* Орындалған үй тапсырмалары: алдымен осы құрылғыдағы оқушының өз белгісі, содан кейін сервердегі нәтиже
+   (басқа құрылғыда орындалған тапсырма да осында көрінеді). Белгі әр оқушыға бөлек: kz0-progress:<user_id>. */
+(async function(){
+  const SB_CFG=/*__SUPABASE__*/null, N=[0,1,2,3,4,5];
+  const show=(n,txt)=>{ const d=document.getElementById("done"+n), s=document.getElementById("score"+n); if(!d||!s) return; d.hidden=false; s.textContent=txt; };
+  const localOf=uid=>{ try{ return JSON.parse(localStorage.getItem("kz0-progress:"+uid)||"{}")||{}; }catch(e){ return {}; } };
+  let uid=null; try{ const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null"); uid=(a&&a.user&&a.user.id)||null; }catch(e){}
+  if(!uid) return;                                   // кірмеген қонақ: белгі көрсетілмейді
+  let local=localOf(uid);
+  N.forEach(n=>{ if((local["hw"+n]||0)>0) show(n,"лучший результат: "+local["hw"+n]); });
+  if(!SB_CFG||!window.supabase) return;
+  try{
+    const sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
+    const {data:{session}}=await sb.auth.getSession(); if(!session) return;
+    if(session.user.id!==uid){ local=localOf(session.user.id); }
+    const {data,error}=await sb.from("attempts").select("bank_id,first_correct,total")
+      .eq("user_id",session.user.id).like("bank_id","kz0-hw%").not("finished_at","is",null);
+    if(error){ console.warn(error); return; }
+    const best={};
+    for(const r of data||[]){ const n=+r.bank_id.slice(6); if(!best[n] || (r.first_correct||0)>(best[n].first_correct||0)) best[n]=r; }
+    N.forEach(n=>{ if((local["hw"+n]||0)>0 || !best[n]) return; show(n,`с 1-й попытки: ${best[n].first_correct??0} из ${best[n].total??"?"}`); });
+  }catch(e){ console.warn(e); }
+})();
 </script>
 </body>
 </html>

@@ -212,7 +212,9 @@ const TOTAL=ROUNDS.reduce((n,r)=>n+r.items.length,0);
 let S=fresh();
 function fresh(){return {name:"",ri:0,qi:0,pts:0,first:0,streak:0,best:0,phase:"start",log:[],retry:[],inRetry:false,about:"",bestScore:null,attempt:null,dirty:{},finDirty:false,finDone:false};}
 function loadState(){ S=fresh(); try{const raw=localStorage.getItem(KEY); if(raw){S=Object.assign(fresh(),JSON.parse(raw));}}catch(e){} }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); let pr={}; try{pr=JSON.parse(localStorage.getItem("kz0-progress")||"{}")||{};}catch(e){} pr["hw"+M.n]=Math.max(pr["hw"+M.n]||0,S.bestScore||0,S.phase==="result"?S.pts:0); localStorage.setItem("kz0-progress",JSON.stringify(pr));}catch(e){}}
+/* Курс бетіндегі «лучший результат» белгісі әр оқушыға бөлек сақталады (бір құрылғыға бірнеше оқушы кіруі мүмкін) */
+const progKey=()=>"kz0-progress:"+(USER?USER.id:"guest");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); let pr={}; try{pr=JSON.parse(localStorage.getItem(progKey())||"{}")||{};}catch(e){} pr["hw"+M.n]=Math.max(pr["hw"+M.n]||0,S.bestScore||0,S.phase==="result"?S.pts:0); localStorage.setItem(progKey(),JSON.stringify(pr));}catch(e){}}
 
 const app=document.getElementById("app"), ptsEl=document.getElementById("pts"), bar=document.getElementById("bar");
 const sheet=document.getElementById("sheet"), shT=document.getElementById("sh-title"), shX=document.getElementById("sh-text"), shN=document.getElementById("sh-next");
@@ -550,7 +552,7 @@ function resultScreen(){
     <button class="btn block" id="again" type="button">Пройти ещё раз</button>
     <a class="btn block" href="slides/">Повторить презентацию урока</a>
   </div>`;
-  document.getElementById("again").onclick=()=>{const nm=S.name, bs=Math.max(S.bestScore||0,S.pts); S=fresh(); S.name=nm; S.bestScore=bs; S.phase="intro"; save(); render(); window.scrollTo({top:0});};
+  document.getElementById("again").onclick=()=>{const nm=S.name, bs=Math.max(S.bestScore||0,S.pts), prev=S.attempt; S=fresh(); S.name=nm; S.bestScore=bs; S.prevAttempt=prev; S.phase="intro"; save(); render(); window.scrollTo({top:0});};
   if(stars>=2) confetti();
 }
 
@@ -640,8 +642,63 @@ async function enterAs(user){
   let prof=null; try{ const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle(); prof=r.data||null; }catch(e){}
   USER=user; PROFILE=prof; KEY=`${HW.bank_id}-v1:`+user.id; loadState();
   S.name=(PROFILE&&PROFILE.first_name)||S.name||"";
-  if(S.phase==="start"&&S.log.length) S.phase="start";
+  await restoreFromServer();
   save(); render(); window.scrollTo({top:0}); flush();
+}
+/* Басқа құрылғыда басталған не аяқталған тапсырманы серверден қалпына келтіру.
+   Сервер әр тапсырманың нәтижесін ғана сақтайды (бірінші реттен дұрыс / кейін дұрыс / қате), сондықтан
+   ұпай мен серия сол нәтижелерден қайта есептеледі: жылдамдық бонусы мен қателерді түзету ұпайы кірмейді. */
+const KEY_OF={}; ROUNDS.forEach((r,ri)=>r.items.forEach((it,qi)=>{ KEY_OF[it.id]=ri+":"+qi; }));
+async function restoreFromServer(){
+  try{
+    const pending=Object.keys(S.dirty||{}).length>0 || S.finDirty;
+    if(pending) return;                                 // жіберілмеген жауаптар бар: бұл құрылғының күйі жаңарақ
+    const t=await sb.from("attempts").select("id,started_at,finished_at,first_correct,total")
+      .eq("user_id",USER.id).eq("bank_id",HW.bank_id).order("started_at",{ascending:false}).limit(20);
+    if(t.error){ console.warn(t.error); return; }
+    const latest=(t.data||[])[0]; if(!latest) return;
+    if(S.attempt===latest.id){
+      // Сол әрекет: басқа құрылғы алға кетсе ғана серверден аламыз
+      const a=await answersOf(latest.id); if(!a) return;
+      if(a.length>S.log.length || (latest.finished_at && S.phase!=="result")) S=rebuild(latest,a);
+      return;
+    }
+    // Бұл құрылғыда «Пройти ещё раз» басылған, ал сервердегі соңғы әрекет – сол аяқталған әрекет: жаңа әрекетті сақтаймыз
+    if(!S.attempt && S.prevAttempt===latest.id) return;
+    // Бұл құрылғыда жіберілмеген жаңа әрекет жоқ, ал серверде басқа (жаңарақ) әрекет бар
+    if(!S.attempt && (S.log.length>0 || S.phase==="result")) return;
+    const a=await answersOf(latest.id); if(!a) return;
+    S=rebuild(latest,a);
+  }catch(e){ console.warn(e); }
+}
+async function answersOf(id){
+  const r=await sb.from("answers").select("item_id,status,first_correct").eq("attempt_id",id);
+  if(r.error){ console.warn(r.error); return null; }
+  return r.data||[];
+}
+function rebuild(att,rows){
+  const s=fresh(); s.name=S.name; s.bestScore=S.bestScore; s.about=S.about; s.attempt=att.id;
+  const by={}; rows.forEach(x=>{ if(KEY_OF[x.item_id]) by[x.item_id]=x; });
+  let streak=0, next=null;
+  ROUNDS.forEach((r,ri)=>r.items.forEach((it,qi)=>{
+    const x=by[it.id], key=ri+":"+qi;
+    if(!x){ if(!next) next=[ri,qi]; return; }
+    const ok=x.status==="ok", first=!!x.first_correct;
+    s.log.push({k:key,first,ok});
+    if(first){ s.first++; s.pts+=10; streak++; if(streak%3===0) s.pts+=5; s.best=Math.max(s.best,streak); }
+    else { streak=0; if(ok) s.pts+=5; s.retry.push(key); }
+  }));
+  s.streak=streak;
+  if(att.finished_at){
+    s.phase="result"; s.finDone=true; s.ri=ROUNDS.length; s.qi=0;
+    if(typeof att.first_correct==="number") s.first=att.first_correct;
+    s.bestScore=Math.max(s.bestScore||0,s.pts);
+  } else if(next){
+    [s.ri,s.qi]=next; s.phase="start";   // бастапқы экранда «Продолжить» батырмасы шығады
+  } else {
+    s.ri=ROUNDS.length; s.qi=0; s.phase=s.retry.length?"retryIntro":"about";
+  }
+  return s;
 }
 async function signOut(){ try{ await sb.auth.signOut(); }catch(e){} location.reload(); }
 
