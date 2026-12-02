@@ -17,3 +17,13 @@ lashes.webp   https://www.pexels.com/photo/20712940/
 camel.webp    https://www.pexels.com/photo/11042744/
 caravan.webp  https://www.pexels.com/photo/33566019/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/2-sticker.svg
+
+3-сабақ «Әжемнің туған күні» (img/oqy/3/)
+pie.webp      https://www.pexels.com/photo/39070766/
+balloon.webp  https://www.pexels.com/photo/5200822/
+card.webp     https://www.pexels.com/photo/6157273/
+together.webp https://www.pexels.com/photo/8088096/
+bake.webp     https://www.pexels.com/photo/8176434/
+greet.webp    https://www.pexels.com/photo/7489225/
+hug.webp      https://www.pexels.com/photo/5692994/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/3-sticker.svg

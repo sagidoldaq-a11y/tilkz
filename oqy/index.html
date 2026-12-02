@@ -113,8 +113,17 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         <div class="acts"><a class="btn primary" href="2/" id="go2">Сабақты бастау</a></div>
       </div>
     </li>
-    <li class="lesson soon" aria-disabled="true">
+    <li class="lesson">
       <div class="num" aria-hidden="true">3</div>
+      <div>
+        <h2>Әжемнің туған күні<span class="done" id="done3" hidden></span></h2>
+        <p>Көркем мәтін, 41 сөз. Отбасы әжеге тосын сый дайындайды. Кілт сөздер, бір минуттық оқу, 4 сұрақ, суретпен мазмұндау.</p>
+        <div class="tags"><span>мақсат: 40 сөз/мин</span><span>8 қадам</span><span>15 минут</span></div>
+        <div class="acts"><a class="btn primary" href="3/" id="go3">Сабақты бастау</a></div>
+      </div>
+    </li>
+    <li class="lesson soon" aria-disabled="true">
+      <div class="num" aria-hidden="true">4</div>
       <div>
         <h2>Келесі сабақтар</h2>
         <p>Мәтіндер біртіндеп ұзарып, сұрақтар күрделене береді.</p>
@@ -162,7 +171,7 @@ $("#loginForm").addEventListener("submit",async e=>{
     try{const {data:{session}}=await sb.auth.getSession();if(session){showUser(session.user);return;}}catch(e){}}
   if(location.hash==="#login")openLogin();
 })();
-for(const n of [1,2]){try{
+for(const n of [1,2,3]){try{
   const s=JSON.parse(localStorage.getItem("oqy-l"+n)||"null");
   if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}
 }catch(e){}}
