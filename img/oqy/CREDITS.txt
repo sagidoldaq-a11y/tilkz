@@ -16,4 +16,4 @@ foot.webp     өзіміз салған сурет (aitil)
 lashes.webp   https://www.pexels.com/photo/20712940/
 camel.webp    https://www.pexels.com/photo/11042744/
 caravan.webp  https://www.pexels.com/photo/33566019/
-sticker.webp  https://www.pexels.com/photo/8379347/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/2-sticker.svg
