@@ -27,3 +27,14 @@ bake.webp     https://www.pexels.com/photo/8176434/
 greet.webp    https://www.pexels.com/photo/7489225/
 hug.webp      https://www.pexels.com/photo/5692994/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/3-sticker.svg
+
+4-сабақ «Ара қалай бал жинайды?» (img/oqy/4/)
+nectar.webp   https://www.pexels.com/photo/1365352/
+hive.webp     https://www.pexels.com/photo/4034986/
+comb.webp     https://www.pexels.com/photo/20012002/
+pollen.webp   https://www.pexels.com/photo/31709306/
+flower.webp   https://www.pexels.com/photo/35809563/
+work.webp     https://www.pexels.com/photo/35375188/
+fruit.webp    https://www.pexels.com/photo/12003423/
+honey.webp    https://www.pexels.com/photo/4921856/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/4-sticker.svg
