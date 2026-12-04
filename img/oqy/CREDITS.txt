@@ -38,3 +38,14 @@ work.webp     https://www.pexels.com/photo/35375188/
 carry.webp    https://www.pexels.com/photo/36866288/
 honey.webp    https://www.pexels.com/photo/4921856/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/4-sticker.svg
+
+5-сабақ «Атамның бақшасы» (img/oqy/5/)
+garden.webp   https://www.pexels.com/photo/39347694/
+tree.webp     https://www.pexels.com/photo/39552876/
+sapling.webp  https://www.pexels.com/photo/1072824/
+watering.webp https://www.pexels.com/photo/36748384/
+walk.webp     https://www.pexels.com/photo/38259212/
+show.webp     https://www.pexels.com/photo/10419957/
+plant.webp    https://www.pexels.com/photo/7854116/
+water.webp    https://www.pexels.com/photo/38114640/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/5-sticker.svg

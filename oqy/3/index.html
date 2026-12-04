@@ -188,7 +188,7 @@ const L={"n": 3, "title": "Әжемнің туған күні", "desc": "2-сы�
 const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"},LOGIN_DOMAIN='oqushy.tilkz.app';
 let sb=null,USER=null,PROF=null;
 const S=L.sentences,GOAL=L.goal,KEYS=L.keys,PRED=L.pred.opts,QUIZ=L.quiz,SCN=L.scenes,CHECK=L.check;
-const W=[];S.forEach((s,si)=>s.split(' ').forEach(t=>{if(!/[\p{L}\d]/u.test(t)&&W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else W.push({t,si})}));
+const W=[];S.forEach((s,si)=>{let pre='';s.split(' ').forEach(t=>{if(/[\p{L}\d]/u.test(t)){W.push({t:pre+t,si});pre=''}else if(W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else pre+=t+' '})});
 const STEPS=['Кілт сөздер','Болжау','Суық оқу','Үлгімен оқу','Қайталап оқу','Сұрақтар','Мазмұндау','Ыстық оқу'];
 const PRAISE=['Дұрыс!','Жарайсың!','Тамаша!','Дәл таптың!'];
 const $=s=>document.querySelector(s);
