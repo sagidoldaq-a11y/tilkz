@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Урок 6. Где кошка? — домашнее задание | Қазақша. Старт</title>
+<meta name="description" content="Домашнее задание: падежные окончания через вопросы — Қайда? Қайдан? Немен? Кімнің? Нені? Корзины, лабиринт, объявление о пропавшей кошке.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>try{var t=localStorage.getItem("tilkz-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{
+  /* Layout idea: one task per screen, big tap targets, score pill always visible at top */
+  color-scheme:light;
+  --bg:#F5F6F8;--surface:#FFFFFF;--ink:#16233A;--ink-2:#3D4859;--muted:#5B6577;
+  --line:#E3E7ED;--accent:#1F56A8;--accent-ink:#FFFFFF;--accent-soft:#EAF1FB;
+  --ok:#0F7A55;--ok-soft:#E6F4EE;--bad:#B3261E;--bad-soft:#FBEAE8;--gold:#E9A800;--gold-soft:#FFF4D1;
+  --f:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;
+  --line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;
+  --ok:#4CC593;--ok-soft:#173A2E;--bad:#F2877F;--bad-soft:#3A1F1E;--gold:#F2C14E;--gold-soft:#3A3115;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;
+  --line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;
+  --ok:#4CC593;--ok-soft:#173A2E;--bad:#F2877F;--bad-soft:#3A1F1E;--gold:#F2C14E;--gold-soft:#3A3115;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;min-height:100vh;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.back{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:8px 4px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .3s}
+.score{display:flex;align-items:center;gap:6px;background:var(--gold-soft);color:var(--ink);font-weight:800;border-radius:99px;padding:6px 12px;font-variant-numeric:tabular-nums;font-size:15px}
+.score .st{color:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:8px 16px 140px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:30px;line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;margin:6px 0 4px;text-wrap:balance}
+p{line-height:1.5;margin:0 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text]{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 16px;font:inherit;font-size:18px;background:var(--surface);color:var(--ink)}
+textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;font-size:17px;background:var(--surface);color:var(--ink);line-height:1.5}
+.rounds{display:grid;gap:8px;margin:14px 0}
+.rounds div{display:flex;align-items:center;gap:12px;font-weight:600}
+.rounds b{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px;flex:none}
+.rule{display:flex;gap:10px;background:var(--gold-soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+
+/* task */
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 2px}
+.qcount{font-size:14px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.pic{font-size:88px;line-height:1;text-align:center;margin:12px 0 6px}
+.prompt{font-size:26px;font-weight:700;text-align:center;margin:8px 0 4px;line-height:1.3}
+.hint{font-size:15px;color:var(--muted);text-align:center;margin-bottom:14px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:58px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:19px;font-weight:700;padding:10px 14px;text-align:left;line-height:1.3}
+.opts.two .opt{text-align:center}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.slots{min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+.slots.ok{border-color:var(--ok);border-style:solid;background:var(--ok-soft)}
+.slots.bad{border-color:var(--bad);border-style:solid;background:var(--bad-soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{min-height:50px;min-width:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:21px;font-weight:700}
+.tile.used{visibility:hidden}
+.slots .tile{background:var(--accent-soft);border-color:transparent}
+.slots .ph{color:var(--muted);font-size:15px}
+
+/* feedback sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+.sheet.show{transform:none;visibility:visible;transition:transform .22s ease}
+.sheet .in{max-width:640px;margin:0 auto;border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
+.sheet.ok .in{background:var(--ok-soft);border:1.5px solid var(--ok)}
+.sheet.bad .in{background:var(--bad-soft);border:1.5px solid var(--bad)}
+.sheet h3{margin:0;font-size:20px}
+.sheet.ok h3{color:var(--ok)}.sheet.bad h3{color:var(--bad)}
+.sheet p{margin:0;font-size:16px}
+.pts{font-weight:800;color:var(--gold)}
+.actionbar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.actionbar .in{max-width:640px;margin:0 auto}
+
+/* round intro + result */
+.big{font-size:72px;text-align:center;line-height:1;margin:10px 0}
+.center{text-align:center}
+.stars{display:flex;justify-content:center;gap:6px;font-size:44px;margin:6px 0}
+.stars span{filter:grayscale(1);opacity:.3}
+.stars span.on{filter:none;opacity:1}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tally div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.tally b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.tally span{font-size:13px;color:var(--muted)}
+.mistakes{display:grid;gap:8px}
+.mistakes div{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
+.mistakes b{color:var(--ok)}
+.streak{display:inline-block;background:var(--gold-soft);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.mcol{display:flex;flex-direction:column;gap:10px}
+.mbtn{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:17px;font-weight:700;padding:8px 10px;transition:transform .15s}
+.mbtn.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.mbtn.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mbtn.shake{transform:translateX(4px)}
+.gap{color:var(--accent);border-bottom:3px solid var(--accent);padding:0 6px}
+#ti{font-size:22px;text-align:center;margin-top:8px}
+#ti.ok{border-color:var(--ok);background:var(--ok-soft)}#ti.bad{border-color:var(--bad);background:var(--bad-soft)}
+.kzkeys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.kzkeys .tile{min-width:44px;min-height:44px;font-size:20px}
+.bolt{font-size:56px;text-align:center;line-height:1;margin-top:6px}
+.tbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.tbar i{display:block;height:100%;width:100%;background:var(--gold);transition:width .1s linear}
+.opt.tf{text-align:center;font-size:20px}
+.mem{display:grid;gap:8px;margin-top:6px}
+.mcard{min-height:74px;border-radius:14px;border:0;background:var(--accent);color:var(--accent-ink);font-size:16px;font-weight:700;padding:6px;position:relative;transition:transform .25s}
+.mcard::before{content:"?";font-size:28px;font-weight:800;opacity:.85}
+.mcard .mf{display:none}
+.mcard.up{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);transform:rotateY(180deg) scaleX(-1)}
+.mcard.up::before{content:none}.mcard.up .mf{display:block}
+.mcard.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.mcard.no{background:var(--bad-soft);border-color:var(--bad)}
+.pond{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px;min-height:280px;align-content:center}
+.bub{border-radius:999px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);font-size:17px;font-weight:700;padding:12px 16px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.bub.pop{animation:popx .35s forwards;background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+@keyframes popx{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(.9);opacity:.55}}
+.bub.bad{background:var(--bad-soft);border-color:var(--bad);text-decoration:line-through;animation:none}
+.bub.miss{border-style:dashed;border-color:var(--ok);animation:none}
+.spot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 6px}
+.sw{font-size:22px;font-weight:700;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px}
+.sw.caught{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.sw.nope{opacity:.45}
+.chat{background:var(--accent-soft);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:220px;margin-top:6px}
+.chead{font-weight:800;font-size:14px;color:var(--muted);text-align:center}
+.cm{max-width:82%;padding:9px 13px;border-radius:16px;font-size:18px;font-weight:600;line-height:1.3;animation:cpop .25s}
+.cm.in{background:var(--surface);align-self:flex-start;border-bottom-left-radius:4px}
+.cm.me{background:var(--ok-soft);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes cpop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.cm.typing{display:flex;gap:4px;padding:14px}
+.cm.typing i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.cm.typing i:nth-child(2){animation-delay:.15s}.cm.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+.note{background:repeating-linear-gradient(var(--surface) 0 31px,var(--line) 31px 32px);border:1.5px solid var(--line);border-left:5px solid var(--bad);border-radius:14px;padding:10px 14px 14px;position:relative;margin-top:6px;overflow:hidden}
+.ntop{font-weight:800;font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.claim{font-size:16px;font-weight:700;color:var(--ink-2);text-align:center;font-style:italic}
+.note .prompt{font-size:22px}
+.note .pic{font-size:44px;line-height:1.2;margin:4px 0}
+.nstamp{position:absolute;right:10px;bottom:10px;border:3px solid var(--ok);color:var(--ok);font-weight:800;font-size:18px;padding:2px 10px;border-radius:8px;transform:rotate(-10deg) scale(2);opacity:0;transition:.3s}
+.nstamp.on{opacity:1;transform:rotate(-10deg) scale(1)}
+.schips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px;min-height:44px}
+.sch{border:2px solid var(--ink);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:17px;font-weight:700}
+.sch.sel{background:var(--gold);border-color:var(--gold)}
+.sbins{display:grid;gap:10px}
+.sbin{border:2px dashed var(--line);background:var(--surface);border-radius:16px;min-height:96px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sbin b{font-size:16px}.sin{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.sin span{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
+.sbin.good{border-color:var(--ok);background:var(--ok-soft)}.sbin.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mpath{display:flex;justify-content:center;align-items:center;gap:10px;font-size:26px;margin:6px 0}
+.mpath span{min-width:30px;text-align:center;color:var(--muted)}.mpath .now{transform:scale(1.25)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.door{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px 18px 8px 8px;min-height:110px;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.door i{font-style:normal;font-size:34px}
+.door.open{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);transform:scale(1.04)}
+.door.dead{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--surface);color:var(--ink)}
+.af{display:flex;flex-direction:column;gap:12px;text-align:left}
+.af label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.af input,.af select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:17px;background:var(--surface);color:var(--ink)}
+.af .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af .hint{font-weight:400;font-size:13px;color:var(--muted);line-height:1.4;text-align:left;margin:0}
+.af .err{color:var(--bad);font-weight:600;font-size:15px;margin:0;min-height:0}
+.af .err:empty{display:none}
+.who{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:2px 0 12px}
+.who button{background:none;border:0;color:var(--accent);font-weight:700;padding:6px 0}
+.saved{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--ok-soft);color:var(--ok);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;text-align:center}
+.saved.wait{background:var(--accent-soft);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="back" href="../" aria-label="К курсу">← Курс</a>
+  <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+  <div class="score" aria-live="polite"><span class="st">★</span><span id="pts">0</span></div>
+</div></header>
+<main id="app"></main>
+<div class="sheet" id="sheet" role="status" aria-live="polite"><div class="in">
+  <h3 id="sh-title"></h3>
+  <p id="sh-text"></p>
+  <button class="btn primary block" id="sh-next" type="button">Дальше</button>
+</div></div>
+<canvas class="confetti" id="confetti" hidden></canvas>
+
+<script>
+(function(){
+"use strict";
+const WA="77082141226";
+
+const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app";
+let sb=null, USER=null, PROFILE=null;
+/* ---------- content: content/kz0-hwN.json ---------- */
+const HW={"bank_id": "kz0-hw6", "course": "kz0", "lesson": 6, "title": "6-сабақ. Мысық қайда? Үй тапсырмасы", "meta": {"n": 6, "ru": "Где кошка?", "title": "Урок 6. Где кошка? — домашнее задание | Қазақша. Старт", "desc": "Домашнее задание: падежные окончания через вопросы — Қайда? Қайдан? Немен? Кімнің? Нені? Корзины, лабиринт, объявление о пропавшей кошке.", "gloss": {}, "about": {"title": "Бонус: твой путь", "label": "Мой путь", "frame": "Қазір мен үйде отырмын. Ертең мен … -ға/-ге бара жатырмын. Мен … -пен/-мен барамын.", "placeholder": "Қазір мен үйде отырмын…"}, "win": "Мысық табылды! 🐱 Ты уже знаешь, как сказать «где», «куда», «откуда», «с кем» и «чей» по-казахски. Это очень много!"}, "skills": {"K5": "Сөйлем құрау (сөз тәртібі)", "K9": "Тәуелдік жалғау (жекеше, көпше)", "K21": "Нақ осы шақ: болымсыз түрі (-ған жоқпын)", "K25": "Септік сұрақтары: қайда? қайдан? немен? кімнің? нені?", "K31": "Септік жалғауын таңдау (сөйлемде)", "K32": "Жазылым: септік жалғауын жазу"}, "rounds": [{"id": "r1", "title": "Разложи по корзинам", "icon": "🧺", "skill": "K25", "intro": "Каждая корзина — это вопрос. Положи слово в корзину, на чей вопрос оно отвечает.", "type": "sort", "items": [{"p": "Нажми слово, потом вопрос, на который оно отвечает", "bins": ["Қайда? 📍", "Қайда бара жатыр? ➡️", "Қайдан келе жатыр? ⬅️", "Немен? 🚌"], "chips": [["үйде", 0], ["мектепте", 0], ["дүкенге", 1], ["саябаққа", 1], ["базардан", 2], ["кітапханадан", 2], ["автобуспен", 3], ["велосипедпен", 3]], "a": "үйде → Қайда? 📍; мектепте → Қайда? 📍; дүкенге → Қайда бара жатыр? ➡️; саябаққа → Қайда бара жатыр? ➡️; базардан → Қайдан келе жатыр? ⬅️; кітапханадан → Қайдан келе жатыр? ⬅️; автобуспен → Немен? 🚌; велосипедпен → Немен? 🚌", "id": "kz0-hw6-r1-1"}, {"p": "Кімнің? Кімді / нені? Кіммен? Кімге?", "bins": ["Кімнің? Ненің?", "Кімді? Нені?", "Кіммен?", "Кімге?"], "chips": [["мысықтың", 0], ["Саматтың", 0], ["мысықты", 1], ["балықты", 1], ["Ерланмен", 2], ["Саматпен", 2], ["Саматқа", 3], ["мысыққа", 3]], "a": "мысықтың → Кімнің? Ненің?; Саматтың → Кімнің? Ненің?; мысықты → Кімді? Нені?; балықты → Кімді? Нені?; Ерланмен → Кіммен?; Саматпен → Кіммен?; Саматқа → Кімге?; мысыққа → Кімге?", "id": "kz0-hw6-r1-2"}, {"p": "Какое окончание нужно для «куда?»", "bins": ["-ға / -ге", "-қа / -ке"], "chips": [["аула", 0], ["базар", 0], ["дүкен", 0], ["көше", 0], ["мектеп", 1], ["саябақ", 1], ["мысық", 1], ["автобус", 1]], "a": "аула → -ға / -ге; базар → -ға / -ге; дүкен → -ға / -ге; көше → -ға / -ге; мектеп → -қа / -ке; саябақ → -қа / -ке; мысық → -қа / -ке; автобус → -қа / -ке", "id": "kz0-hw6-r1-3"}]}, {"id": "r2", "title": "Лабиринт: найди кошку", "icon": "🚪", "skill": "K31", "intro": "Ищем кошку! На каждом шаге две двери. Правильная форма — дверь открыта. Неправильная — тупик 🧱.", "type": "maze", "items": [{"p": "Лабиринт 1", "steps": [{"p": "Мысық … жоқ.", "a": "үйде", "o": ["үйде", "үйге"], "ru": "Кошки нет дома."}, {"p": "Мен … іздеп жүрмін.", "a": "мысықты", "o": ["мысықты", "мысықтың"], "ru": "Я ищу кошку."}, {"p": "Мен … бара жатырмын.", "a": "саябаққа", "o": ["саябаққа", "саябақтан"], "ru": "Я иду в парк."}, {"p": "Мен … бара жатырмын.", "a": "велосипедпен", "o": ["велосипедпен", "велосипедке"], "ru": "Я еду на велосипеде."}], "goal": "🐱", "a": "үйде → мысықты → саябаққа → велосипедпен", "id": "kz0-hw6-r2-1"}, {"p": "Лабиринт 2", "steps": [{"p": "Бұл — … ізі!", "a": "мысықтың", "o": ["мысықтың", "мысықты"], "ru": "Это след кошки!"}, {"p": "Мен … келе жатырмын.", "a": "саябақтан", "o": ["саябақтан", "саябаққа"], "ru": "Я иду из парка."}, {"p": "Біз … бара жатырмыз.", "a": "автобуспен", "o": ["автобуспен", "автобусты"], "ru": "Мы едем на автобусе."}, {"p": "Мысық … отыр!", "a": "базарда", "o": ["базарда", "базарды"], "ru": "Кошка сидит на базаре!"}], "goal": "🐱", "a": "мысықтың → саябақтан → автобуспен → базарда", "id": "kz0-hw6-r2-2"}, {"p": "Лабиринт 3", "steps": [{"p": "Мысық … жоқ.", "a": "кітапханада", "o": ["кітапханада", "кітапханата"], "ru": "Кошки нет в библиотеке."}, {"p": "Мен … келе жатырмын.", "a": "дүкеннен", "o": ["дүкеннен", "дүкенден"], "ru": "Я иду из магазина."}, {"p": "Інім … бара жатыр.", "a": "мектепке", "o": ["мектепке", "мектепге"], "ru": "Брат идёт в школу."}, {"p": "Мен … күтіп тұрмын.", "a": "Саматты", "o": ["Саматты", "Саматтың"], "ru": "Я жду Самата."}], "goal": "🐱", "a": "кітапханада → дүкеннен → мектепке → Саматты", "id": "kz0-hw6-r2-3"}]}, {"id": "r3", "title": "Объявление: кошка пропала!", "icon": "📝", "skill": "K32", "type": "write", "note": "🐱 ІЗДЕЛІНУДЕ! · Объявление", "ph": "впиши окончание", "intro": "Пишем объявление о пропавшей кошке! Впиши окончания сам. Казахские буквы — на кнопках.", "rule": "Қайда? -да/-та · Қайда бара? -ға/-қа · Қайдан? -дан/-тан/-нан · Немен? -мен/-пен · Кімнің? -ның/-тың · Нені? -ны/-ты", "items": [{"pic": "🏠❌🐱", "p": "Мысық үй… жоқ.", "ru": "Кошки нет дома.", "a": "де", "full": "Мысық үйде жоқ.", "id": "kz0-hw6-r3-1"}, {"pic": "🔍🐱", "p": "Мен мысық… іздеп жүрмін.", "ru": "Я ищу кошку.", "a": "ты", "full": "Мен мысықты іздеп жүрмін.", "id": "kz0-hw6-r3-2"}, {"pic": "🐱🏷️", "p": "Мысық… аты — Сары.", "ru": "Кошку зовут Сары. (имя кошки)", "a": "тың", "full": "Мысықтың аты — Сары.", "id": "kz0-hw6-r3-3"}, {"pic": "🧒➡️🌳", "p": "Мен саябақ… бара жатырмын.", "ru": "Я иду в парк.", "a": "қа", "full": "Мен саябаққа бара жатырмын.", "id": "kz0-hw6-r3-4"}, {"pic": "🏫➡️🧒", "p": "Мен мектеп… келе жатырмын.", "ru": "Я иду из школы.", "a": "тен", "full": "Мен мектептен келе жатырмын.", "id": "kz0-hw6-r3-5"}, {"pic": "🚲🔍", "p": "Мен велосипед… іздеп жүрмін.", "ru": "Я ищу на велосипеде.", "a": "пен", "full": "Мен велосипедпен іздеп жүрмін.", "id": "kz0-hw6-r3-6"}, {"pic": "🐱🧺🐟", "p": "Мысық …", "ru": "Напиши сам: «Кошка на базаре.»", "a": "базарда", "acc": ["базарда", "мысық базарда"], "full": "Мысық базарда.", "id": "kz0-hw6-r3-7"}]}, {"id": "r4", "title": "Кто где?", "icon": "🗺️", "skill": "K31", "prompt_ru": true, "intro": "Посмотри на картинку и выбери правильное предложение.", "type": "pick", "items": [{"pic": "👵 📍🏪", "p": "Бабушка в магазине.", "a": "Әжем дүкенде.", "o": ["Әжем дүкенде.", "Әжем дүкенге.", "Әжем дүкеннен."], "id": "kz0-hw6-r4-1"}, {"pic": "👦 ➡️🏫", "p": "Младший брат идёт в школу.", "a": "Інім мектепке бара жатыр.", "o": ["Інім мектепте бара жатыр.", "Інім мектепке бара жатыр.", "Інім мектептен бара жатыр."], "id": "kz0-hw6-r4-2"}, {"pic": "📚 ➡️👨", "p": "Папа идёт из библиотеки.", "a": "Әкем кітапханадан келе жатыр.", "o": ["Әкем кітапханада келе жатыр.", "Әкем кітапханадың келе жатыр.", "Әкем кітапханадан келе жатыр."], "id": "kz0-hw6-r4-3"}, {"pic": "👧🚌", "p": "Сестра едет на автобусе.", "a": "Әпкем автобуспен бара жатыр.", "o": ["Әпкем автобуспен бара жатыр.", "Әпкем автобусбен бара жатыр.", "Әпкем автобусмен бара жатыр."], "id": "kz0-hw6-r4-4"}, {"pic": "🎒👦", "p": "Это рюкзак Самата.", "a": "Бұл — Саматтың сөмкесі.", "o": ["Бұл — Саматтың сөмкесі.", "Бұл — Саматның сөмкесі.", "Бұл — Саматты сөмкесі."], "id": "kz0-hw6-r4-5"}]}, {"id": "r5", "title": "Собери предложение", "icon": "🧩", "skill": "K5", "intro": "Собери предложение из слов.", "type": "words", "items": [{"p": "Я ищу кошку.", "a": ["Мен", "мысықты", "іздеп", "жүрмін."], "id": "kz0-hw6-r5-1"}, {"p": "Мы идём в парк.", "a": ["Біз", "саябаққа", "бара", "жатырмыз."], "id": "kz0-hw6-r5-2"}, {"p": "Это след кошки!", "a": ["Бұл", "мысықтың", "ізі!"], "id": "kz0-hw6-r5-3"}]}, {"id": "r6", "title": "Повторение: пары", "icon": "🔁", "skill": "K21", "hint": "Нажми начало слева, потом конец справа", "intro": "Повторяем уроки 1–5: соедини начало и конец.", "type": "match", "items": [{"pairs": [["Мен ұйықтап", "жатқан жоқпын"], ["Біз шай ішіп", "отырмыз"], ["Ағам телефонмен", "сөйлесіп тұр"], ["Сендер ән айтып", "тұрған жоқсыңдар"], ["Інім доп ойнап", "жүр"]], "a": "", "skill": "K21", "id": "kz0-hw6-r6-1"}, {"pairs": [["менің", "досым"], ["сенің", "досың"], ["оның", "досы"], ["біздің", "досымыз"], ["сендердің", "достарың"]], "a": "", "skill": "K9", "id": "kz0-hw6-r6-2"}]}]}, M=HW.meta, PIC_RU=M.gloss||{};
+let KEY=`${HW.bank_id}-v1:guest`;
+const ROUNDS=HW.rounds;
+const TOTAL=ROUNDS.reduce((n,r)=>n+r.items.length,0);
+
+/* ---------- state ---------- */
+let S=fresh();
+function fresh(){return {name:"",ri:0,qi:0,pts:0,first:0,streak:0,best:0,phase:"start",log:[],retry:[],inRetry:false,about:"",bestScore:null,attempt:null,dirty:{},finDirty:false,finDone:false};}
+function loadState(){ S=fresh(); try{const raw=localStorage.getItem(KEY); if(raw){S=Object.assign(fresh(),JSON.parse(raw));}}catch(e){} }
+/* Курс бетіндегі «лучший результат» белгісі әр оқушыға бөлек сақталады (бір құрылғыға бірнеше оқушы кіруі мүмкін) */
+const progKey=()=>"kz0-progress:"+(USER?USER.id:"guest");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); let pr={}; try{pr=JSON.parse(localStorage.getItem(progKey())||"{}")||{};}catch(e){} pr["hw"+M.n]=Math.max(pr["hw"+M.n]||0,S.bestScore||0,S.phase==="result"?S.pts:0); localStorage.setItem(progKey(),JSON.stringify(pr));}catch(e){}}
+
+const app=document.getElementById("app"), ptsEl=document.getElementById("pts"), bar=document.getElementById("bar");
+const sheet=document.getElementById("sheet"), shT=document.getElementById("sh-title"), shX=document.getElementById("sh-text"), shN=document.getElementById("sh-next");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function done(){return S.log.length;}
+function paintTop(){ptsEl.textContent=S.pts; bar.style.width=Math.round(100*Math.min(done(),TOTAL)/TOTAL)+"%";}
+
+/* ---------- screens ---------- */
+function render(){
+  paintTop(); hideSheet();
+  if(!USER) return authScreen();
+  if(S.phase==="start") return startScreen();
+  if(S.phase==="intro") return introScreen();
+  if(S.phase==="task") return taskScreen();
+  if(S.phase==="retryIntro") return retryIntro();
+  if(S.phase==="about") return aboutScreen();
+  if(S.phase==="result") return resultScreen();
+}
+function startScreen(){
+  app.innerHTML=`<p class="eyebrow">Урок ${M.n} · Домашнее задание</p>
+  <h1>${esc(M.ru)}: игра на очки</h1>
+  <p class="muted">${TOTAL} ${ruN(TOTAL,"задание","задания","заданий")} по уроку «${esc(M.ru)}». За каждый правильный ответ — очки, за серию без ошибок — бонус.</p>
+  <div class="who"><span>Ты вошёл(ла) как <b>${esc(S.name)}</b></span><button type="button" id="out">Выйти</button></div>
+  <div class="card stack">
+    <div class="rounds">${ROUNDS.map((r,i)=>`<div><b>${i+1}</b>${esc(r.title)}</div>`).join("")}<div><b>★</b>Бонус: ${esc(M.about.title.toLowerCase())}</div></div>
+    <div class="rule"><span aria-hidden="true">💡</span><span>С первой попытки: <b>+10</b>. Со второй: <b>+5</b>. Три верных ответа подряд: <b>+5</b> бонус. Ошибки мы повторим в конце.</span></div>
+    <button class="btn primary block" id="go" type="button">${S.log.length?"Продолжить":"Начать"}</button>
+  </div>`;
+  document.getElementById("go").onclick=()=>{ S.phase=S.log.length?"task":"intro"; save(); render(); };
+  document.getElementById("out").onclick=signOut;
+}
+function introScreen(){
+  const r=ROUNDS[S.ri];
+  app.innerHTML=`<p class="eyebrow">Раунд ${S.ri+1} из ${ROUNDS.length}</p>
+  <div class="big" aria-hidden="true">${r.icon}</div>
+  <h1 class="center">${esc(r.title)}</h1>
+  <p class="center muted">${esc(r.intro)}</p>
+  ${r.rule?`<div class="rule" style="margin-bottom:14px"><span aria-hidden="true">📌</span><span lang="kk">${esc(r.rule)}</span></div>`:""}
+  <div class="actionbar"><div class="in"><button class="btn primary block" id="go" type="button">Поехали</button></div></div>`;
+  document.getElementById("go").onclick=()=>{S.phase="task"; S.qi=0; save(); render();};
+}
+function current(){
+  if(S.inRetry){const k=S.retry[S.qi]; const [ri,qi]=k.split(":").map(Number); return {r:ROUNDS[ri],it:ROUNDS[ri].items[qi],ri,qi,key:k};}
+  const r=ROUNDS[S.ri]; return {r,it:r.items[S.qi],ri:S.ri,qi:S.qi,key:S.ri+":"+S.qi};
+}
+let tries=0, wrongs=[];
+function taskScreen(){
+  tries=0; wrongs=[];
+  const {r,it}=current();
+  const n=S.inRetry?`Повтор ${S.qi+1} / ${S.retry.length}`:`${S.qi+1} / ${r.items.length}`;
+  const head=`<div class="qhead"><span class="eyebrow">${S.inRetry?"Работа над ошибками":esc(r.title)}</span><span class="qcount">${n}${S.streak>=2?` · <span class="streak">серия ${S.streak} 🔥</span>`:""}</span></div>`;
+  if(r.type==="pick") return pickTask(head,r,it);
+  if(r.type==="letters") return lettersTask(head,it);
+  if(r.type==="words") return wordsTask(head,it);
+  if(r.type==="match") return matchTask(head,r,it);
+  if(r.type==="type"||r.type==="write") return typeTask(head,r,it);
+  if(r.type==="tf") return tfTask(head,r,it);
+  if(r.type==="memory") return memoryTask(head,r,it);
+  if(r.type==="catch") return catchTask(head,r,it);
+  if(r.type==="spot") return spotTask(head,r,it);
+  if(r.type==="chat") return chatTask(head,r,it);
+  if(r.type==="sort") return sortTask(head,r,it);
+  if(r.type==="maze") return mazeTask(head,r,it);
+}
+function pickTask(head,r,it){
+  const opts=shuffle(it.o);
+  app.innerHTML=`${head}
+   ${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}
+   ${it.p?`<div class="prompt" ${(it.prompt_ru||r.prompt_ru)?"":'lang="kk"'}>${esc(it.p)}</div>`:""}
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:`<div class="hint">${esc(r.hint||"")}</div>`}
+   <div class="opts ${it.two?"two":""}" lang="kk">${opts.map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.o===it.a;
+    if(ok){ b.classList.add("right"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true); answer(true,it); }
+    else{ b.classList.add("wrong"); b.disabled=true; tries++; wrongs.push(b.dataset.o);
+      if(tries>=2 || it.o.length<=2){ app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("right");}); answer(false,it,b.dataset.o); }
+      else softWrong(); }
+  });
+}
+function lettersTask(head,it){
+  const letters=shuffle([...it.a]); let built=[];
+  app.innerHTML=`${head}<div class="pic" aria-hidden="true">${it.pic}</div><div class="hint">${esc(PIC_RU[it.a]||"")}: собери слово по-казахски</div>
+   <div class="slots" id="slots" lang="kk"><span class="ph">Нажимай на буквы</span></div>
+   <div class="tiles" id="tiles" lang="kk">${letters.map((l,i)=>`<button class="tile" type="button" data-i="${i}">${esc(l)}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in" style="display:flex;gap:10px"><button class="btn" id="clr" type="button">Стереть</button><button class="btn primary" style="flex:1" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  wireBuild(letters,built,it.a.length,()=>built.map(i=>letters[i]).join(""),it.a,it,"");
+}
+function wordsTask(head,it){
+  /* бас әріп пен соңғы тыныс белгісі сөздің орнын айтып қоймасын */
+  const disp=it.a.map((w,k)=>{ if(k===0) w=w.charAt(0).toLowerCase()+w.slice(1); if(k===it.a.length-1) w=w.replace(/[.!?]+$/,""); return w; });
+  const words=shuffle(disp); let built=[];
+  app.innerHTML=`${head}<div class="prompt">${esc(it.p)}</div><div class="hint">Собери это предложение по-казахски</div>
+   <div class="slots" id="slots" lang="kk"><span class="ph">Нажимай на слова</span></div>
+   <div class="tiles" id="tiles" lang="kk">${words.map((w,i)=>`<button class="tile" type="button" data-i="${i}">${esc(w)}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in" style="display:flex;gap:10px"><button class="btn" id="clr" type="button">Стереть</button><button class="btn primary" style="flex:1" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  wireBuild(words,built,it.a.length,()=>built.map(i=>words[i]).join(" "),disp.join(" "),it," ",it.a.join(" "));
+}
+function wireBuild(src,built,need,getStr,target,it,sep,full){
+  const slots=document.getElementById("slots"), tiles=document.getElementById("tiles"), chk=document.getElementById("chk"), clr=document.getElementById("clr");
+  function paint(){
+    slots.className="slots";
+    slots.innerHTML=built.length?built.map((i,k)=>`<button class="tile" type="button" data-k="${k}">${esc(src[i])}</button>`).join(""):`<span class="ph">${sep?"Нажимай на слова":"Нажимай на буквы"}</span>`;
+    tiles.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",built.includes(+t.dataset.i)));
+    chk.disabled=built.length!==need;
+    slots.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{built.splice(+t.dataset.k,1); paint();});
+  }
+  tiles.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const i=+t.dataset.i; if(built.includes(i))return; built.push(i); paint();});
+  clr.onclick=()=>{built.length=0; paint();};
+  chk.onclick=()=>{
+    const ok=getStr()===target;
+    if(ok){ slots.classList.add("ok"); lock(); answer(true,it); }
+    else{ tries++; wrongs.push(getStr()); slots.classList.add("bad");
+      if(tries>=2){ lock(); answer(false,it,getStr(),full||target); }
+      else { softWrong(()=>{built.length=0; paint();}); } }
+  };
+  function lock(){ tiles.querySelectorAll(".tile").forEach(t=>t.disabled=true); slots.querySelectorAll(".tile").forEach(t=>t.disabled=true); chk.disabled=true; clr.disabled=true; }
+  paint();
+}
+
+
+/* ---------- жаңа ойын түрлері: сәйкестендіру, жазу, найзағай ---------- */
+function matchTask(head,r,it){
+  const L=it.pairs.map((p,i)=>({t:p[0],i})), Rr=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
+  let selL=null, done=0, miss=0;
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Нажми слово слева, потом его пару справа")}</div>
+   <div class="match"><div class="mcol" lang="kk">${shuffle(L).map(x=>`<button class="mbtn" type="button" data-s="l" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div>
+   <div class="mcol">${Rr.map(x=>`<button class="mbtn" type="button" data-s="r" data-i="${x.i}">${esc(x.t)}</button>`).join("")}</div></div>`;
+  app.querySelectorAll(".mbtn").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("ok")) return;
+    if(b.dataset.s==="l"){ app.querySelectorAll('.mbtn[data-s="l"]').forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); selL=b; return; }
+    if(!selL){ b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); return; }
+    if(selL.dataset.i===b.dataset.i){ selL.classList.remove("sel"); selL.classList.add("ok"); b.classList.add("ok"); selL.disabled=b.disabled=true; selL=null; done++;
+      if(done===it.pairs.length){ tries=miss?1:0; setTimeout(()=>answer(true,it),250); } }
+    else { miss++; wrongs.push(selL.textContent+" → "+b.textContent); b.classList.add("bad"); selL.classList.add("bad"); const s1=selL; setTimeout(()=>{b.classList.remove("bad");s1.classList.remove("bad");},500); }
+  });
+}
+const KZ_KEYS=["ә","і","ң","ғ","ү","ұ","қ","ө","һ"];
+function typeTask(head,r,it){
+  const W=r.type==="write";
+  app.innerHTML=`${head}${W?`<div class="note"><div class="ntop">${esc(r.note||"🕵️ Детективтің есебі")} <span>№ ${S.qi+1}</span></div>${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}${it.claim?`<div class="claim" lang="kk">${esc(it.claim)}</div>`:""}`:(it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:"")}
+   <div class="prompt" lang="kk">${esc(it.p).replace("…",'<span class="gap">…</span>')}</div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}${W?`<div class="nstamp" id="nst">ҚАБЫЛДАНДЫ ✓</div></div>`:""}
+   <input type="text" id="ti" lang="kk" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(r.ph||"окончание")}">
+   <div class="kzkeys">${KZ_KEYS.map(k=>`<button class="tile" type="button" data-k="${k}">${k}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in"><button class="btn primary block" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  const ti=document.getElementById("ti"), chk=document.getElementById("chk");
+  const norm=v=>v.toLowerCase().replace(/[.,!?«»"“”:;—–-]/g," ").replace(/\s+/g," ").trim();
+  const upd=()=>{chk.disabled=!norm(ti.value);}; ti.oninput=upd;
+  app.querySelectorAll(".kzkeys .tile").forEach(k=>k.onclick=()=>{ti.value+=k.dataset.k; ti.focus(); upd();});
+  const go=()=>{ if(chk.disabled) return; const v=norm(ti.value), ok=(it.acc||[it.a]).map(norm).includes(v);
+    if(ok){ ti.classList.add("ok"); ti.disabled=true; chk.disabled=true; const st=document.getElementById("nst"); if(st) st.classList.add("on"); setTimeout(()=>answer(true,it,null,it.full),st?600:0); }
+    else { tries++; wrongs.push(v); ti.classList.add("bad");
+      if(tries>=2){ ti.disabled=true; chk.disabled=true; answer(false,it,v,it.full); }
+      else softWrong(()=>{ti.classList.remove("bad"); ti.value=""; upd(); ti.focus();}); } };
+  chk.onclick=go; ti.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go();}});
+  setTimeout(()=>ti.focus(),50);
+}
+let speedBonus=0, tfTimer=null;
+function tfTask(head,r,it){
+  const T=r.secs||6; let left=T*10;
+  app.innerHTML=`${head}<div class="bolt" aria-hidden="true">⚡</div>
+   <div class="prompt" lang="kk">${esc(it.p)}</div>${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <div class="tbar"><i id="tb"></i></div><div class="hint" id="tl">Ответь за ${T} секунд — получишь <b>+3</b> за скорость!</div>
+   <div class="opts two"><button class="opt tf ok" type="button" data-v="Дұрыс">✓ Дұрыс</button><button class="opt tf no" type="button" data-v="Қате">✗ Қате</button></div>`;
+  const tb=document.getElementById("tb");
+  clearInterval(tfTimer); tfTimer=setInterval(()=>{left--; tb.style.width=Math.max(0,left/(T*10)*100)+"%"; if(left<=0){clearInterval(tfTimer); document.getElementById("tl").textContent="Время вышло — бонуса нет, но ответить ещё можно.";}},100);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    clearInterval(tfTimer); app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.v===it.a)x.classList.add("right");});
+    const ok=b.dataset.v===it.a; if(!ok){ b.classList.add("wrong"); wrongs.push(b.dataset.v); tries=2; }
+    speedBonus=(ok&&left>0)?3:0;
+    answer(ok,it,null,it.a+(it.fix?" · "+it.fix:""));
+  });
+}
+
+
+/* ---------- 5-сабақ: есте сақта, көпіршік, қатені тап, чат ---------- */
+function memoryTask(head,r,it){
+  const cards=shuffle(it.pairs.flatMap((p,i)=>[{t:p[0],i,kk:1},{t:p[1],i,kk:0}]));
+  let open=[], found=0, moves=0, busy=false;
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Переворачивай по две карточки и найди пары")}</div>
+   <div class="mem" style="grid-template-columns:repeat(${cards.length>12?4:3},1fr)">${cards.map((c,k)=>`<button class="mcard" type="button" data-k="${k}" aria-label="карточка"><span class="mf" ${c.kk?'lang="kk"':""}>${esc(c.t)}</span></button>`).join("")}</div>
+   <div class="hint" id="mv">Ходов: 0</div>`;
+  const mv=document.getElementById("mv");
+  app.querySelectorAll(".mcard").forEach(b=>b.onclick=()=>{
+    if(busy||b.classList.contains("up")) return;
+    b.classList.add("up"); open.push(b);
+    if(open.length<2) return;
+    moves++; mv.textContent="Ходов: "+moves;
+    const [x,y]=open; open=[]; const cx=cards[+x.dataset.k], cy=cards[+y.dataset.k];
+    if(cx.i===cy.i && cx.kk!==cy.kk){ x.classList.add("ok"); y.classList.add("ok"); x.disabled=y.disabled=true; found++;
+      if(found===it.pairs.length){ const extra=moves-it.pairs.length; tries=extra>it.pairs.length?1:0; if(tries) wrongs.push("ходов: "+moves); setTimeout(()=>answer(true,it),450); } }
+    else { busy=true; x.classList.add("no"); y.classList.add("no"); setTimeout(()=>{x.classList.remove("up","no"); y.classList.remove("up","no"); busy=false;},800); }
+  });
+}
+let catchTimer=null;
+function catchTask(head,r,it){
+  const T=r.secs||20; let left=T*10, miss=0, got=0, over=false;
+  const all=shuffle(it.good.map(t=>({t,g:1})).concat(it.bad.map(t=>({t,g:0}))));
+  app.innerHTML=`${head}<div class="prompt" style="font-size:20px">${esc(it.p)}</div>
+   <div class="tbar"><i id="tb"></i></div><div class="hint" id="tl">Найди все ${it.good.length} — быстро и без промахов!</div>
+   <div class="pond" lang="kk">${all.map((x,k)=>`<button class="bub" type="button" data-g="${x.g}" style="animation-delay:-${(k*0.37)%3}s">${esc(x.t)}</button>`).join("")}</div>`;
+  const tb=document.getElementById("tb"), tl=document.getElementById("tl");
+  const finish=(timeout)=>{ if(over) return; over=true; clearInterval(catchTimer);
+    app.querySelectorAll(".bub").forEach(b=>{b.disabled=true; if(b.dataset.g==="1"&&!b.classList.contains("pop")) b.classList.add("miss");});
+    if(timeout){ tries=2; wrongs.push("время вышло"); answer(false,it); }
+    else { tries=miss?1:0; speedBonus=(!miss&&left>T*5)?3:0; setTimeout(()=>answer(true,it),350); } };
+  clearInterval(catchTimer); catchTimer=setInterval(()=>{left--; tb.style.width=Math.max(0,left/(T*10)*100)+"%"; if(left<=0) finish(true);},100);
+  app.querySelectorAll(".bub").forEach(b=>b.onclick=()=>{ if(over) return;
+    if(b.dataset.g==="1"){ b.classList.add("pop"); b.disabled=true; got++; if(got===it.good.length) finish(false); }
+    else { miss++; wrongs.push(b.textContent); b.classList.add("bad"); b.disabled=true; tl.textContent="Ой! Это неправильная форма. Ищи дальше!"; }
+  });
+}
+function spotTask(head,r,it){
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Нажми на слово с ошибкой")}</div>
+   ${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}
+   <div class="spot" lang="kk">${it.w.map((w,k)=>`<button class="sw" type="button" data-k="${k}">${esc(w)}</button>`).join("")}</div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}`;
+  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{
+    if(+b.dataset.k===it.bad){ b.classList.add("caught"); app.querySelectorAll(".sw").forEach(x=>x.disabled=true); answer(true,it,null,it.full); }
+    else { b.classList.add("nope"); b.disabled=true; tries++; wrongs.push(b.textContent);
+      if(tries>=2){ app.querySelectorAll(".sw").forEach(x=>{x.disabled=true; if(+x.dataset.k===it.bad) x.classList.add("caught");}); answer(false,it,b.textContent,it.full); }
+      else softWrong(); }
+  });
+}
+function chatTask(head,r,it){
+  const {qi}=current(); const hist=S.inRetry?[]:r.items.slice(Math.max(0,qi-2),qi);
+  const who=esc(r.who||"Друг");
+  app.innerHTML=`${head}<div class="chat" lang="kk"><div class="chead">${esc(r.avatar||"🙂")} ${who} · онлайн</div>
+    ${hist.map(h=>`<div class="cm in">${esc(h.p)}</div><div class="cm me">${esc(h.a)}</div>`).join("")}
+    <div class="cm in typing" id="cur"><i></i><i></i><i></i></div></div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <div class="opts" lang="kk" id="rep" style="visibility:hidden">${shuffle(it.o).map(o=>`<button class="opt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  setTimeout(()=>{const c=document.getElementById("cur"); if(!c) return; c.classList.remove("typing"); c.textContent=it.p; document.getElementById("rep").style.visibility="visible";},700);
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.o===it.a){ b.classList.add("right"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      const ch=app.querySelector(".chat"); const m=document.createElement("div"); m.className="cm me"; m.textContent=it.a; ch.appendChild(m); setTimeout(()=>answer(true,it),400); }
+    else { b.classList.add("wrong"); b.disabled=true; tries++; wrongs.push(b.dataset.o);
+      if(tries>=2){ app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("right");}); answer(false,it,b.dataset.o); }
+      else softWrong(); }
+  });
+}
+
+
+/* ---------- 6-сабақ: себетке сал, лабиринт ---------- */
+function sortTask(head,r,it){
+  let sel=null, left=it.chips.length, miss=0;
+  const chips=shuffle(it.chips.map((c,k)=>({t:c[0],b:c[1],k})));
+  app.innerHTML=`${head}<div class="hint">${esc(it.p||r.hint||"Нажми слово, потом корзину")}</div>
+   <div class="schips" lang="kk">${chips.map(c=>`<button class="sch" type="button" data-b="${c.b}">${esc(c.t)}</button>`).join("")}</div>
+   <div class="sbins" style="grid-template-columns:repeat(${it.bins.length>3?2:it.bins.length},1fr)" lang="kk">${it.bins.map((b,i)=>`<button class="sbin" type="button" data-i="${i}"><b>${esc(b)}</b><div class="sin"></div></button>`).join("")}</div>`;
+  app.querySelectorAll(".sch").forEach(c=>c.onclick=()=>{ app.querySelectorAll(".sch").forEach(x=>x.classList.remove("sel")); c.classList.add("sel"); sel=c; });
+  app.querySelectorAll(".sbin").forEach(bn=>bn.onclick=()=>{ if(!sel) return;
+    if(sel.dataset.b===bn.dataset.i){ const s2=document.createElement("span"); s2.textContent=sel.textContent; bn.querySelector(".sin").appendChild(s2); sel.remove(); sel=null; left--;
+      bn.classList.add("good"); setTimeout(()=>bn.classList.remove("good"),350);
+      if(!left){ tries=miss>1?1:0; setTimeout(()=>answer(true,it),350); } }
+    else { miss++; wrongs.push(sel.textContent+" → "+bn.querySelector("b").textContent); bn.classList.add("bad"); setTimeout(()=>bn.classList.remove("bad"),450); softWrong(); }
+  });
+}
+function mazeTask(head,r,it){
+  let step=0, miss=0;
+  const draw=()=>{
+    const st=it.steps[step];
+    const path=it.steps.map((x,k)=>`<span class="${k<step?"done":k===step?"now":""}">${k<step?"🐾":k===step?"🧒":"·"}</span>`).join("")+`<span>${esc(it.goal||"🐱")}</span>`;
+    app.innerHTML=`${head}<div class="mpath">${path}</div>
+     <div class="hint">${esc(r.hint||"Выбери правильную дверь — неправильная ведёт в тупик!")}</div>
+     <div class="prompt" lang="kk">${esc(st.p).replace("…",'<span class="gap">…</span>')}</div>${st.ru?`<div class="hint">${esc(st.ru)}</div>`:""}
+     <div class="doors" lang="kk">${shuffle(st.o).map(o=>`<button class="door" type="button" data-o="${esc(o)}"><i>🚪</i>${esc(o)}</button>`).join("")}</div>`;
+    app.querySelectorAll(".door").forEach(d=>d.onclick=()=>{
+      if(d.dataset.o===st.a){ d.classList.add("open"); app.querySelectorAll(".door").forEach(x=>x.disabled=true); step++;
+        setTimeout(()=>{ if(step<it.steps.length) draw(); else { tries=miss?1:0; answer(true,it); } },450); }
+      else { miss++; wrongs.push(d.dataset.o); d.classList.add("dead"); d.disabled=true; d.innerHTML="<i>🧱</i>Тұйық!"; }
+    });
+  };
+  draw();
+}
+
+/* ---------- scoring ---------- */
+const PRAISE=["Дұрыс!","Жарайсың!","Керемет!","Тамаша!","Өте жақсы!","Міне, солай!"];
+function softWrong(after){
+  showSheet("bad","Почти!","Попробуй ещё раз — у тебя есть вторая попытка.","Ещё раз",()=>{hideSheet(); if(after)after();});
+}
+function answer(ok,it,given,target){
+  const {key}=current();
+  const firstTime=!S.log.some(l=>l.k===key);
+  let gain=0, bonus=0;
+  if(ok){
+    gain = tries===0?10:5;
+    if(S.inRetry) gain = 3;
+    S.streak = tries===0 ? S.streak+1 : 0;
+    if(S.streak>0 && S.streak%3===0){bonus=5;}
+    S.best=Math.max(S.best,S.streak);
+  } else S.streak=0;
+  const sp=speedBonus; speedBonus=0; if(ok&&!S.inRetry) bonus+=sp;
+  S.pts+=gain+bonus;
+  if(firstTime){ S.log.push({k:key,first:ok&&tries===0,ok});
+    const {r}=current(); S.dirty[it.id]={item_id:it.id, skill:it.skill||r.skill, level:1, tries:wrongs.slice(), status:ok?"ok":"revealed", first_correct:ok&&tries===0}; }
+  if(firstTime && ok && tries===0) S.first++;
+  if(!S.inRetry && !(ok&&tries===0) && !S.retry.includes(key)) S.retry.push(key);
+  save(); paintTop(); flush();
+  const ans=target||it.a, ru=it.pic&&PIC_RU[it.a]?` — ${PIC_RU[it.a]}`:"";
+  if(ok){
+    showSheet("ok",pick(PRAISE)+(bonus?" 🔥":""),`<span class="pts">+${gain}</span>${bonus?` и <span class="pts">+${bonus}</span> бонус${sp?" ⚡ за скорость":""}${(S.streak>0&&S.streak%3===0)?` 🔥 серия ${S.streak}`:""}!`:""} <span lang="kk">${esc(Array.isArray(ans)?ans.join(" "):ans)}</span>${esc(ru)}`,"Дальше",next);
+  } else {
+    showSheet("bad","Ничего страшного!",`Правильно: <b lang="kk">${esc(Array.isArray(ans)?ans.join(" "):ans)}</b>${esc(ru)}.${S.inRetry?" Запомни этот ответ!":" Это задание вернётся в конце, и ты его победишь."}`,"Дальше",next);
+  }
+}
+function next(){
+  hideSheet();
+  if(S.inRetry){
+    S.qi++;
+    if(S.qi>=S.retry.length){S.inRetry=false; S.phase="about";}
+    save(); return render();
+  }
+  S.qi++;
+  if(S.qi>=ROUNDS[S.ri].items.length){
+    S.ri++; S.qi=0;
+    if(S.ri>=ROUNDS.length){ S.phase=S.retry.length?"retryIntro":"about"; }
+    else S.phase="intro";
+  }
+  save(); render();
+}
+function retryIntro(){
+  app.innerHTML=`<div class="big" aria-hidden="true">🔁</div><h1 class="center">Работа над ошибками</h1>
+  <p class="center muted">Вернёмся к ${S.retry.length} ${ruN(S.retry.length,"заданию","заданиям","заданиям")}, где была ошибка. Каждое исправление: <b>+3</b>. Так слова запоминаются лучше всего.</p>
+  <div class="actionbar"><div class="in"><button class="btn primary block" id="go" type="button">Исправить ошибки</button></div></div>`;
+  document.getElementById("go").onclick=()=>{S.inRetry=true; S.qi=0; S.phase="task"; save(); render();};
+}
+function aboutScreen(){
+  app.innerHTML=`<p class="eyebrow">Бонус · +20</p><div class="big" aria-hidden="true">✍️</div>
+  <h1 class="center">${esc(M.about.title)}</h1>
+  <p class="center muted">Напиши 3 предложения по-казахски. Используй образцы.</p>
+  <div class="rule" style="margin-bottom:12px"><span aria-hidden="true">📌</span><span lang="kk">${esc(M.about.frame)}</span></div>
+  <textarea id="ab" lang="kk" placeholder="${esc(M.about.placeholder)}">${esc(S.about)}</textarea>
+  <p class="muted" style="margin-top:10px;font-size:15px">Учитель проверит твои предложения. А ещё запиши их голосом и отправь аудио учителю в WhatsApp.</p>
+  <div class="actionbar"><div class="in" style="display:flex;gap:10px"><button class="btn" id="skip" type="button">Пропустить</button><button class="btn primary" style="flex:1" id="go" type="button" disabled>Готово</button></div></div>`;
+  const ab=document.getElementById("ab"), go=document.getElementById("go");
+  const cnt=()=>ab.value.split(/[.!?]+/).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=2).length;
+  const upd=()=>{S.about=ab.value; go.disabled=cnt()<1; save();}; upd(); ab.oninput=upd;
+  go.onclick=()=>{ if(!S.aboutDone){ const n=Math.min(3,cnt()); S.pts+=n>=3?20:n*5; S.aboutDone=true; } S.phase="result"; save(); render(); };
+  document.getElementById("skip").onclick=()=>{S.phase="result"; save(); render();};
+}
+function ruN(n,a,b,c){const m=n%10,h=n%100;return (m===1&&h!==11)?a:(m>=2&&m<=4&&(h<12||h>14))?b:c;}
+function resultScreen(){
+  const pct=Math.round(100*S.first/TOTAL);
+  const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  let emoji,title,msg;
+  const nm=S.name?esc(S.name):"";
+  if(pct>=90){emoji="🏆";title=`Керемет${nm?", "+nm:""}! Тамаша!`;
+    msg=`Это потрясающий результат: ${S.first} из ${TOTAL} с первой попытки! ${M.win} Так учатся настоящие чемпионы. Учитель будет очень гордиться тобой!`;}
+  else if(pct>=70){emoji="🌟";title=`Жарайсың${nm?", "+nm:""}!`;
+    msg=`Очень сильно: ${S.first} из ${TOTAL} с первой попытки! Ты уже уверенно знаешь слова урока и умеешь строить фразы. Ещё чуть-чуть, и будет максимум!`;}
+  else if(pct>=50){emoji="💪";title=`Жақсы бастама${nm?", "+nm:""}!`;
+    msg=`Хорошее начало: ${S.first} из ${TOTAL}. Ты прошёл(ла) всё задание до конца и исправил(а) ошибки. Это и есть учёба! Попробуй ещё раз завтра, и результат вырастет.`;}
+  else {emoji="🌱";title=`Рахмет за старание${nm?", "+nm:""}!`;
+    msg=`Казахский язык для тебя новый, и ошибаться сейчас нормально: так растёт мозг. Ты дошёл(ла) до конца и исправил(а) ошибки, это главное. Пройди задание ещё раз завтра: увидишь, насколько станет легче!`;}
+  S.bestScore=Math.max(S.bestScore||0,S.pts); if(!S.finDone){S.finDirty=true; S.finDone=true;} save(); flush().then(paintSaved);
+  const miss=S.retry.map(k=>{const [ri,qi]=k.split(":").map(Number); const it=ROUNDS[ri].items[qi]; const a=it.pairs?it.pairs.map(p=>p[0]+" — "+p[1]).join(", "):(it.full||(Array.isArray(it.a)?it.a.join(" "):it.a)+(it.fix?" · "+it.fix:"")); const q=it.pairs?"Пары":it.p?it.p.replace(/ → \?$/,""):(PIC_RU[it.a]||it.pic); return `<div>${esc(q)} → <b lang="kk">${esc(a)}</b></div>`;}).join("");
+  const report=`Домашнее задание · Урок ${M.n} «${M.ru}»\nУченик: ${S.name||"—"}\nС первой попытки: ${S.first}/${TOTAL} (${pct}%)\nОчки: ${S.pts}\nЛучшая серия: ${S.best}\nОшибки: ${S.retry.length}\n${M.about.label}: ${S.about.trim()||"—"}`;
+  app.innerHTML=`<div class="big" aria-hidden="true">${emoji}</div>
+  <h1 class="center" lang="kk">${title}</h1>
+  <div class="stars" aria-label="${stars} из 3 звёзд">${[0,1,2].map(i=>`<span class="${i<stars?"on":""}">⭐</span>`).join("")}</div>
+  <p class="center">${msg}</p>
+  <div class="tally"><div><b>${S.pts}</b><span>очков</span></div><div><b>${S.first}/${TOTAL}</b><span>с 1-й попытки</span></div><div><b>${S.best}</b><span>лучшая серия</span></div></div>
+  ${miss?`<h2>Запомни</h2><div class="mistakes">${miss}</div>`:""}
+  <div class="stack" style="margin-top:18px">
+    <div class="saved wait" id="saved">Сохраняем результат…</div>
+    <a class="btn primary block" id="send" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(report)}">Отправить голосовое учителю</a>
+    <p class="muted center" style="font-size:14px;margin:0">Прочитай вслух свои предложения и отправь аудио в WhatsApp: +7 708 214 12 26</p>
+    <button class="btn block" id="again" type="button">Пройти ещё раз</button>
+    <a class="btn block" href="slides/">Повторить презентацию урока</a>
+  </div>`;
+  document.getElementById("again").onclick=()=>{const nm=S.name, bs=Math.max(S.bestScore||0,S.pts), prev=S.attempt; S=fresh(); S.name=nm; S.bestScore=bs; S.prevAttempt=prev; S.phase="intro"; save(); render(); window.scrollTo({top:0});};
+  if(stars>=2) confetti();
+}
+
+/* ---------- sheet ---------- */
+let sheetCb=null;
+function showSheet(kind,title,html,btn,cb){sheet.className="sheet show "+kind; shT.textContent=title; shX.innerHTML=html; shN.textContent=btn; sheetCb=cb; setTimeout(()=>shN.focus(),50);}
+function hideSheet(){sheet.className="sheet";}
+shN.onclick=()=>{const cb=sheetCb; sheetCb=null; if(cb)cb();};
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&sheet.classList.contains("show")&&document.activeElement!==shN){e.preventDefault();shN.click();}});
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c=document.getElementById("confetti"), x=c.getContext("2d"); c.hidden=false;
+  c.width=innerWidth; c.height=innerHeight;
+  const cols=["#1F56A8","#E9A800","#0F7A55","#E0603F","#5B92E5"];
+  const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:4+Math.random()*5,a:Math.random()*6,c:pick(cols)}));
+  let t=0;(function f(){x.clearRect(0,0,c.width,c.height); ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore();});
+    if(++t<220)requestAnimationFrame(f); else c.hidden=true;})();
+}
+
+/* ---------- аккаунт aitil: вход, регистрация, сохранение результатов ---------- */
+const normPhone=v=>{let d=(v||"").replace(/\D/g,""); if(d.length===11&&d[0]==="8")d="7"+d.slice(1); if(d.length===10)d="7"+d; return /^7\d{10}$/.test(d)?d:null;};
+const loginEmail=v=>{v=v.trim().toLowerCase(); if(v.includes("@"))return v; if(!/[a-z]/.test(v)){const ph=normPhone(v); if(ph)v=ph;} return v+"@"+LOGIN_DOMAIN;};
+let authMode="reg", authBusy=false;
+function authScreen(){
+  const reg=authMode==="reg";
+  const grades=`<option value="" selected disabled>— класс —</option>`+[4,5,6,7,8,9,10,11].map(n=>`<option value="${n}">${n} класс</option>`).join("");
+  app.innerHTML=`<p class="eyebrow">Қазақша. Старт · Урок ${M.n}</p>
+  <h1>${reg?"Зарегистрируйся, чтобы начать":"Войди, чтобы продолжить"}</h1>
+  <p class="muted">${reg?"Так учитель увидит твои очки и ошибки, а прогресс сохранится на любом устройстве.":"Номер WhatsApp и пароль, которые ты указал(а) при регистрации."}</p>
+  <div class="card">
+    <div class="tabs" role="group"><button type="button" data-am="reg" aria-pressed="${reg}">Регистрация</button><button type="button" data-am="login" aria-pressed="${!reg}">Вход</button></div>
+    ${reg?`<form class="af" id="regForm" novalidate>
+      <div class="row2"><label>Имя<input name="first_name" maxlength="60" autocomplete="given-name" required></label><label>Фамилия<input name="last_name" maxlength="60" autocomplete="family-name" required></label></div>
+      <label>Класс<select name="grade" required>${grades}</select></label>
+      <label>Твой номер WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="username" value="+7 " required><span class="hint">Если своего номера нет, укажи номер родителей. Этот номер — твой логин.</span></label>
+      <label>Номер WhatsApp родителей<input name="parent_phone" type="tel" inputmode="tel" autocomplete="off" value="+7 " required></label>
+      <label>Придумай пароль<input name="password" type="password" autocomplete="new-password" required><span class="hint">Не меньше 6 символов. Запиши его, чтобы не забыть.</span></label>
+      <span class="hint">Регистрируясь, ты и родители соглашаетесь с <a href="../../privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block" type="submit">Зарегистрироваться</button></form>`
+    :`<form class="af" id="loginForm" novalidate>
+      <label>Номер WhatsApp или логин<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" value="+7 " required></label>
+      <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" role="alert"></p>
+      <button class="btn primary block" type="submit">Войти</button></form>`}
+  </div>`;
+  app.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{authMode=b.dataset.am; render();});
+  app.querySelectorAll("input[type=tel],input[name=login]").forEach(el=>el.addEventListener("input",()=>fmtPhone(el)));
+  app.querySelector("form").addEventListener("submit",onAuthSubmit);
+}
+function fmtPhone(el){
+  const v=el.value; if(/[a-zA-Z]/.test(v)){el.value=v.replace(/^\+7\s*/,""); return;}
+  let d=v.replace(/^\+7\s*/,"").replace(/\D/g,""); if(d.length>10)d=d.slice(d.length-10);
+  el.value=!d?"+7 ":"+7 "+d.slice(0,3)+(d.length>3?" "+d.slice(3,6):"")+(d.length>6?" "+d.slice(6,8):"")+(d.length>8?" "+d.slice(8,10):"");
+}
+async function onAuthSubmit(e){
+  e.preventDefault(); if(authBusy||!sb) return;
+  const form=e.target, f=Object.fromEntries(new FormData(form)); for(const k in f) f[k]=String(f[k]).trim();
+  const btn=form.querySelector("button[type=submit]"), err=form.querySelector(".err"), label=btn.textContent;
+  const fail=m=>{authBusy=false; err.textContent=m; btn.disabled=false; btn.textContent=label;};
+  authBusy=true; err.textContent=""; btn.disabled=true; btn.textContent="Загрузка…";
+  const NET="Нет связи. Проверь интернет и попробуй ещё раз.";
+  try{
+    if(form.id==="loginForm"){
+      if(!f.login||!f.password) return fail("Заполни номер и пароль.");
+      const {data,error}=await sb.auth.signInWithPassword({email:loginEmail(f.login),password:f.password});
+      if(error) return fail(/fetch|network/i.test(error.message)?NET:"Неверный номер или пароль.");
+      authBusy=false; return enterAs(data.user);
+    }
+    if(!f.first_name||!f.last_name||!f.grade||!f.password) return fail("Заполни все поля.");
+    const ph=normPhone(f.phone), pph=normPhone(f.parent_phone);
+    if(!ph) return fail("Проверь свой номер. Пример: +7 701 123 45 67");
+    if(!pph) return fail("Проверь номер родителей. Пример: +7 701 123 45 67");
+    if(f.password.length<6) return fail("Пароль должен быть не короче 6 символов.");
+    const l=await sb.rpc("login_available",{p_login:ph}); if(l.error) return fail(NET);
+    if(!l.data) return fail("С этим номером уже есть аккаунт. Открой вкладку «Вход».");
+    const {data,error}=await sb.auth.signUp({email:loginEmail(ph),password:f.password,
+      options:{data:{role:"student",mode:"open",phone:ph,parent_phone:pph,first_name:f.first_name,last_name:f.last_name,grade:f.grade,consent:"true"}}});
+    if(error) return fail(/fetch|network/i.test(error.message)?NET:/registered|exists/i.test(error.message)?"С этим номером уже есть аккаунт. Открой вкладку «Вход».":"Не получилось зарегистрироваться. Проверь данные и попробуй ещё раз.");
+    if(!data.session) return fail("Регистрация не завершена. Напиши учителю.");
+    authBusy=false; return enterAs(data.user);
+  }catch(x){ console.warn(x); fail(NET); }
+}
+async function enterAs(user){
+  let prof=null; try{ const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle(); prof=r.data||null; }catch(e){}
+  USER=user; PROFILE=prof; KEY=`${HW.bank_id}-v1:`+user.id; loadState();
+  S.name=(PROFILE&&PROFILE.first_name)||S.name||"";
+  await restoreFromServer();
+  save(); render(); window.scrollTo({top:0}); flush();
+}
+/* Басқа құрылғыда басталған не аяқталған тапсырманы серверден қалпына келтіру.
+   Сервер әр тапсырманың нәтижесін ғана сақтайды (бірінші реттен дұрыс / кейін дұрыс / қате), сондықтан
+   ұпай мен серия сол нәтижелерден қайта есептеледі: жылдамдық бонусы мен қателерді түзету ұпайы кірмейді. */
+const KEY_OF={}; ROUNDS.forEach((r,ri)=>r.items.forEach((it,qi)=>{ KEY_OF[it.id]=ri+":"+qi; }));
+async function restoreFromServer(){
+  try{
+    const pending=Object.keys(S.dirty||{}).length>0 || S.finDirty;
+    if(pending) return;                                 // жіберілмеген жауаптар бар: бұл құрылғының күйі жаңарақ
+    const t=await sb.from("attempts").select("id,started_at,finished_at,first_correct,total")
+      .eq("user_id",USER.id).eq("bank_id",HW.bank_id).order("started_at",{ascending:false}).limit(20);
+    if(t.error){ console.warn(t.error); return; }
+    const latest=(t.data||[])[0]; if(!latest) return;
+    if(S.attempt===latest.id){
+      // Сол әрекет: басқа құрылғы алға кетсе ғана серверден аламыз
+      const a=await answersOf(latest.id); if(!a) return;
+      if(a.length>S.log.length || (latest.finished_at && S.phase!=="result")) S=rebuild(latest,a);
+      return;
+    }
+    // Бұл құрылғыда «Пройти ещё раз» басылған, ал сервердегі соңғы әрекет – сол аяқталған әрекет: жаңа әрекетті сақтаймыз
+    if(!S.attempt && S.prevAttempt===latest.id) return;
+    // Бұл құрылғыда жіберілмеген жаңа әрекет жоқ, ал серверде басқа (жаңарақ) әрекет бар
+    if(!S.attempt && (S.log.length>0 || S.phase==="result")) return;
+    const a=await answersOf(latest.id); if(!a) return;
+    S=rebuild(latest,a);
+  }catch(e){ console.warn(e); }
+}
+async function answersOf(id){
+  const r=await sb.from("answers").select("item_id,status,first_correct").eq("attempt_id",id);
+  if(r.error){ console.warn(r.error); return null; }
+  return r.data||[];
+}
+function rebuild(att,rows){
+  const s=fresh(); s.name=S.name; s.bestScore=S.bestScore; s.about=S.about; s.attempt=att.id;
+  const by={}; rows.forEach(x=>{ if(KEY_OF[x.item_id]) by[x.item_id]=x; });
+  let streak=0, next=null;
+  ROUNDS.forEach((r,ri)=>r.items.forEach((it,qi)=>{
+    const x=by[it.id], key=ri+":"+qi;
+    if(!x){ if(!next) next=[ri,qi]; return; }
+    const ok=x.status==="ok", first=!!x.first_correct;
+    s.log.push({k:key,first,ok});
+    if(first){ s.first++; s.pts+=10; streak++; if(streak%3===0) s.pts+=5; s.best=Math.max(s.best,streak); }
+    else { streak=0; if(ok) s.pts+=5; s.retry.push(key); }
+  }));
+  s.streak=streak;
+  if(att.finished_at){
+    s.phase="result"; s.finDone=true; s.ri=ROUNDS.length; s.qi=0;
+    if(typeof att.first_correct==="number") s.first=att.first_correct;
+    s.bestScore=Math.max(s.bestScore||0,s.pts);
+  } else if(next){
+    [s.ri,s.qi]=next; s.phase="start";   // бастапқы экранда «Продолжить» батырмасы шығады
+  } else {
+    s.ri=ROUNDS.length; s.qi=0; s.phase=s.retry.length?"retryIntro":"about";
+  }
+  return s;
+}
+async function signOut(){ try{ await sb.auth.signOut(); }catch(e){} location.reload(); }
+
+/* ответы уходят в общую базу aitil (attempts / answers) — учитель видит их в кабинете */
+let flushing=null, again=false;
+function flush(){
+  if(!USER||!sb) return Promise.resolve(false);
+  if(flushing){ again=true; return flushing; }
+  flushing=(async()=>{
+    let ok=true;
+    do{ again=false;
+      const rows=Object.values(S.dirty||{});
+      if(!rows.length && !S.finDirty) break;
+      if(!S.attempt){
+        const {data,error}=await sb.from("attempts").insert({bank_id:HW.bank_id,mode:"practice"}).select("id").single();
+        if(error){ console.warn(error); ok=false; break; }
+        S.attempt=data.id; save();
+      }
+      if(rows.length){
+        const now=new Date().toISOString();
+        const {error}=await sb.from("answers").upsert(rows.map(r=>({...r,attempt_id:S.attempt,bank_id:HW.bank_id,updated_at:now})));
+        if(error){ console.warn(error); ok=false; break; }
+        rows.forEach(r=>{ if(S.dirty[r.item_id]===r) delete S.dirty[r.item_id]; }); save();
+      }
+      if(S.finDirty){
+        const {error}=await sb.from("attempts").update({finished_at:new Date().toISOString(),first_correct:S.first,total:TOTAL}).eq("id",S.attempt);
+        if(error){ console.warn(error); ok=false; break; }
+        S.finDirty=false; save();
+      }
+    } while(again);
+    return ok && !Object.keys(S.dirty||{}).length && !S.finDirty;
+  })().catch(e=>{console.warn(e); return false;}).finally(()=>{flushing=null;});
+  return flushing;
+}
+function paintSaved(ok){
+  const el=document.getElementById("saved"); if(!el) return;
+  if(ok){ el.className="saved"; el.textContent="✓ Результат сохранён. Учитель его видит."; }
+  else { el.className="saved wait"; el.textContent="Результат сохранится, когда появится интернет."; }
+}
+addEventListener("online",()=>flush().then(paintSaved));
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") flush(); });
+
+async function boot(){
+  if(SB_CFG && window.supabase){
+    sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
+    try{ const {data:{session}}=await sb.auth.getSession(); if(session) return enterAs(session.user); }catch(e){ console.warn(e); }
+    let had=false; try{ had=!!localStorage.getItem("tilkz-auth"); }catch(e){}
+    authMode=had?"login":"reg";
+  } else {
+    app.innerHTML=`<p class="muted">Не удалось загрузить платформу. Обнови страницу.</p>`; return;
+  }
+  render();
+}
+app.innerHTML=`<p class="muted center" style="margin-top:40px">Загрузка…</p>`;
+boot();
+
+})();
+</script>
+</body>
+</html>

@@ -163,6 +163,21 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .note .pic{font-size:44px;line-height:1.2;margin:4px 0}
 .nstamp{position:absolute;right:10px;bottom:10px;border:3px solid var(--ok);color:var(--ok);font-weight:800;font-size:18px;padding:2px 10px;border-radius:8px;transform:rotate(-10deg) scale(2);opacity:0;transition:.3s}
 .nstamp.on{opacity:1;transform:rotate(-10deg) scale(1)}
+.schips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 12px;min-height:44px}
+.sch{border:2px solid var(--ink);background:var(--surface);border-radius:999px;padding:8px 14px;font-size:17px;font-weight:700}
+.sch.sel{background:var(--gold);border-color:var(--gold)}
+.sbins{display:grid;gap:10px}
+.sbin{border:2px dashed var(--line);background:var(--surface);border-radius:16px;min-height:96px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sbin b{font-size:16px}.sin{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.sin span{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:2px 8px;font-weight:700;font-size:15px}
+.sbin.good{border-color:var(--ok);background:var(--ok-soft)}.sbin.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mpath{display:flex;justify-content:center;align-items:center;gap:10px;font-size:26px;margin:6px 0}
+.mpath span{min-width:30px;text-align:center;color:var(--muted)}.mpath .now{transform:scale(1.25)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.door{border:2px solid var(--accent);background:var(--accent-soft);border-radius:18px 18px 8px 8px;min-height:110px;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.door i{font-style:normal;font-size:34px}
+.door.open{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);transform:scale(1.04)}
+.door.dead{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
@@ -278,6 +293,8 @@ function taskScreen(){
   if(r.type==="catch") return catchTask(head,r,it);
   if(r.type==="spot") return spotTask(head,r,it);
   if(r.type==="chat") return chatTask(head,r,it);
+  if(r.type==="sort") return sortTask(head,r,it);
+  if(r.type==="maze") return mazeTask(head,r,it);
 }
 function pickTask(head,r,it){
   const opts=shuffle(it.o);
@@ -354,7 +371,7 @@ function matchTask(head,r,it){
 const KZ_KEYS=["ә","і","ң","ғ","ү","ұ","қ","ө","һ"];
 function typeTask(head,r,it){
   const W=r.type==="write";
-  app.innerHTML=`${head}${W?`<div class="note"><div class="ntop">🕵️ Детективтің есебі <span>№ ${S.qi+1}</span></div>${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}${it.claim?`<div class="claim" lang="kk">${esc(it.claim)}</div>`:""}`:(it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:"")}
+  app.innerHTML=`${head}${W?`<div class="note"><div class="ntop">${esc(r.note||"🕵️ Детективтің есебі")} <span>№ ${S.qi+1}</span></div>${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}${it.claim?`<div class="claim" lang="kk">${esc(it.claim)}</div>`:""}`:(it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:"")}
    <div class="prompt" lang="kk">${esc(it.p).replace("…",'<span class="gap">…</span>')}</div>
    ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}${W?`<div class="nstamp" id="nst">ҚАБЫЛДАНДЫ ✓</div></div>`:""}
    <input type="text" id="ti" lang="kk" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(r.ph||"окончание")}">
@@ -455,6 +472,40 @@ function chatTask(head,r,it){
       if(tries>=2){ app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("right");}); answer(false,it,b.dataset.o); }
       else softWrong(); }
   });
+}
+
+
+/* ---------- 6-сабақ: себетке сал, лабиринт ---------- */
+function sortTask(head,r,it){
+  let sel=null, left=it.chips.length, miss=0;
+  const chips=shuffle(it.chips.map((c,k)=>({t:c[0],b:c[1],k})));
+  app.innerHTML=`${head}<div class="hint">${esc(it.p||r.hint||"Нажми слово, потом корзину")}</div>
+   <div class="schips" lang="kk">${chips.map(c=>`<button class="sch" type="button" data-b="${c.b}">${esc(c.t)}</button>`).join("")}</div>
+   <div class="sbins" style="grid-template-columns:repeat(${it.bins.length>3?2:it.bins.length},1fr)" lang="kk">${it.bins.map((b,i)=>`<button class="sbin" type="button" data-i="${i}"><b>${esc(b)}</b><div class="sin"></div></button>`).join("")}</div>`;
+  app.querySelectorAll(".sch").forEach(c=>c.onclick=()=>{ app.querySelectorAll(".sch").forEach(x=>x.classList.remove("sel")); c.classList.add("sel"); sel=c; });
+  app.querySelectorAll(".sbin").forEach(bn=>bn.onclick=()=>{ if(!sel) return;
+    if(sel.dataset.b===bn.dataset.i){ const s2=document.createElement("span"); s2.textContent=sel.textContent; bn.querySelector(".sin").appendChild(s2); sel.remove(); sel=null; left--;
+      bn.classList.add("good"); setTimeout(()=>bn.classList.remove("good"),350);
+      if(!left){ tries=miss>1?1:0; setTimeout(()=>answer(true,it),350); } }
+    else { miss++; wrongs.push(sel.textContent+" → "+bn.querySelector("b").textContent); bn.classList.add("bad"); setTimeout(()=>bn.classList.remove("bad"),450); softWrong(); }
+  });
+}
+function mazeTask(head,r,it){
+  let step=0, miss=0;
+  const draw=()=>{
+    const st=it.steps[step];
+    const path=it.steps.map((x,k)=>`<span class="${k<step?"done":k===step?"now":""}">${k<step?"🐾":k===step?"🧒":"·"}</span>`).join("")+`<span>${esc(it.goal||"🐱")}</span>`;
+    app.innerHTML=`${head}<div class="mpath">${path}</div>
+     <div class="hint">${esc(r.hint||"Выбери правильную дверь — неправильная ведёт в тупик!")}</div>
+     <div class="prompt" lang="kk">${esc(st.p).replace("…",'<span class="gap">…</span>')}</div>${st.ru?`<div class="hint">${esc(st.ru)}</div>`:""}
+     <div class="doors" lang="kk">${shuffle(st.o).map(o=>`<button class="door" type="button" data-o="${esc(o)}"><i>🚪</i>${esc(o)}</button>`).join("")}</div>`;
+    app.querySelectorAll(".door").forEach(d=>d.onclick=()=>{
+      if(d.dataset.o===st.a){ d.classList.add("open"); app.querySelectorAll(".door").forEach(x=>x.disabled=true); step++;
+        setTimeout(()=>{ if(step<it.steps.length) draw(); else { tries=miss?1:0; answer(true,it); } },450); }
+      else { miss++; wrongs.push(d.dataset.o); d.classList.add("dead"); d.disabled=true; d.innerHTML="<i>🧱</i>Тұйық!"; }
+    });
+  };
+  draw();
 }
 
 /* ---------- scoring ---------- */
