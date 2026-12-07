@@ -412,6 +412,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
 .prov2{background:var(--ink);color:#fff;border-radius:24px;padding:30px 40px;font-family:var(--display);font-size:60px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .prov2 small{font-family:var(--body);font-size:20px;color:#9FB3C8;margin-top:8px}
 .prov2 .cs{background:#0B7285;color:#E3FAFC}
+.qbig small{display:block;font-size:20px;color:#C9D6E3;font-weight:600;margin-top:2px}
 
 #drawer,#clock,#clockBtn,#bar .kbd{display:none!important}
 </style>
@@ -424,8 +425,8 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
     <div>
       <div class="tag"><span class="dot"></span>Қазақша. Старт · 6-сабақ · Детектив жалғасады</div>
       <h1>Мысық <span>қайда?</span></h1>
-      <p class="sub" style="margin-top:14px">Где кошка? · Қайда? Қайдан? Немен? Кімнің? Нені?</p>
-      <div class="plan"><span>Марафон</span><span>Біздің қала</span><span>Қайда? Қайдан?</span><span>Немен? Кімнің?</span><span>Мысықты тап!</span></div>
+      <p class="sub" style="margin-top:14px">Где кошка? · Где? Куда? Откуда? С кем? Чей? Кого / что?</p>
+      <div class="plan"><span>Марафон</span><span>Біздің қала</span><span>Кімде? Неде? Қайда?</span><span>Кімнің? Ненің?</span><span>Жалғау машинасы</span><span>Мысықты тап!</span></div>
     </div>
     <div class="goal">
       <p class="gl">Сабақтың соңында айта аламын:</p>
@@ -436,7 +437,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   </div>
   <div class="notes">
     <h4>Мақсаты (2 мин)</h4>
-    <p>Септік жалғауларына шолу (Рысбаева, 17–19-кестелер). Септіктердің <b>атауын айтпаймыз</b>: әр септік — өмірдегі бір сұрақ. Қайда? (жатыс), Қайда бара жатырсың? / Кімге? (барыс), Қайдан? (шығыс), Немен? Кіммен? (көмектес), Кімнің? (ілік), Кімді? Нені? (табыс). Атау септік — жалғаусыз сөз.</p>
+    <p>Септік жалғауларына шолу (Рысбаева, 17–19-кестелер). Септіктердің <b>атауын айтпаймыз</b>: әр септік — өмірдегі бір сұрақ. Кімде? Неде? Қайда? (жатыс), Кімге? Неге? Қайда? (барыс), Кімнен? Неден? Қайдан? (шығыс), Кіммен? Немен? (көмектес), Кімнің? Ненің? (ілік), Кімді? Нені? (табыс). Атау септік — жалғаусыз сөз.</p>
     <div class="say">«Есіңде ме, мысық торт жеп қойды? Енді мысық жоғалып кетті! Бүгін қаланы аралап, оны іздейміз.»</div>
     <p>Түстер: септік жалғауы — <b>көгілдір</b>. Жалғаулар сөйлемде ғана көрсетіледі, кесте сабақтың соңында.</p>
   </div>
@@ -494,13 +495,13 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   <div class="row grow">
     <div class="city" id="city4"></div>
     <div style="width:360px;display:flex;flex-direction:column;gap:12px">
-      <div class="qbig">Қайда? 📍</div>
+      <div class="qbig">Кімде? Неде? Қайда? 📍</div>
       <div class="out" id="out4" style="font-size:30px;min-height:96px">Адамды бас — алдымен өзің айт!</div>
       <div class="rule"><div><b>-да / -де</b> дүкен<span class="cs">де</span>, базар<span class="cs">да</span></div><div><b>-та / -те</b> мектеп<span class="cs">те</span>, саябақ<span class="cs">та</span></div><small>п, к, қ, т, с, ш… кейін → <b>т</b></small></div>
     </div>
   </div>
   <div class="notes">
-    <h4>Мақсаты (4 мин) — «Қайда?» (жатыс септік)</h4>
+    <h4>Мақсаты (4 мин) — «Кімде? Неде? Қайда?» (жатыс септік)</h4>
     <p>Картада отбасы мүшелері тұр. Оқушы алдымен өзі айтады: «Анам дүкенде», сосын басып тексереді. Соңында: «Мысық қайда? — Мысық үйде жоқ!»</p>
     <ul><li>Ереже (18-кесте): дауысты, үнді, з, ж → -да/-де; қатаң және б, в, г, д → -та/-те.</li>
     <li>Сұрақ-жауап жалғастыру: «Сен қазір қайдасың? — Мен үйдемін.»</li></ul>
@@ -514,18 +515,18 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   <div class="row grow">
     <div class="city" id="city5"></div>
     <div style="width:360px;display:flex;flex-direction:column;gap:12px">
-      <div class="qbig">Қайда бара жатырсың?</div>
+      <div class="qbig">Кімге? Неге? Қайда? ➡️<small>Қайда бара жатырсың?</small></div>
       <div class="out" id="out5" style="font-size:28px;min-height:96px">Ғимаратты бас — сен сонда барасың!</div>
       <button class="btn" id="ans5">Жауабы</button>
       <div class="rule"><div><b>-ға / -ге</b> дүкен<span class="cs">ге</span>, базар<span class="cs">ға</span></div><div><b>-қа / -ке</b> мектеп<span class="cs">ке</span>, саябақ<span class="cs">қа</span></div><small>бар + а жатыр = бара жатырмын</small></div>
     </div>
   </div>
   <div class="notes">
-    <h4>Мақсаты (4 мин) — «Қайда бара жатырсың?» / «Кімге?» (барыс септік)</h4>
+    <h4>Мақсаты (4 мин) — «Кімге? Неге? Қайда?» (барыс септік)</h4>
     <p>Оқушы ғимаратты басады, кейіпкер сонда жүреді. Оқушы айтады: «Мен саябаққа бара жатырмын», сосын «Жауабы».</p>
     <ul><li>Ереже: дауысты, үнді, з, ж → -ға/-ге; қатаң және б, в, г, д → -қа/-ке.</li>
     <li>«Бара жатырмын» — нақ осы шақтың -а/-е көсемшелі түрі (анықтамалық: «Мен үйге бара жатырмын»).</li>
-    <li>Бұл септік «Кімге?» сұрағына да жауап береді: «Мен Саматқа хат жазып отырмын.»</li></ul>
+    <li>Бұл септік «Кімге? Неге?» сұрақтарына да жауап береді: «Мен Саматқа хат жазып отырмын.»</li></ul>
   </div>
 </section>
 
@@ -536,14 +537,14 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   <div class="row grow">
     <div class="city" id="city6"></div>
     <div style="width:360px;display:flex;flex-direction:column;gap:12px">
-      <div class="qbig">Қайдан келе жатырсың?</div>
+      <div class="qbig">Кімнен? Неден? Қайдан? ⬅️<small>Қайдан келе жатырсың?</small></div>
       <div class="out" id="out6" style="font-size:28px;min-height:96px">Ғимаратты бас — сен сол жерден үйге келе жатырсың!</div>
       <button class="btn" id="ans6">Жауабы</button>
       <div class="rule"><div><b>-дан / -ден</b> базар<span class="cs">дан</span>, кітапхана<span class="cs">дан</span></div><div><b>-тан / -тен</b> мектеп<span class="cs">тен</span>, саябақ<span class="cs">тан</span></div><div><b>-нан / -нен</b> дүкен<span class="cs">нен</span> (м, н, ң кейін)</div></div>
     </div>
   </div>
   <div class="notes">
-    <h4>Мақсаты (4 мин) — «Қайдан?» (шығыс септік)</h4>
+    <h4>Мақсаты (4 мин) — «Кімнен? Неден? Қайдан?» (шығыс септік)</h4>
     <p>Кейіпкер ғимараттан үйге қайтады. Оқушы айтады: «Мен дүкеннен келе жатырмын».</p>
     <ul><li>Ереже: дауысты, з, ж, р, л, й, у → -дан/-ден; м, н, ң → -нан/-нен; қатаң және б, в, г, д → -тан/-тен.</li>
     <li>Ең қызық сөз — <b>дүкеннен</b>: екі «н»! Оқушымен бірге баяу айтыңыз.</li>
@@ -565,7 +566,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
     <button class="fl"><span>👩</span><b>анам</b><i>анам<span class="cs">мен</span></i></button>
     <button class="fl"><span>🧒</span><b>досым</b><i>досым<span class="cs">мен</span></i></button>
   </div>
-  <div class="rule wide"><div><b>-мен</b> дауысты, м, н, ң, р, л, й, у</div><div><b>-бен</b> з, ж</div><div><b>-пен</b> п, к, қ, т, с, ш, б, в, г, д…</div><small>Мен саябаққа <b>досыммен велосипедпен</b> бара жатырмын.</small></div>
+  <div class="rule wide"><div style="flex-basis:100%;font-family:var(--display);font-size:24px"><b>Кіммен? Немен?</b></div><div><b>-мен</b> дауысты, м, н, ң, р, л, й, у</div><div><b>-бен</b> з, ж</div><div><b>-пен</b> п, к, қ, т, с, ш, б, в, г, д…</div><small>Мен саябаққа <b>досыммен велосипедпен</b> бара жатырмын.</small></div>
   <div class="notes">
     <h4>Мақсаты (3 мин) — «Немен? Кіммен?» (көмектес септік)</h4>
     <p>Карточканы басқанда жалғауы шығады. Оқушы алдымен өзі айтады. Соңында толық сөйлем: «Мен мектепке автобуспен бара жатырмын.»</p>
@@ -586,16 +587,16 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
         <button class="clue"><span>🚲</span><i>Ерлан<span class="cs">ның</span> велосипеді</i></button>
         <button class="clue"><span>📘</span><i>мұғалім<span class="cs">нің</span> кітабы</i></button>
       </div>
-      <div class="secret">🤫 Құпия: сен бұл сұрақты бұрыннан білесің! <b>мен → менің, сен → сенің, ол → оның</b> — бәрі «Кімнің?»</div>
+      <div class="secret">🤫 Құпия: сен бұл сұрақты бұрыннан білесің! <b>мен → менің, сен → сенің, ол → оның</b> — бәрі «Кімнің? Ненің?» сұрағына жауап береді.</div>
     </div>
     <div style="width:400px;display:flex;flex-direction:column;gap:12px">
       <div class="qbig">Нені іздеп жүрсің? 🔍</div>
       <div class="frame" style="font-size:23px">Мен мысық<span class="cs">ты</span> іздеп жүрмін.<br>Мен Самат<span class="cs">ты</span> күтіп тұрмын.</div>
-      <div class="rule"><div><b>Кімнің?</b> -ның / -дың / -тың</div><div><b>Кімді? Нені?</b> -ны / -ды / -ты</div><small>нақты бір нәрсе → <b>-ны / -ды / -ты</b></small></div>
+      <div class="rule"><div><b>Кімнің? Ненің?</b> -ның / -дың / -тың</div><div><b>Кімді? Нені?</b> -ны / -ды / -ты</div><small>нақты бір нәрсе → <b>-ны / -ды / -ты</b></small></div>
     </div>
   </div>
   <div class="notes">
-    <h4>Мақсаты (4 мин) — «Кімнің?» (ілік) және «Кімді? Нені?» (табыс)</h4>
+    <h4>Мақсаты (4 мин) — «Кімнің? Ненің?» (ілік) және «Кімді? Нені?» (табыс)</h4>
     <p>Із бен заттарды басыңыз: «Бұл кімнің ізі? — Мысықтың ізі!» Иесіне тәуелдік жалғау жалғанады (1-сабақ): мысықтың ізі, Саматтың сөмкесі.</p>
     <ul><li>Ілік (18-кесте): дауысты, м, н, ң → -ның/-нің; з, ж, р, л, й, у → -дың/-дің; қатаң және б, в, г, д → -тың/-тің.</li>
     <li>Табыс: дауысты → -ны/-ні; үнді, з, ж → -ды/-ді; қатаң → -ты/-ті.</li>
@@ -618,7 +619,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   </div>
   <div class="notes">
     <h4>Мақсаты (8 мин) — сабақтың шыңы</h4>
-    <p>Жеті қадам — жеті сұрақ: Қайда? → Нені? → Немен? → Қайда бара жатырсың? → Кімнің? → Қайдан? → Қайда? Әр қадамда оқушы толық сөйлеммен жауап береді, сосын «Жауабы».</p>
+    <p>Жеті қадам — жеті сұрақ: Кімде? Неде? Қайда? → Кімді? Нені? → Кіммен? Немен? → Кімге? Неге? Қайда? → Кімнің? Ненің? → Кімнен? Неден? Қайдан? → Кімде? Неде? Қайда? Әр қадамда оқушы толық сөйлеммен жауап береді, сосын «Жауабы».</p>
     <ul><li>Кейіпкер картада жүреді. Соңғы қадамда мысық базарда табылады 🎉</li>
     <li>Екінші рет оқушы өзі «детектив-жүргізуші» болып, сізге сұрақ қойсын.</li></ul>
   </div>
@@ -654,7 +655,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
   <div class="prov2"><b>Отан — от<span class="cs">тан</span> да ыстық.</b><small>Қазақ мақалы</small></div>
   <div class="row">
     <div class="frame grow" style="font-size:21px"><b>Отан</b> — Родина · <b>от</b> — огонь · <b>ыстық</b> — горячий<br><b>оттан да ыстық</b> — горячее, чем огонь</div>
-    <div class="frame grow" style="font-size:21px">«Қайдан?» жалғауы салыстыруда да бар:<br>от → от<span class="cs">тан</span> (т — қатаң дыбыс)</div>
+    <div class="frame grow" style="font-size:21px">«Кімнен? Неден? Қайдан?» жалғауы салыстыруда да бар:<br>от → от<span class="cs">тан</span> (т — қатаң дыбыс)</div>
   </div>
   <div class="notes">
     <h4>Мақсаты (2 мин)</h4>
@@ -836,7 +837,7 @@ button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
 
   /* 10) жалғау машинасы */
   const MW=['мысық','үй','мектеп','дүкен','саябақ','базар','кітапхана','Ерлан','Самат'];
-  const MQ=[['Кім? Не?','atau'],['Кімнің?','ilik'],['Кімге? Қайда (бару)?','barys'],['Кімді? Нені?','tabys'],['Қайда?','jatys'],['Қайдан?','shygys'],['Кіммен? Немен?','komektes']];
+  const MQ=[['Кім? Не?','atau'],['Кімнің? Ненің?','ilik'],['Кімге? Неге? Қайда?','barys'],['Кімді? Нені?','tabys'],['Кімде? Неде? Қайда?','jatys'],['Кімнен? Неден? Қайдан?','shygys'],['Кіммен? Немен?','komektes']];
   let mw='мысық',mq='atau',hid=false;
   $('mw').innerHTML=MW.map(w=>`<button data-w="${w}" class="${w===mw?'on':''}">${w}</button>`).join('');
   $('mq').innerHTML=MQ.map(([q,c])=>`<button data-c="${c}" class="${c===mq?'on':''}">${q}</button>`).join('');
