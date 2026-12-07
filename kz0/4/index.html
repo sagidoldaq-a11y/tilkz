@@ -178,6 +178,31 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .door i{font-style:normal;font-size:34px}
 .door.open{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);transform:scale(1.04)}
 .door.dead{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.xgrid{display:grid;gap:3px;margin:8px auto;max-width:100%}
+.xc,.xe{aspect-ratio:1;border-radius:6px;position:relative}
+.xc{background:var(--surface);border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;text-transform:uppercase}
+.xc sup{position:absolute;top:1px;left:3px;font-size:9px;color:var(--muted)}
+.xc.ok{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.xclues{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.xq{display:grid;grid-template-columns:26px 1fr;gap:2px 8px;align-items:center;font-size:15px}
+.xq b{background:var(--ink);color:#fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.xq i{color:var(--muted);font-style:normal;font-size:13px}
+.xq input{grid-column:2;font-size:18px;padding:6px 10px}
+.xq input.ok{border-color:var(--ok);background:var(--ok-soft)}.xq input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tower{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-height:64px;align-items:center;margin:10px 0;padding:10px;border:2px dashed var(--line);border-radius:16px}
+.tower.ok{border-color:var(--ok);background:var(--ok-soft)}.tower.bad{border-color:var(--bad);background:var(--bad-soft)}
+.bpool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.blk{border:0;border-radius:10px;padding:10px 12px;font-size:20px;font-weight:800;color:var(--ink)}
+.blk:disabled{opacity:.35}.tower .blk{opacity:1}
+.bk-r{background:#E3E8EE}.bk-pl{background:#FFE6A3}.bk-po{background:#C9EFD9}.bk-cs{background:#CDEFF4}.bk-jk{background:#D6E4FF}
+.abubble{background:var(--surface);border:2px solid var(--ink);border-radius:20px 20px 20px 4px;padding:16px;font-size:22px;font-weight:700;text-align:center;margin:10px 0}
+.abubble mark{background:var(--gold);border-radius:6px;padding:0 4px}
+.abubble .ap{display:block;font-size:40px}
+.qopt{text-align:center}
+.oddg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.oddc{min-height:96px;border-radius:18px;border:2px solid var(--line);background:var(--surface);font-size:21px;font-weight:800;padding:8px}
+.oddc.odd{background:var(--gold);border-color:var(--gold);transform:rotate(-3deg)}
+.oddc.same{opacity:.6}.oddc.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
@@ -295,6 +320,10 @@ function taskScreen(){
   if(r.type==="chat") return chatTask(head,r,it);
   if(r.type==="sort") return sortTask(head,r,it);
   if(r.type==="maze") return mazeTask(head,r,it);
+  if(r.type==="xword") return xwordTask(head,r,it);
+  if(r.type==="stack") return stackTask(head,r,it);
+  if(r.type==="ask") return askTask(head,r,it);
+  if(r.type==="odd") return oddTask(head,r,it);
 }
 function pickTask(head,r,it){
   const opts=shuffle(it.o);
@@ -506,6 +535,75 @@ function mazeTask(head,r,it){
     });
   };
   draw();
+}
+
+
+/* ---------- 7-сабақ: сөзжұмбақ, жалғау мұнарасы, сұрағын тап, артығын тап ---------- */
+function xwordTask(head,r,it){
+  const cell={}; it.words.forEach((w,k)=>[...w.w].forEach((ch,j)=>{const rr=w.r+(w.d==="d"?j:0), cc=w.c+(w.d==="a"?j:0); const key=rr+","+cc; cell[key]=cell[key]||{ch,ws:[],n:null}; cell[key].ws.push(k); if(j===0&&!cell[key].n) cell[key].n=k+1;}));
+  let grid=""; for(let rr=0;rr<it.rows;rr++) for(let cc=0;cc<it.cols;cc++){const c=cell[rr+","+cc]; grid+=c?`<div class="xc" data-k="${rr},${cc}">${c.n?`<sup>${c.n}</sup>`:""}<span></span></div>`:`<div class="xe"></div>`;}
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Впиши слова по подсказкам. Буквы появятся в сетке.")}</div>
+   <div class="xgrid" style="grid-template-columns:repeat(${it.cols},1fr)" lang="kk">${grid}</div>
+   <div class="xclues">${it.words.map((w,k)=>`<label class="xq"><b>${k+1}</b><span>${w.clue} ${w.d==="a"?"→":"↓"} <i>${w.w.length} ${(n=>n%10===1&&n%100!==11?"буква":(n%10>=2&&n%10<=4&&(n%100<12||n%100>14))?"буквы":"букв")(w.w.length)}</i></span><input type="text" lang="kk" autocomplete="off" autocapitalize="none" spellcheck="false" data-k="${k}"></label>`).join("")}</div>
+   <div class="kzkeys">${KZ_KEYS.map(k=>`<button class="tile" type="button" data-k="${k}">${k}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in"><button class="btn primary block" id="chk" type="button">Проверить</button></div></div>`;
+  let last=app.querySelector(".xq input"); const solved=new Set(); let checks=0;
+  app.querySelectorAll(".xq input").forEach(i=>i.onfocus=()=>{last=i;});
+  app.querySelectorAll(".kzkeys .tile").forEach(t=>t.onclick=()=>{ if(last&&!last.disabled){ last.value+=t.dataset.k; last.focus(); } });
+  const fill=k=>{const w=it.words[k]; [...w.w].forEach((ch,j)=>{const rr=w.r+(w.d==="d"?j:0), cc=w.c+(w.d==="a"?j:0); const el=app.querySelector(`.xc[data-k="${rr},${cc}"]`); el.querySelector("span").textContent=ch; el.classList.add("ok");});};
+  document.getElementById("chk").onclick=()=>{ checks++; let bad=0;
+    app.querySelectorAll(".xq input").forEach(i=>{ const k=+i.dataset.k; if(solved.has(k)) return; const v=i.value.trim().toLowerCase();
+      if(v===it.words[k].w){ solved.add(k); i.disabled=true; i.classList.add("ok"); i.classList.remove("bad"); fill(k); } else { bad++; i.classList.add("bad"); if(v) wrongs.push(v); } });
+    if(solved.size===it.words.length){ tries=checks>1?1:0; document.getElementById("chk").disabled=true; setTimeout(()=>answer(true,it),400); }
+    else if(checks>=3){ it.words.forEach((w,k)=>fill(k)); tries=2; document.getElementById("chk").disabled=true; answer(false,it); }
+    else showSheet("bad","Почти!",`Неверных слов: ${bad}. Исправь красные поля — осталось попыток: ${3-checks}.`,"Ок",()=>hideSheet());
+  };
+}
+const BLK={r:"bk-r",pl:"bk-pl",po:"bk-po",cs:"bk-cs",jk:"bk-jk"};
+function stackTask(head,r,it){
+  const pool=shuffle(it.blocks.slice(1).concat(it.extra||[]).map((b,k)=>({t:b[0],c:b[1],k})));
+  let built=[];
+  app.innerHTML=`${head}<div class="prompt" style="font-size:20px">${esc(it.p)}</div>${it.ctx?`<div class="hint" lang="kk">${esc(it.ctx)}</div>`:""}
+   <div class="tower" lang="kk" id="tw"><span class="blk ${BLK.r}">${esc(it.blocks[0][0])}</span></div>
+   <div class="hint">Добавляй окончания по порядку: слово → много → чей → вопрос / кто</div>
+   <div class="bpool" lang="kk">${pool.map(b=>`<button class="blk ${BLK[b.c]}" type="button" data-k="${b.k}">+${esc(b.t)}</button>`).join("")}</div>
+   <div class="actionbar"><div class="in" style="display:flex;gap:10px"><button class="btn" id="clr" type="button">Стереть</button><button class="btn primary" style="flex:1" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  const tw=document.getElementById("tw"), chk=document.getElementById("chk");
+  const draw=()=>{ tw.innerHTML=`<span class="blk ${BLK.r}">${esc(it.blocks[0][0])}</span>`+built.map(k=>{const b=pool.find(x=>x.k===k); return `<span class="blk ${BLK[b.c]}">${esc(b.t)}</span>`;}).join("");
+    app.querySelectorAll(".bpool .blk").forEach(x=>x.disabled=built.includes(+x.dataset.k)); chk.disabled=!built.length; };
+  app.querySelectorAll(".bpool .blk").forEach(x=>x.onclick=()=>{ built.push(+x.dataset.k); draw(); });
+  document.getElementById("clr").onclick=()=>{ built=[]; draw(); };
+  chk.onclick=()=>{ const got=built.map(k=>pool.find(x=>x.k===k).t); const need=it.blocks.slice(1).map(b=>b[0]);
+    const word=it.blocks[0][0]+got.join(""), full=it.blocks.map(b=>b[0]).join("");
+    if(got.length===need.length && got.every((g,i)=>g===need[i])){ tw.classList.add("ok"); app.querySelectorAll(".blk").forEach(x=>x.disabled=true); chk.disabled=true; answer(true,it,null,it.full||full); }
+    else { tries++; wrongs.push(word); tw.classList.add("bad"); setTimeout(()=>tw.classList.remove("bad"),500);
+      if(tries>=2){ app.querySelectorAll(".blk").forEach(x=>x.disabled=true); chk.disabled=true; answer(false,it,word,it.full||full); }
+      else softWrong(()=>{ built=[]; draw(); }); }
+  };
+}
+function askTask(head,r,it){
+  const s=esc(it.s).replace(esc(it.hl),`<mark>${esc(it.hl)}</mark>`);
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"На какой вопрос отвечает выделенное слово?")}</div>
+   <div class="abubble" lang="kk">${it.pic?`<span class="ap">${it.pic}</span>`:""}${s}</div>
+   ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:""}
+   <div class="opts" lang="kk">${shuffle(it.o).map(o=>`<button class="opt qopt" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.dataset.o===it.a){ b.classList.add("right"); app.querySelectorAll(".opt").forEach(x=>x.disabled=true); answer(true,it,null,it.a+(it.q?" — "+it.q:"")); }
+    else { b.classList.add("wrong"); b.disabled=true; tries++; wrongs.push(b.dataset.o);
+      if(tries>=2){ app.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("right");}); answer(false,it,b.dataset.o,it.a+(it.q?" — "+it.q:"")); }
+      else softWrong(); }
+  });
+}
+function oddTask(head,r,it){
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Одно слово лишнее. Найди его!")}</div>
+   <div class="oddg" lang="kk">${shuffle(it.o).map(o=>`<button class="oddc" type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+   <div class="hint" id="why"></div>`;
+  app.querySelectorAll(".oddc").forEach(b=>b.onclick=()=>{
+    if(b.dataset.o===it.a){ b.classList.add("odd"); app.querySelectorAll(".oddc").forEach(x=>{x.disabled=true; if(x!==b)x.classList.add("same");}); answer(true,it,null,it.a+" — "+it.why); }
+    else { b.classList.add("wrong"); b.disabled=true; tries++; wrongs.push(b.dataset.o);
+      if(tries>=2){ app.querySelectorAll(".oddc").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("odd");}); answer(false,it,b.dataset.o,it.a+" — "+it.why); }
+      else softWrong(); }
+  });
 }
 
 /* ---------- scoring ---------- */

@@ -92,7 +92,9 @@ def hw_bank(hw):
     for r in hw["rounds"]:
         for it in r["items"]:
             n += 1
-            if "steps" in it:
+            if "words" in it and isinstance(it.get("words"), list) and it["words"] and isinstance(it["words"][0], dict):
+                ans = ", ".join(w["w"] for w in it["words"])
+            elif "steps" in it:
                 ans = " → ".join(x["a"] for x in it["steps"])
             elif "chips" in it:
                 ans = "; ".join(f"{c[0]} → {it['bins'][c[1]]}" for c in it["chips"])

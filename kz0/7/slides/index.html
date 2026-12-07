@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="kk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7. Гости идут! Повторение — презентация | Қазақша. Старт</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Layout idea: 16:9 stage scaled to window; every rule slide = left: rule card, right: live examples; teacher drawer on the right */
+  --bg:#E9F2FA;--paper:#FFFFFF;--ink:#15304A;--muted:#5B7189;--blue:#1A86C7;--gold:#F0B12B;--mint:#23A47C;--coral:#E0603F;--line:#CFE0EE;
+  --back:#1A86C7;--front:#C2477A;
+  --display:"Rubik","Segoe UI",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0F2236;font-family:var(--body);color:var(--ink);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+#viewport{position:fixed;inset:0 0 56px 0}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.slide{position:absolute;inset:0;padding:44px 60px 40px;display:none;flex-direction:column;gap:18px}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.tag .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.slide h2{font-size:42px;line-height:1.1}
+.sub{font-size:21px;color:var(--muted);margin:0}
+.row{display:flex;gap:22px}
+.grow{flex:1;min-width:0}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.frame{background:#FFF7E3;border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:21px;line-height:1.45}
+.frame b{color:var(--coral)}
+.btn{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 18px;font-weight:800;font-size:17px}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.solid{background:var(--blue);color:#fff}
+.hidden{display:none !important}
+.lvl{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;color:#fff;font-family:var(--display);letter-spacing:.03em}
+.l1{background:var(--mint)}.l2{background:var(--gold);color:var(--ink)}.l3{background:var(--coral)}
+.bk{color:var(--back);font-weight:800}.fr{color:var(--front);font-weight:800}
+.suf{background:#FFF0C2;border-radius:6px;padding:0 4px;font-weight:800;color:var(--coral)}
+.suf2{background:#DDF3EA;border-radius:6px;padding:0 4px;font-weight:800;color:var(--mint)}
+
+/* title */
+.title-wrap{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.title-wrap h1{font-size:80px;line-height:1;margin-top:12px}
+.title-wrap h1 span{color:var(--blue)}
+.plan{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.plan span{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.photo{width:100%;border-radius:22px;border:3px solid var(--ink);display:block;object-fit:cover}
+
+/* warmup */
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flip{background:var(--blue);color:#fff;border:none;border-radius:16px;min-height:120px;padding:14px;font-family:var(--display);font-weight:600;font-size:24px;display:grid;place-items:center;text-align:center}
+.flip .a{display:none;font-size:20px;color:var(--mint);margin-top:6px}
+.flip.open{background:var(--paper);color:var(--ink);border:3px solid var(--blue)}
+.flip.open .a{display:block}
+
+/* words */
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wcard{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.wcard .e{font-size:54px;line-height:1.1}
+.wcard .k{font-family:var(--display);font-size:26px;font-weight:700}
+.wcard .r{font-size:16px;color:var(--muted);min-height:22px;visibility:hidden}
+.wcard.show .r{visibility:visible}
+.wcard .lvl{font-size:12px;padding:2px 10px}
+
+/* phrases */
+.ph{display:flex;flex-direction:column;gap:12px}
+.ph button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;text-align:left}
+.ph .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.ph .k{font-family:var(--display);font-size:29px;font-weight:600}
+.ph .r{margin-left:auto;font-size:19px;color:var(--muted);visibility:hidden}
+.ph button.show .r{visibility:visible}
+
+/* rule tables */
+.rt{border-collapse:separate;border-spacing:0;font-size:22px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.rt th,.rt td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{background:#F1F6FB;font-family:var(--display);font-size:18px;color:var(--muted);font-weight:600}
+.rt tr:last-child td{border-bottom:none}
+.rt td.c{font-weight:800}
+.rt .ex{font-size:19px;color:var(--muted)}
+.vowels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vbox{border-radius:18px;padding:16px 20px;color:#fff}
+.vbox.b{background:var(--back)}.vbox.f{background:var(--front)}
+.vbox h3{font-size:24px;margin-bottom:6px}
+.vbox .v{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:.12em}
+.vbox p{margin:6px 0 0;font-size:20px}
+.no{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.no .card{display:flex;flex-direction:column;gap:6px}
+.no .big{font-family:var(--display);font-size:32px;font-weight:700}
+.no .big s{color:var(--coral);text-decoration-thickness:3px}
+.no .ru{font-size:18px;color:var(--muted)}
+
+/* plural quiz */
+.pq{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;justify-content:center}
+.pq .w{font-family:var(--display);font-size:84px;font-weight:700}
+.pq .w .s{color:var(--coral)}
+.pq .ru{font-size:22px;color:var(--muted);margin-top:-12px}
+.sufs{display:grid;grid-template-columns:repeat(3,150px);gap:12px}
+.sufs button{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px;font-family:var(--display);font-size:30px;font-weight:700}
+.sufs button.right{border-color:var(--mint);background:#E4F6EF}
+.sufs button.wrong{border-color:var(--coral);background:#FDEBE5}
+.dots{display:flex;gap:8px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--line);display:block}
+.dots i.r{background:var(--mint)}.dots i.w{background:var(--coral)}.dots i.c{box-shadow:0 0 0 3px var(--ink)}
+.why{font-size:19px;color:var(--muted);min-height:28px;text-align:center}
+
+/* possessive table */
+.pt{border-collapse:separate;border-spacing:0;font-size:21px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.pt th,.pt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.pt th{background:#F1F6FB;font-family:var(--display);font-size:17px;color:var(--muted);font-weight:600}
+.pt td.p{font-weight:700;color:var(--muted)}
+.pt td.f{font-family:var(--display);font-size:23px;font-weight:600}
+.pt tr.sep td{border-top:3px solid var(--ink)}
+.pt tr.hl td{background:#FFF7E3}
+
+/* builder */
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:7px 14px;font-weight:800;font-size:19px}
+.pick button.on{border-color:var(--blue);background:#DDEFFB}
+.plab{font-weight:800;font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.out{font-family:var(--display);font-size:52px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:20px 28px;line-height:1.2}
+.out .pr{color:#A9C4DC;font-size:34px}
+.out .r{color:#fff}.out .pl{color:var(--gold)}.out .po{color:#7FE0BE}
+.out small{display:block;font-family:var(--body);font-size:21px;color:#A9C4DC;font-weight:600;margin-top:8px}
+
+/* formula */
+.formula{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:40px;font-weight:700;flex-wrap:wrap}
+.formula span.b{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:8px 18px}
+.formula span.pl{border-color:var(--gold);background:#FFF3D4}
+.formula span.po{border-color:var(--mint);background:#E4F6EF}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .card{font-size:30px;font-family:var(--display);font-weight:600}
+.ok{color:var(--mint)}.bad{color:var(--coral)}
+
+/* speaking */
+.q ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px;font-size:22px;font-weight:700}
+
+/* reflection */
+.faces{display:flex;gap:16px}
+.face{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:17px;width:170px;text-align:center}
+.face .e{font-size:50px}
+.face.on{border-color:var(--gold);background:#FFF3D4}
+.hw{background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;font-size:21px;line-height:1.5}
+.hw h3{font-size:27px;color:var(--gold);margin-bottom:8px}
+.hw ol{margin:0;padding-left:24px}
+.hw b{color:#FFE08A}
+
+/* bar + drawer */
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;background:#0F2236;color:#DCE8F3;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px}
+#bar button,#bar a{background:#1E3A57;border:1px solid #2E5378;color:#fff;border-radius:10px;padding:7px 14px;font-weight:700;text-decoration:none}
+#bar button:hover{background:#2A4E73}
+#bar .sp{flex:1}
+#prog{position:absolute;left:0;top:0;height:3px;background:var(--gold);transition:width .3s}
+#stitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;color:#fff}
+#clock.late{color:#FFB199}
+.kbd{opacity:.6;font-size:13px}
+#drawer{position:fixed;top:0;right:0;bottom:56px;width:min(440px,92vw);background:#F7FAFD;color:var(--ink);box-shadow:-10px 0 40px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;z-index:20}
+#drawer.open{transform:none}
+#drawer header{padding:14px 20px;border-bottom:2px solid var(--line);font-family:var(--display);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#drawer header button{background:none;border:none;font-size:22px;color:var(--muted)}
+.dbody{flex:1;overflow:auto;padding:16px 20px 30px;font-size:15.5px;line-height:1.5}
+.dbody h4{font-family:var(--display);font-size:17px;margin:16px 0 6px}
+.dbody h4:first-child{margin-top:0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.dbody .say{background:#FFF7E3;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin:8px 0}
+.dbody .watch{background:#EAF4FB;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.jk{background:#DCEBFF;border-radius:6px;padding:0 4px;font-weight:800;color:#1A5FB4}
+.jkt{color:#1A5FB4}
+.goal{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.goal .gl{margin:0;font-weight:800;color:var(--muted);font-size:18px;text-transform:uppercase;letter-spacing:.05em}
+.goal .gs{margin:0;font-family:var(--display);font-size:36px;font-weight:600;line-height:1.25}
+.goal .gr{margin:0;font-size:19px;color:var(--muted)}
+.pt.jt td.f{font-size:24px}
+.chain{display:flex;flex-direction:column;gap:18px}
+.formula .fx{font-family:var(--body);font-size:22px;font-weight:700;color:var(--muted);margin-left:8px}
+.formula span.jkb{border-color:#1A5FB4;background:#DCEBFF}
+.legend{display:flex;gap:22px;align-items:center;font-weight:700;font-size:17px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:6px;vertical-align:-3px;border:2px solid}
+.legend i.pl{background:#FFF3D4;border-color:var(--gold)}.legend i.po{background:#E4F6EF;border-color:var(--mint)}.legend i.jkb{background:#DCEBFF;border-color:#1A5FB4}
+.quote{background:var(--ink);color:#fff;border-radius:20px;padding:24px 30px}
+.quote p{margin:0;font-family:var(--display);font-size:40px;font-weight:600;line-height:1.2}
+.quote .jk{background:#2D6FC4;color:#fff}
+.quote span{display:block;margin-top:8px;color:var(--gold);font-weight:800;font-size:19px}
+.prov{display:flex;flex-direction:column;gap:10px}
+.prov button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px;text-align:left}
+.prov .k{font-family:var(--display);font-size:24px;font-weight:600}
+.prov .r{margin-left:auto;font-size:18px;color:var(--muted);visibility:hidden;text-align:right}
+.prov button.show .r{visibility:visible}
+.sufs.six{grid-template-columns:repeat(3,170px)}
+.out .jkc{color:#8EC5FF}
+.basket{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bcard{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:96px}
+.bcard .e{grid-row:1/3;font-size:44px;line-height:1}
+.bcard .k{font-family:var(--display);font-size:24px;font-weight:700;visibility:hidden}
+.bcard .t{font-size:18px;color:var(--muted);font-weight:700}
+.bcard .a{display:none;font-family:var(--display);font-size:22px;font-weight:600;color:var(--mint)}
+.bcard.s1 .k{visibility:visible}
+.bcard.s2 .t{display:none}.bcard.s2 .a{display:block}
+.bcard.s2{border-color:var(--mint);background:#F2FBF7}
+.train{display:flex;gap:10px;align-items:stretch}
+.wagon{flex:1;border-radius:18px;border:3px solid var(--ink);background:var(--paper);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:120px;position:relative}
+.wagon:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:16px;height:6px;background:var(--ink)}
+.wagon .wl{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wagon .wv{font-family:var(--display);font-size:40px;font-weight:700;min-height:48px}
+.wagon.w0{background:#EAF2FA}.wagon.w1{border-color:var(--gold);background:#FFF3D4}.wagon.w2{border-color:var(--mint);background:#E4F6EF}.wagon.w3{border-color:#1A5FB4;background:#DCEBFF}
+.wagon.off{opacity:.35}
+.wagon.empty .wv{color:var(--muted);font-size:24px}
+.tout{font-family:var(--display);font-size:50px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:16px 26px;min-height:92px}
+.tout .pl{color:var(--gold)}.tout .po{color:#7FE0BE}.tout .jkc{color:#8EC5FF}
+.tru{font-size:22px;color:var(--muted);font-weight:700}
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ecard{background:var(--paper);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.ecard .w{font-family:var(--display);font-size:25px;font-weight:600;color:var(--coral)}
+.ecard .c,.ecard .x{display:none}
+.ecard.open{border-color:var(--mint)}
+.ecard.open .w{text-decoration:line-through;font-size:19px;color:var(--muted)}
+.ecard.open .c{display:block;font-family:var(--display);font-size:25px;font-weight:600;color:var(--mint)}
+.ecard.open .x{display:block;font-size:16px;color:var(--muted);font-weight:700}
+.mt{font-size:24px;line-height:1.65}
+.mt i{font-style:normal}
+.mt.on i.l{background:#FFF0C2;color:#B07A00;border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.p{background:#DDF3EA;color:var(--mint);border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.j{background:#DCEBFF;color:#1A5FB4;border-radius:5px;padding:0 3px;font-weight:800}
+.legend.col{flex-direction:column;align-items:flex-start;gap:8px}
+.quote .qs{background:#5A4A12;color:#FFE08A}
+.topic{display:flex;align-items:center;gap:14px;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:23px;font-weight:600;text-align:left}
+.topic .e{font-size:34px}
+.topic.on{border-color:var(--blue);background:#DDEFFB}
+.timer{display:flex;align-items:center;gap:14px;margin-top:6px}
+.timer span{font-family:var(--display);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer span.done{color:var(--coral)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check button{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:700;font-size:16px}
+.check button.on{border-color:var(--mint);background:#E4F6EF}
+.check .b{font-size:22px}
+.chair{font-size:150px;line-height:1;width:300px;text-align:center}
+.star{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--gold);border-radius:16px;padding:14px 18px;font-size:24px;font-weight:700}
+.star span{font-size:30px}
+.star.wish{border-color:var(--blue)}
+.kos{background:#FBE3EE;border-radius:6px;padding:0 4px;font-weight:800;color:#B0346A}
+.formula span.kosb{border-color:#C2477A;background:#FBE3EE}
+.formula span.auxb{border-color:#7A4FC2;background:#EEE6FB}
+.slot{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:10px}
+.reel{min-width:520px;min-height:130px;background:var(--ink);color:#fff;border-radius:24px;border:6px solid var(--gold);font-family:var(--display);font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:10px 26px;text-align:center;box-shadow:inset 0 -10px 0 rgba(255,255,255,.08)}
+.reel.spin{animation:rl .09s linear infinite}
+@keyframes rl{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.reel.sm{min-width:0;flex:1;font-size:44px;min-height:120px}
+.reels{display:flex;gap:16px;margin-top:6px}
+.reels .reel:nth-child(2){border-color:#C2477A}.reels .reel:nth-child(3){border-color:#7A4FC2}
+.btn.big{font-size:24px;padding:14px 34px}
+.ransw{font-family:var(--display);font-size:40px;font-weight:700;color:var(--mint);min-width:420px}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pose{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pose .e{font-size:60px;line-height:1.1}
+.pose b{font-family:var(--display);font-size:34px}
+.pose>span:not(.e){font-size:17px;color:var(--muted);font-weight:700}
+.pose i{font-style:normal;font-family:var(--display);font-size:22px;font-weight:600;visibility:hidden}
+.pose i u{text-decoration:none;color:#1A5FB4;background:#DCEBFF;border-radius:5px;padding:0 3px}
+.pose.on{border-color:var(--blue);background:#EAF4FC}.pose.on i{visibility:visible}
+.ct td{font-family:var(--display);font-size:21px;font-weight:600;text-align:center}.ct th{text-align:center}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}
+.chips2 button{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-family:var(--display);font-size:22px;font-weight:600}
+.chips2 button.sel{background:var(--gold);border-color:var(--gold)}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1}
+.bucket{background:var(--paper);border:3px dashed var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:background .2s}
+.bucket .e{font-size:44px}.bucket b{font-family:var(--display);font-size:28px}
+.bucket .in{display:flex;flex-direction:column;gap:6px;width:100%}
+.bucket .in span{background:#E4F6EF;border-radius:10px;padding:4px 8px;font-weight:700;font-size:17px;text-align:center}
+.bucket.bad{background:#FDE7E1;border-color:var(--coral)}.bucket.good{background:#E4F6EF;border-color:var(--mint)}
+.house{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;flex:1;background:#C9DCEB;border-radius:22px;padding:10px;position:relative}
+.room{background:#FFFDF6;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding-top:20px}
+.room.yard{background:#DDF3D8}
+.rn{position:absolute;top:6px;left:12px;font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.who{background:#fff;border:3px solid var(--line);border-radius:16px;padding:4px 12px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:120px}
+.who .we{font-size:40px}.who b{font-family:var(--display);font-size:20px}.who i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
+.who:hover,.who.on{border-color:var(--gold);background:#FFF3D4}
+.mimecard{width:420px;height:300px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:6px solid var(--gold);text-align:center;padding:20px}
+.mimecard .e{font-size:110px;line-height:1}
+.mimecard b{font-family:var(--display);font-size:34px}
+.mimecard.flip{animation:fl .4s}
+@keyframes fl{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.mt2{font-family:var(--display);font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;min-width:90px}
+.mt2.done{color:var(--coral)}
+.phone{width:440px;height:520px;background:#EDE7DE;border:10px solid var(--ink);border-radius:36px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
+.phone .ph{background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;align-self:stretch;text-align:center;margin-bottom:auto}
+.msg{max-width:80%;border-radius:16px;padding:8px 14px;font-size:21px;font-weight:600;line-height:1.3;animation:pop .25s}
+.msg.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#D6F5C8;align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.neg{background:#FDE2DC;border-radius:6px;padding:0 4px;font-weight:800;color:#C0392B}
+.formula span.negb{border-color:#E0603F;background:#FDE2DC}
+.wgrid.g4{grid-template-columns:repeat(4,1fr)}
+.wcard .r b{color:#B0346A}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.part{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display)}
+.part b{font-size:30px}.part>span{font-size:22px;color:var(--muted)}
+.part i{font-style:normal;font-size:32px;font-weight:700;visibility:hidden}
+.part i u{text-decoration:none;color:#C0392B;background:#FDE2DC;border-radius:6px;padding:0 3px}
+.part small{font-family:var(--body);font-size:15px;font-weight:800;color:var(--coral);visibility:hidden}
+.part.on{border-color:var(--coral);background:#FFF5F2}.part.on i,.part.on small{visibility:visible}
+.rt.yn td{font-family:var(--display);font-size:21px;font-weight:600;padding:6px 14px}.rt.yn th{padding:6px 14px}
+.rt.yn td:first-child{font-family:var(--body);font-weight:800;color:var(--muted)}
+.flash{width:440px;height:330px;border-radius:26px;background:var(--ink);border:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.flash .e{font-size:150px;line-height:1}.flash b{font-family:var(--display);font-size:30px}
+.flash.gone .e{animation:fade .4s forwards}
+@keyframes fade{to{opacity:0;transform:scale(.6)}}
+.detector{width:330px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.dial{width:300px;height:150px;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#23A47C 0 60deg,#F0B12B 60deg 120deg,#E0603F 120deg 180deg,transparent 180deg);position:relative;border:6px solid var(--ink);border-bottom:none}
+.dial i{position:absolute;left:50%;bottom:0;width:6px;height:130px;background:var(--ink);border-radius:3px;transform-origin:bottom center;transform:translateX(-50%) rotate(-70deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.lamp{font-family:var(--display);font-size:30px;font-weight:800;padding:8px 26px;border-radius:999px;background:#D9DEE5;color:#9AA6B8}
+.lamp.on{background:var(--coral);color:#fff;animation:blink .5s 3}
+@keyframes blink{50%{opacity:.3}}
+.accuse{font-family:var(--display);font-size:36px;font-weight:700;background:#FFF1EC;border:3px solid var(--coral);border-radius:18px;padding:14px 20px}
+.truth{font-size:22px;font-weight:700;color:var(--muted);min-height:34px}
+.truth span{font-size:44px;vertical-align:middle;margin-left:8px}
+.suspects{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1}
+.sus{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;overflow:hidden}
+.sus>.e{font-size:56px;line-height:1}.sus>b{font-family:var(--display);font-size:24px}
+.sus q{font-size:17px;font-weight:700;background:#EAF4FC;border-radius:12px;padding:8px 10px;text-align:center;quotes:"«" "»"}
+.sus .cam{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;margin-top:auto}
+.sus .cv{display:none;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-size:18px;font-weight:600;text-align:center;background:#16304A;color:#fff;border-radius:12px;padding:8px;width:100%}
+.sus .cv span{font-size:44px}
+.sus.on .cv{display:flex}.sus.on .cam{display:none}.sus.on{border-color:var(--blue)}
+.sus .stamp{display:none;position:absolute;top:40px;left:50%;transform:translateX(-50%) rotate(-14deg);border:4px solid var(--coral);color:var(--coral);font-family:var(--display);font-weight:800;font-size:28px;padding:2px 12px;border-radius:10px;background:rgba(255,255,255,.85)}
+.sus.cat.on .stamp{display:block;animation:stampin .4s}
+.sus.cat.on{border-color:var(--coral);background:#FFF5F2}
+@keyframes stampin{0%{transform:translateX(-50%) rotate(-14deg) scale(2.5);opacity:0}100%{transform:translateX(-50%) rotate(-14deg) scale(1);opacity:1}}
+.prov{background:var(--ink);color:#fff;border-radius:24px;padding:30px 40px;font-family:var(--display);font-size:56px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.prov .pq{display:none}.prov small{font-family:var(--body);font-size:20px;color:#9FB3C8;margin-top:8px}
+.prov .neg{background:#7A2A1E;color:#FFD3C8}
+.coin{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F0B12B 55%,#B07A00);border:8px solid #9C6B00;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:120px;font-weight:800;color:#5A3A00;box-shadow:0 10px 0 #7A5300}
+.coin.flip{animation:cflip .9s ease-out}
+@keyframes cflip{0%{transform:rotateX(0) translateY(0)}40%{transform:rotateX(900deg) translateY(-90px)}100%{transform:rotateX(1800deg) translateY(0)}}
+.coin.yes span{color:#0F6B4A}.coin.no span{color:#A52A1A}
+.ccard{font-family:var(--display);font-size:40px;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:14px 22px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+.scene{background:#FFFDF6;border:3px solid var(--line);border-radius:20px;padding:34px 12px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;align-items:center}
+.scene.s2{background:#F3F8FF}
+.scene .sl{position:absolute;top:6px;left:14px;font-family:var(--display);font-weight:800;font-size:20px;color:var(--muted)}
+.pp{background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pp span{font-size:34px;line-height:1.1}.pp b{font-size:15px}
+button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
+.out .kos2{color:#C9B2F2}.out .ngc{color:#FF9C88}
+.sus .stamp{top:auto;bottom:70px}
+.scene{grid-template-columns:repeat(3,1fr);align-content:center;gap:12px}
+.pp{padding:10px 4px}.pp span{font-size:50px}.pp b{font-size:19px}
+.cs{background:#D5F2F5;color:#0B7285;border-radius:6px;padding:0 3px;font-weight:800}
+.out .cs{background:#0B7285;color:#E3FAFC}
+.prov2{background:var(--ink);color:#fff;border-radius:24px;padding:30px 40px;font-family:var(--display);font-size:60px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.prov2 small{font-family:var(--body);font-size:20px;color:#9FB3C8;margin-top:8px}
+.prov2 .cs{background:#0B7285;color:#E3FAFC}
+.wheelbox{position:relative;width:340px;height:340px}
+.wptr{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;color:var(--ink);z-index:2}
+.wheel{width:340px;height:340px;border-radius:50%;border:8px solid var(--ink);position:relative;transition:transform 3s cubic-bezier(.2,.8,.2,1)}
+.wheel span{position:absolute;left:50%;top:50%;margin:-14px 0 0 -60px;width:120px;text-align:center;font-weight:800;font-size:18px;transform-origin:center}
+.wtopic{font-family:var(--display);font-size:40px;font-weight:700}
+.wemo{font-size:60px;min-height:72px;letter-spacing:.1em}
+.dtable{flex:1;position:relative;background:radial-gradient(circle at 50% 50%,#C0392B 0 44%,#E8C07A 44% 47%,#7A4B2A 47% 100%);border-radius:50%;max-width:560px;aspect-ratio:1;align-self:center;height:100%}
+.dit{position:absolute;transform:translate(-50%,-50%);background:#FFF8EA;border:3px solid #E8C07A;border-radius:50%;width:84px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dit span{font-size:40px;line-height:1}.dit b{font-size:13px;font-weight:800;visibility:hidden;position:absolute;bottom:-20px;background:#fff;border-radius:999px;padding:0 8px;white-space:nowrap}
+.dit.seen b{visibility:visible}.dit.on{border-color:var(--gold);transform:translate(-50%,-50%) scale(1.12)}
+.ttask{font-family:var(--display);font-size:30px;font-weight:700;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px}
+.tow{display:flex;gap:4px;min-height:84px;align-items:center;justify-content:center;border:3px dashed var(--line);border-radius:18px;padding:10px;flex-wrap:wrap}
+.tow.ok{border-color:var(--mint);background:#E4F6EF}.tow.bad{border-color:var(--coral);background:#FDE7E1}
+.tpool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.blk{border:0;border-radius:12px;padding:10px 16px;font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink)}
+.blk:disabled{opacity:.3}
+.bk-r{background:#E3E8EE}.bk-pl{background:#FFE6A3}.bk-po{background:#C9EFD9}.bk-cs{background:#CDEFF4}.bk-jk{background:#D6E4FF}
+.order{width:300px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px}
+.order i{font-style:normal;font-size:22px;color:var(--muted)}.ostep{display:flex;flex-direction:column;align-items:center}
+.ostep .blk{font-size:22px;padding:6px 14px}.ostep small{font-size:14px;color:var(--muted);font-weight:700}.ostep b{font-size:14px;margin:4px 0;color:var(--muted)}
+.jboard{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.jcol{display:flex;flex-direction:column;gap:8px}
+.jh{background:var(--ink);color:#fff;border-radius:12px;padding:8px 4px;text-align:center;font-weight:800;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.jcell{flex:1;border:0;border-radius:14px;background:#1E5AA8;color:#FFD66B;font-family:var(--display);font-size:32px;font-weight:700}
+.jcell.on{background:var(--gold);color:var(--ink)}.jcell.used{background:#E3E8EE;color:var(--ink);font-size:30px}.jcell.used.jcat{background:#FDE7E1}.jcell.used.jme{background:#E4F6EF}
+.jscore{display:flex;gap:10px}.jscore div{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center}
+.jscore span{display:block;font-weight:800;font-size:15px}.jscore b{font-family:var(--display);font-size:36px}
+.jq{font-family:var(--display);font-size:26px;font-weight:700;background:#FFF7E0;border:2px solid var(--gold);border-radius:16px;padding:12px;min-height:90px}
+.jq small{display:block;font-family:var(--body);font-size:14px;color:var(--muted)}
+.acard{font-family:var(--display);font-size:40px;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:24px 24px 24px 6px;padding:22px;min-height:150px}
+.acard .ae{font-size:50px;display:block}.acard mark{background:var(--gold);border-radius:8px;padding:0 6px}
+.qlist{width:330px;display:flex;flex-direction:column;gap:8px}
+.ql{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;font-size:19px}
+.ql.on{background:var(--gold);border-color:var(--gold);transform:scale(1.04)}
+.bingo{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bc{border:3px solid var(--line);background:var(--paper);border-radius:14px;font-family:var(--display);font-size:22px;font-weight:700}
+.bc.hit{background:#CDEFF4;border-color:#0B7285}.bc.win{background:var(--gold);border-color:var(--gold)}.bc.nope{background:#FDE7E1;border-color:var(--coral)}
+.bcall{font-family:var(--display);font-size:28px;font-weight:700;background:var(--ink);color:#fff;border-radius:16px;padding:16px;min-height:110px;display:flex;align-items:center}
+.invite{flex:1;background:#FFFDF6;border:3px solid #E8C07A;border-radius:22px;padding:18px 26px;font-family:var(--display);font-size:26px;font-weight:600;line-height:1.35;position:relative}
+.invite .ih{font-size:16px;font-weight:800;letter-spacing:.2em;color:#B07A00;margin-bottom:4px}.invite p{margin:4px 0}
+.gapx{border-bottom:3px dashed #B07A00;color:#7A5300;padding:0 4px}
+span.pl{background:#FFE6A3;color:#8A5A00;border-radius:6px;padding:0 3px;font-weight:800;border:0}
+span.po{background:#C9EFD9;color:#0F6B4A;border-radius:6px;padding:0 3px;font-weight:800;border:0}
+span.jk{background:#DCEBFF;color:#1A5FB4;border-radius:6px;padding:0 3px;font-weight:800}
+
+#drawer,#clock,#clockBtn,#bar .kbd{display:none!important}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<!-- 1 -->
+<section class="slide" data-time="2" data-title="Сәлемдесу">
+  <div class="title-wrap">
+    <div>
+      <div class="tag"><span class="dot"></span>Қазақша. Старт · 7-сабақ · Қайталау</div>
+      <h1>Қонақ келе <span>жатыр!</span></h1>
+      <p class="sub" style="margin-top:14px">Гости идут! · Повторяем все окончания за 6 уроков</p>
+      <div class="plan"><span>Сөз дөңгелегі</span><span>Дастарқан</span><span>Жалғау мұнарасы</span><span>Ойын-тақта</span><span>Сұрағын тап</span><span>Бинго</span></div>
+    </div>
+    <div class="goal">
+      <p class="gl">Сабақтың соңында айта аламын:</p>
+      <p class="gs">Біз қонақ<span class="pl">тар</span>ды күтіп отыр<span class="jk">мыз</span>.</p>
+      <p class="gs">Әже<span class="po">м</span><span class="cs">нің</span> бауырсағы дастарқан<span class="cs">да</span>.</p>
+      <p class="gr">Мы ждём гостей. Бабушкин баурсак — на дастархане.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Қайталау сабағы: көптік, тәуелдік, жіктік жалғаулары, нақ осы шақ (болымды/болымсыз) және септік жалғаулары. Жаңа өмірлік тақырып — <b>дастарқан, қонақ күту</b> (10 жаңа сөз). Барлық тапсырма форматы жаңа.</p>
+    <div class="say">«Бүгін біздің үйге қонақтар келе жатыр! Дастарқан жаямыз, ал сен үйдің иесісің.»</div>
+    <p>Жалғаулардың түсі (3 және 4-слайд): <span class="pl">көптік</span> · <span class="po">тәуелдік</span> · <span class="cs">септік</span> · <span class="jk">жіктік</span>.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-time="5" data-title="Сөз дөңгелегі">
+  <div class="tag"><span class="dot"></span>Қайталау · 1–6-сабақтардың сөздері</div>
+  <h2>Сөз дөңгелегін айналдыр! 🎡</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="wheelbox"><div class="wptr">▼</div><div class="wheel" id="wheel"></div></div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <button class="btn solid big" id="wSpin">Айналдыр!</button>
+      <div class="wtopic" id="wTopic">Тақырып…</div>
+      <div class="wemo" id="wEmo"></div>
+      <div class="frame" style="font-size:20px">1) Суреттердің атын айт. 2) Сол сөздермен <b>бір сөйлем</b> құра!</div>
+      <button class="btn" id="wAns">Сөздерді көрсету</button>
+      <div class="out" id="wOut" style="font-size:26px;min-height:60px"></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>1–6-сабақтардың сөздерін қайталау. Дөңгелек алты тақырыптың біріне тоқтайды: Отбасы, Достар, Мектеп, Іс-әрекет, Үйде, Қала. Үш сурет шығады — оқушы атайды да, бір сөйлем құрайды.</p>
+    <ul><li>Сөйлемге бір жалғау қосылса, бонус ұпай: «Мен досыммен саябаққа бара жатырмын».</li>
+    <li>4–5 рет айналдырыңыз.</li></ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-time="4" data-title="Дастарқан: жаңа сөздер">
+  <div class="tag"><span class="dot"></span>Жаңа сөздер · дастарқан</div>
+  <h2>Дастарқан жаямыз! Не бар?</h2>
+  <div class="row grow">
+    <div class="dtable" id="dtab">
+      <button class="dit" style="left:50%;top:50%" data-k="дастарқан" data-r="дастархан, накрытый стол"><span>🧺</span></button>
+      <button class="dit" style="left:22%;top:30%" data-k="нан" data-r="хлеб"><span>🍞</span></button>
+      <button class="dit" style="left:50%;top:18%" data-k="бауырсақ" data-r="баурсак"><span>🥯</span></button>
+      <button class="dit" style="left:78%;top:30%" data-k="алма" data-r="яблоко"><span>🍎</span></button>
+      <button class="dit" style="left:84%;top:58%" data-k="сүт" data-r="молоко"><span>🥛</span></button>
+      <button class="dit" style="left:70%;top:80%" data-k="су" data-r="вода"><span>💧</span></button>
+      <button class="dit" style="left:30%;top:80%" data-k="кесе" data-r="пиала, чашка"><span>🍵</span></button>
+      <button class="dit" style="left:16%;top:58%" data-k="қасық" data-r="ложка"><span>🥄</span></button>
+      <button class="dit" style="left:38%;top:52%" data-k="қант" data-r="сахар"><span>🍬</span></button>
+      <button class="dit" style="left:62%;top:52%" data-k="тұз" data-r="соль"><span>🧂</span></button>
+    </div>
+    <div style="width:360px;display:flex;flex-direction:column;gap:12px">
+      <div class="out" id="dOut" style="font-size:34px;min-height:110px">Дастарқандағы затты бас!</div>
+      <div class="frame" style="font-size:20px">Сөйлем құра: <b>Дастарқанда … бар.</b><br>Бір сөзге жалғау қос: нан → нан<span class="pl">дар</span>, кесе → кесе<span class="po">м</span>, қасық → қасық<span class="cs">пен</span></div>
+      <button class="btn" id="dAll">Барлығын көрсету</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>10 жаңа сөз: дастарқан, нан, бауырсақ, алма, сүт, су, кесе, қасық, қант, тұз. Дастарқан — қазақтың қонақжайлылығының белгісі; мәдени сәт ретінде айтыңыз.</p>
+    <ul><li>Затты басқанда сөз бен аудармасы шығады. Оқушы алдымен өзі атауға тырысады.</li>
+    <li>Әр сөзге бір жалғау қостырыңыз: алмалар, кесем, нанды, қасықпен.</li>
+    <li>Назар: бауырсақ + ы → бауыр<b>ғ</b>ы (қ → ғ), кітап + ы → кіта<b>б</b>ы — дауыстыдан бұрын.</li></ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-time="5" data-title="Жалғау мұнарасы">
+  <div class="tag"><span class="dot"></span>Ойын · жалғау мұнарасы</div>
+  <h2>Мұнара құр: жалғаулардың өз кезегі бар!</h2>
+  <div class="row grow">
+    <div class="grow" style="display:flex;flex-direction:column;gap:12px">
+      <div class="ttask" id="tTask">Тапсырма…</div>
+      <div class="tow" id="tow"></div>
+      <div class="tpool" id="tPool"></div>
+      <div class="row"><button class="btn" id="tClr">Тазалау</button><button class="btn" id="tAns">Жауабы</button><button class="btn solid" id="tNext">Келесі мұнара</button></div>
+    </div>
+    <div class="order">
+      <div class="ostep"><span class="blk bk-r">сөз</span><small>кім? не?</small></div><i>↓</i>
+      <div class="ostep"><span class="blk bk-pl">көптік</span><small>-лар, -дар, -тар</small></div><i>↓</i>
+      <div class="ostep"><span class="blk bk-po">тәуелдік</span><small>-ым, -ың, -сы…</small></div><i>↓</i>
+      <div class="ostep"><span class="blk bk-cs">септік</span><small>-да, -ға, -нан…</small><b>немесе</b><span class="blk bk-jk">жіктік</span><small>-мын, -быз…</small></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Жалғаулардың реті: сөз → көптік → тәуелдік → септік немесе жіктік. Оқушы блоктарды ретімен басып, сөз құрайды (орысша тапсырма бойынша). Артық блоктар да бар — оларды таңдамау керек.</p>
+    <ul><li>Мысалдар: дәптерлерімде, достарыммен, анамның, оқушыларыңызбыз (3-сабақ), кеселерімізге, әжелерімізді.</li>
+    <li>Әр мұнарадан кейін сөзді сөйлемде қолдансын: «Менің дәптерлерімде сурет бар».</li></ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-time="10" data-title="Ойын-тақта">
+  <div class="tag"><span class="dot"></span>Ойын · сұрақ-жауап тақтасы</div>
+  <h2>Ойын-тақта: ұпай жина! 🏆</h2>
+  <div class="row grow">
+    <div class="jboard" id="jb"></div>
+    <div style="width:330px;display:flex;flex-direction:column;gap:12px">
+      <div class="jscore"><div><span>🧒 Сен</span><b id="jMe">0</b></div><div><span>🐱 Мысық</span><b id="jCat">0</b></div></div>
+      <div class="jq" id="jq">Ұяшықты таңда!</div>
+      <button class="btn" id="jShow">Жауабы</button>
+      <div class="out" id="jA" style="font-size:24px;min-height:70px"></div>
+      <div class="row"><button class="btn solid" id="jOk">✓ Дұрыс</button><button class="btn" id="jNo">✗ Қате</button></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (10 мин) — сабақтың шыңы</h4>
+    <p>Алты бағана: Көптік, Тәуелдік, Жіктік, Нақ осы шақ, Септік, Дастарқан. Әр бағанада 100/200/300 ұпайлық тапсырма. Оқушы ұяшық таңдайды, жауап береді. Дұрыс болса — ұпай оқушыға, қате болса — «мысыққа» 😼.</p>
+    <ul><li>300 ұпайлық тапсырмалар күрделі: «екі кітап» (санның артынан көптік жоқ), «сендердің аналарың», «Сендер ән айтып тұрған жоқсыңдар».</li>
+    <li>Жеңіс шарты: мысықтан көп ұпай жинау!</li></ul>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-time="5" data-title="Сұрағын тап">
+  <div class="tag"><span class="dot"></span>Ойын · жауап бар — сұрағы қайда?</div>
+  <h2>Жауап бар! Сұрағын сен қой 🎤</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="grow" style="display:flex;flex-direction:column;gap:16px">
+      <div class="acard" id="aCard">Карточканы аш!</div>
+      <div class="row"><button class="btn solid big" id="aNext">Келесі жауап</button><button class="btn" id="aShow">Сұрағы</button></div>
+      <div class="out" id="aOut" style="font-size:30px;min-height:90px"></div>
+    </div>
+    <div class="qlist" id="qlist"></div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Кері тапсырма: жауап берілген, оқушы сұрақ қояды. Сары сөз — сұрақтың «нысанасы». Мысалы: «Нан <b>дастарқанда</b>» → «Нан қайда?».</p>
+    <ul><li>Оң жақта сұрақтар тізімі — көмек ретінде. Сұрақ табылғанда тізімде жанады.</li>
+    <li>Сұрақты толық сөйлеммен қойсын: «Қонақтар қайдан келе жатыр?»</li></ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-time="6" data-title="Бинго">
+  <div class="tag"><span class="dot"></span>Ойын · бинго</div>
+  <h2>Бинго! Естіген сөзіңді тап 🎯</h2>
+  <div class="row grow">
+    <div class="bingo" id="bingo"></div>
+    <div style="width:380px;display:flex;flex-direction:column;gap:12px">
+      <div class="bcall" id="bCall">«Келесі» батырмасын бас</div>
+      <button class="btn solid big" id="bNext">Келесі</button>
+      <div class="why" id="bMsg">Бір қатарды (тігінен, көлденеңінен не диагональ бойынша) толтыр — БИНГО!</div>
+      <button class="btn" id="bNew">Жаңа ойын</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (6 мин)</h4>
+    <p>Мұғалім (немесе батырма) тапсырма айтады: «Кімге? Неге? Қайда? — кесе». Оқушы кестеден «кесеге» деген сөзді тауып басады. Бір қатар толса — БИНГО!</p>
+    <ul><li>Тапсырманы дауыстап оқыңыз — бұл тыңдалым жаттығуы да.</li>
+    <li>Қате басса, ұяшық қызарады. Келесі тапсырмаға өтіңіз.</li></ul>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-time="2" data-title="Мақал">
+  <div class="tag"><span class="dot"></span>Халық даналығы</div>
+  <h2>Мақал: дастарқан туралы</h2>
+  <div class="prov2"><b>Ас — адам<span class="cs">ның</span> арқауы.</b><small>Қазақ мақалы</small></div>
+  <div class="row">
+    <div class="frame grow" style="font-size:21px"><b>ас</b> — еда · <b>адам</b> — человек · <b>арқау</b> — опора, сила<br>Еда — сила человека.</div>
+    <div class="frame grow" style="font-size:21px">Табыңдар: <b>адамның</b> — «Кімнің? Ненің?» (адам + ның), <b>арқауы</b> — тәуелдік (арқау + ы).</div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Халық мақалы. Оқушы мақалдан екі таныс жалғауды табады: ілік (адам<b>ның</b>) және 3-жақ тәуелдік (арқау<b>ы</b>).</p>
+    <ul><li>Сұрақ: «Сенің отбасыңда кім тамақ пісіреді?» — жауабын нақ осы шақпен айтсын: «Анам тамақ пісіріп тұр».</li></ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-time="3" data-title="Шақыру хат">
+  <div class="tag"><span class="dot"></span>Жазылым · шақыру</div>
+  <h2>Досыңды қонаққа шақыр! ✉️</h2>
+  <div class="row grow">
+    <div class="invite">
+      <div class="ih">✉️ ШАҚЫРУ</div>
+      <p>Құрметті <span class="gapx">досым</span>!</p>
+      <p>Біз сені күтіп отыр<span class="jk">мыз</span>.</p>
+      <p>Біздің үй<span class="cs">де</span> <span class="gapx">бауырсақ</span>, <span class="gapx">алма</span>, <span class="gapx">шай</span> бар.</p>
+      <p>Менің ана<span class="po">м</span> <span class="gapx">бауырсақ пісіріп</span> тұр.</p>
+      <p>Біздің мекенжай: <span class="gapx">Абай</span> көшесі, <span class="gapx">10</span>.</p>
+    </div>
+    <div style="width:380px;display:flex;flex-direction:column;gap:12px">
+      <div class="frame" style="font-size:20px">Үлгі бойынша өз хатыңды жаз: досыңның атын, дастарқандағы тағамдарды, отбасың не істеп жатқанын өзгерт.</div>
+      <div class="mt2" id="iT">3:00</div>
+      <button class="btn solid" id="iGo">Таймер</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (3 мин)</h4>
+    <p>Қысқа жазылым: шақыру хат. Сызықшамен белгіленген сөздерді оқушы өзгертеді. Хат бір сөйлемде бірнеше жалғауды қайталайды: күтіп отырмыз (нақ осы шақ + жіктік), үйде (септік), анам (тәуелдік).</p>
+    <ul><li>«Сені» — «сен» есімдігі + -і («Кімді?»). Есімдіктердің септелуіне әзірге тоқталмаймыз.</li>
+    <li>Хатты чатқа жазып, мұғалімге жіберсін — бірден тексеріңіз.</li></ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-time="3" data-title="Қорытынды және үй тапсырмасы">
+  <div class="tag"><span class="dot"></span>Қорытынды</div>
+  <h2>Дастарқан жайылды, қонақтар риза! 🥯☕</h2>
+  <div class="row grow">
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="faces" id="faces">
+        <button class="face"><span class="e">🏆</span>Мен бәрін есте сақтадым!</button>
+        <button class="face"><span class="e">🙂</span>Көбін білемін, кейбірін қайталаймын</button>
+        <button class="face"><span class="e">😕</span>Жалғау реті әлі қиын</button>
+      </div>
+      <div class="frame">сөз → <span class="pl">көптік</span> → <span class="po">тәуелдік</span> → <span class="cs">септік</span> / <span class="jk">жіктік</span><br>дос<span class="pl">тар</span><span class="po">ым</span><span class="cs">мен</span> · оқушы<span class="pl">лар</span><span class="po">ыңыз</span><span class="jk">быз</span></div>
+    </div>
+    <div class="hw" style="width:480px;align-self:flex-start">
+      <h3>Үй тапсырмасы</h3>
+      <ol>
+        <li>aitil.kz/kz0/7/ — <b>жаңа ойындар:</b> сөзжұмбақ 🧩, жалғау мұнарасы 🧱, «Сұрағын тап» ❓, «Артығын тап» 🔎.</li>
+        <li>Шақыру хатыңды бітіріп, мұғалімге жібер.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (3 мин)</h4>
+    <ul><li>Соңғы сұрақ: «Қонақтар қайдан келе жатыр? Сен оларды немен күтіп отырсың?» — «Бауырсақпен!»</li>
+    <li>Үй тапсырмасы: aitil.kz/kz0/7/. Төрт ойын түрі жаңа.</li></ul>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <div id="prog"></div>
+  <button id="prev" aria-label="Алдыңғы слайд">◀</button>
+  <span id="counter" style="font-variant-numeric:tabular-nums;font-weight:700"></span>
+  <button id="next" aria-label="Келесі слайд">▶</button>
+  <span id="stitle"></span>
+  <span class="sp"></span>
+  <span class="kbd">жоспар: <span id="plan"></span></span>
+  <span id="clock">00:00</span><span class="kbd">/ 45:00</span>
+  <button id="clockBtn">Бастау</button>
+  <button id="fsBtn">Толық экран</button>
+  <a href="../../">← К курсу</a>
+</div>
+
+<aside id="drawer" aria-label="Мұғалім панелі">
+  <header><span>Мұғалімге нұсқаулық</span><button id="drawerClose" aria-label="Жабу">×</button></header>
+  <div class="dbody" id="notesBox"></div>
+</aside>
+
+<script>
+
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let cur=0;
+  function fit(){const w=innerWidth-24,h=innerHeight-56-24;const s=Math.min(w/1280,h/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  const starts=[];let acc=0;slides.forEach(s=>{starts.push(acc);acc+=+s.dataset.time;});
+  const mm=m=>String(Math.floor(m)).padStart(2,'0')+':00';
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    const sl=slides[cur];
+    document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('stitle').textContent=sl.dataset.title+' · '+sl.dataset.time+' мин';
+    document.getElementById('plan').textContent=mm(starts[cur])+'–'+mm(starts[cur]+(+sl.dataset.time));
+    document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+    const n=sl.querySelector('.notes');
+    document.getElementById('notesBox').innerHTML='<h4 style="margin-top:0">'+(cur+1)+'. '+sl.dataset.title+'</h4>'+(n?n.innerHTML:'');
+    try{history.replaceState(null,'','#s'+(cur+1));}catch(e){}
+  }
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  const drawer=document.getElementById('drawer');
+  const toggleDrawer=()=>drawer.classList.toggle('open');
+  
+  document.getElementById('drawerClose').onclick=toggleDrawer;
+  document.addEventListener('keydown',e=>{
+    const t=e.target; if(t.isContentEditable||/TEXTAREA|INPUT/.test(t.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    
+  });
+  const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0);
+
+  let t0=null,el=0,tick=null;const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  function draw(){const s=Math.floor((el+(t0?Date.now()-t0:0))/1000);clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');clock.classList.toggle('late',s>(starts[cur]+(+slides[cur].dataset.time))*60);}
+  cb.onclick=()=>{if(t0){el+=Date.now()-t0;t0=null;clearInterval(tick);cb.textContent='Жалғастыру';}else{t0=Date.now();tick=setInterval(draw,500);cb.textContent='Пауза';}draw();};
+  document.getElementById('fsBtn').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+
+  
+  document.querySelectorAll('#faces .face').forEach(f=>f.onclick=()=>document.querySelectorAll('#faces .face').forEach(x=>x.classList.toggle('on',x===f)));
+  const $=id=>document.getElementById(id);
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const shuf=a=>[...a].sort(()=>Math.random()-.5);
+  const deckOf=a=>{let d=[];return ()=>{if(!d.length)d=shuf(a);return d.pop();};};
+
+  /* 1) сөз дөңгелегі: 1–6-сабақтар */
+  const WT=[['Отбасы','#FFD66B',[['👵','әже'],['👴','ата'],['👦','іні'],['👧','әпке'],['👨','әке'],['👩','ана']]],
+    ['Достар','#9EE2C1',[['🤝','дос'],['🧑‍🎓','оқушы'],['🏡','көрші'],['🎁','қонақ'],['👫','сыныптас'],['👶','немере']]],
+    ['Мектеп','#A9D5FF',[['📕','кітап'],['✏️','қалам'],['📓','дәптер'],['🎒','сөмке'],['👩‍🏫','мұғалім'],['🔔','үзіліс']]],
+    ['Іс-әрекет','#FFB3A7',[['📖','оқу'],['✍️','жазу'],['⚽','ойнау'],['😴','ұйықтау'],['🏃','жүгіру'],['🎧','тыңдау']]],
+    ['Үйде','#D7C2FF',[['🍰','жеу'],['📺','көру'],['🎤','ән айту'],['💃','билеу'],['🧽','ыдыс жуу'],['🐱','мысық']]],
+    ['Қала','#B9EBF2',[['🏪','дүкен'],['🌳','саябақ'],['📚','кітапхана'],['🧺','базар'],['🚌','автобус'],['🚲','велосипед']]]];
+  const wh=$('wheel');const seg=360/WT.length;
+  wh.style.background='conic-gradient('+WT.map((t,i)=>`${t[1]} ${i*seg}deg ${(i+1)*seg}deg`).join(',')+')';
+  wh.innerHTML=WT.map((t,i)=>`<span style="transform:rotate(${i*seg+seg/2}deg) translateY(-120px)">${t[0]}</span>`).join('');
+  let wRot=0,wCur=null;
+  $('wSpin').onclick=()=>{const k=Math.floor(Math.random()*WT.length);wRot+=1440+(360-(k*seg+seg/2))-(wRot%360);wh.style.transform=`rotate(${wRot}deg)`;$('wOut').textContent='';$('wEmo').textContent='';$('wTopic').textContent='…';
+    setTimeout(()=>{wCur=shuf(WT[k][2]).slice(0,3);$('wTopic').textContent=WT[k][0];$('wEmo').textContent=wCur.map(x=>x[0]).join('  ');},3100);};
+  $('wAns').onclick=()=>{if(wCur)$('wOut').textContent=wCur.map(x=>x[1]).join(' · ');};
+
+  /* 2) дастарқан */
+  document.querySelectorAll('#dtab .dit').forEach(b=>b.onclick=()=>{b.classList.add('seen');document.querySelectorAll('#dtab .dit').forEach(x=>x.classList.toggle('on',x===b));$('dOut').innerHTML=`<b>${b.dataset.k}</b><br><small style="font-size:22px;opacity:.8">${b.dataset.r}</small>`;});
+  $('dAll').onclick=()=>document.querySelectorAll('#dtab .dit').forEach(b=>b.classList.add('seen'));
+  document.querySelectorAll('#dtab .dit').forEach(b=>b.insertAdjacentHTML('beforeend',`<b>${b.dataset.k}</b>`));
+
+  /* 3) жалғау мұнарасы */
+  const TW=[['у моих младших братьев (где? у кого?)',[['іні','r'],['лер','pl'],['ім','po'],['де','cs']],[['дер','pl'],['те','cs']]],
+    ['наши яблоки (что? — Біз … жеп отырмыз)',[['алма','r'],['лар','pl'],['ымыз','po'],['ды','cs']],[['тар','pl'],['ны','cs']]],
+    ['из моей сумки',[['сөмке','r'],['м','po'],['нен','cs']],[['ден','cs'],['лер','pl']]],
+    ['Я — твой друг.',[['дос','r'],['ың','po'],['мын','jk']],[['быз','jk'],['тар','pl']]],
+    ['с нашими гостями',[['қонақ','r'],['тар','pl'],['ымыз','po'],['бен','cs']],[['дар','pl'],['мен','cs']]]];
+  const BK={r:'bk-r',pl:'bk-pl',po:'bk-po',cs:'bk-cs',jk:'bk-jk'};
+  let ti=-1,tb=[],tpool=[];
+  const tDraw=()=>{const t=TW[ti];$('tow').innerHTML=`<span class="blk bk-r">${t[1][0][0]}</span>`+tb.map(k=>`<span class="blk ${BK[tpool[k][1]]}">${tpool[k][0]}</span>`).join('');
+    $('tPool').innerHTML=tpool.map((b,k)=>`<button class="blk ${BK[b[1]]}" data-k="${k}" ${tb.includes(k)?'disabled':''}>+${b[0]}</button>`).join('');
+    $('tPool').querySelectorAll('button').forEach(x=>x.onclick=()=>{tb.push(+x.dataset.k);tDraw();tCheck();});};
+  const tCheck=()=>{const t=TW[ti],need=t[1].slice(1).map(b=>b[0]);if(tb.length<need.length)return;const got=tb.map(k=>tpool[k][0]);const ok=got.every((g,i)=>g===need[i]);
+    $('tow').classList.toggle('ok',ok);$('tow').classList.toggle('bad',!ok);if(!ok)setTimeout(()=>{$('tow').classList.remove('bad');tb=[];tDraw();},700);};
+  $('tNext').onclick=()=>{ti=(ti+1)%TW.length;tb=[];const t=TW[ti];tpool=shuf(t[1].slice(1).concat(t[2]));$('tTask').textContent=t[0];$('tow').classList.remove('ok','bad');tDraw();};
+  $('tClr').onclick=()=>{if(ti<0)return;tb=[];$('tow').classList.remove('ok','bad');tDraw();};
+  $('tAns').onclick=()=>{if(ti<0)return;const t=TW[ti];$('tow').innerHTML=t[1].map(b=>`<span class="blk ${BK[b[1]]}">${b[0]}</span>`).join('');$('tow').classList.add('ok');};
+  $('tNext').click();
+
+  /* 4) ойын-тақта */
+  const JC=[['Көптік',[['алма → көп','алмалар'],['дос → көп','достар'],['екі + кітап','екі кітап (санның артынан көптік жоқ!)']]],
+    ['Тәуелдік',[['менің + сөмке','сөмкем'],['оның + әже','әжесі'],['сендердің + ана','аналарың']]],
+    ['Жіктік',[['Мен + оқушы','Мен оқушымын.'],['Біз + сыныптас','Біз сыныптаспыз.'],['Мен + сенің досың','Мен сенің досыңмын.']]],
+    ['Нақ осы шақ',[['Мен + кітап оқу','Мен кітап оқып отырмын.'],['Ол + ұйықтау ✗','Ол ұйықтап жатқан жоқ.'],['Сендер + ән айту ✗','Сендер ән айтып тұрған жоқсыңдар.']]],
+    ['Септік',[['Кімде? Неде? Қайда? — мектеп','мектепте'],['Кімнен? Неден? Қайдан? — дүкен','дүкеннен'],['Мен + саябақ (Қайда?) + автобус (Немен?) + бару','Мен саябаққа автобуспен бара жатырмын.']]],
+    ['Дастарқан',[['🍞 + 🥛 + 🍎','нан, сүт, алма'],['Мен + сүт ішу','Мен сүт ішіп отырмын.'],['Кімнің? Ненің? — менің әжем + бауырсақ','әжемнің бауырсағы']]]];
+  let jCur=null,jMe=0,jCat=0;
+  $('jb').innerHTML=JC.map((c,ci)=>`<div class="jcol"><div class="jh">${c[0]}</div>${c[1].map((q,qi)=>`<button class="jcell" data-c="${ci}" data-q="${qi}">${(qi+1)*100}</button>`).join('')}</div>`).join('');
+  $('jb').querySelectorAll('.jcell').forEach(b=>b.onclick=()=>{if(b.classList.contains('used'))return;$('jb').querySelectorAll('.jcell').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    jCur={b,pts:(+b.dataset.q+1)*100,q:JC[+b.dataset.c][1][+b.dataset.q]};$('jq').innerHTML=`<small>${JC[+b.dataset.c][0]} · ${jCur.pts}</small>${jCur.q[0]}`;$('jA').textContent='';});
+  $('jShow').onclick=()=>{if(jCur)$('jA').textContent=jCur.q[1];};
+  const jEnd=who=>{if(!jCur)return;if(who)jMe+=jCur.pts;else jCat+=jCur.pts;$('jMe').textContent=jMe;$('jCat').textContent=jCat;jCur.b.classList.remove('on');jCur.b.classList.add('used',who?'jme':'jcat');jCur.b.textContent=who?'🧒':'🐱';$('jA').textContent=jCur.q[1];jCur=null;
+    if(![...$('jb').querySelectorAll('.jcell')].some(x=>!x.classList.contains('used')))$('jq').innerHTML=jMe>=jCat?'🏆 Сен жеңдің! Жарайсың!':'😼 Мысық жеңді… Келесі жолы!';};
+  $('jOk').onclick=()=>jEnd(1);$('jNo').onclick=()=>jEnd(0);
+
+  /* 5) сұрағын тап */
+  const QL=['Кім? Не?','Кімнің? Ненің?','Кімге? Неге? Қайда?','Кімді? Нені?','Кімде? Неде? Қайда?','Кімнен? Неден? Қайдан?','Кіммен? Немен?'];
+  $('qlist').innerHTML=QL.map((q,i)=>`<div class="ql" data-i="${i}">${q}</div>`).join('');
+  const AC=[['🍞','Нан <mark>дастарқанда</mark>.',4,'Нан қайда?'],['✉️','Мен <mark>Саматқа</mark> хат жазып отырмын.',2,'Сен кімге хат жазып отырсың?'],['🚗','Қонақтар <mark>Алматыдан</mark> келе жатыр.',5,'Қонақтар қайдан келе жатыр?'],
+    ['🚌','Біз <mark>автобуспен</mark> келе жатырмыз.',6,'Сендер немен келе жатырсыңдар?'],['🥯','Бұл — <mark>әжемнің</mark> бауырсағы.',1,'Бұл кімнің бауырсағы?'],['🐱🥛','Мысық <mark>сүтті</mark> ішіп отыр.',3,'Мысық нені ішіп отыр?'],['🍎','Дастарқанда <mark>алма</mark> бар.',0,'Дастарқанда не бар?']];
+  const aNext=deckOf(AC);let ac=null;
+  $('aNext').onclick=()=>{ac=aNext();$('aCard').innerHTML=`<span class="ae">${ac[0]}</span>${ac[1]}`;$('aOut').textContent='Сұрағын қой! 🤔';document.querySelectorAll('.ql').forEach(x=>x.classList.remove('on'));};
+  $('aShow').onclick=()=>{if(!ac)return;$('aOut').textContent=ac[3];document.querySelectorAll('.ql').forEach(x=>x.classList.toggle('on',+x.dataset.i===ac[2]));};
+
+  /* 6) бинго */
+  const BG=[['мектепте','Кімде? Неде? Қайда? — мектеп'],['мектепке','Кімге? Неге? Қайда? — мектеп'],['мектептен','Кімнен? Неден? Қайдан? — мектеп'],['дүкенде','Кімде? Неде? Қайда? — дүкен'],
+    ['анамның','Кімнің? Ненің? — менің анам'],['достарым','менің + достар'],['алмалар','көп + алма'],['нанды','Кімді? Нені? — нан'],
+    ['кесеге','Кімге? Неге? Қайда? — кесе'],['қасықпен','Кіммен? Немен? — қасық'],['сыныптаспыз','Біз + сыныптас'],['ойнап жүр','Ол + доп ойнау'],
+    ['жатқан жоқ','Ол + ұйықтау ✗'],['оқушымын','Мен + оқушы'],['сүтті','Кімді? Нені? — сүт'],['бауырсақтар','көп + бауырсақ']];
+  let bGrid=[],bCalls=[],bCur=null,bDone=false;
+  const LINES=[];for(let i=0;i<4;i++){LINES.push([0,1,2,3].map(j=>i*4+j));LINES.push([0,1,2,3].map(j=>j*4+i));}LINES.push([0,5,10,15],[3,6,9,12]);
+  const bNew=()=>{bGrid=shuf(BG);bCalls=shuf(bGrid.map((_,i)=>i));bCur=null;bDone=false;$('bCall').textContent='«Келесі» батырмасын бас';$('bMsg').textContent='Бір қатарды толтыр — БИНГО!';
+    $('bingo').innerHTML=bGrid.map((c,i)=>`<button class="bc" data-i="${i}">${c[0]}</button>`).join('');
+    $('bingo').querySelectorAll('.bc').forEach(b=>b.onclick=()=>{if(bCur===null||bDone)return;const i=+b.dataset.i;
+      if(i===bCur){b.classList.add('hit');bCur=null;$('bMsg').textContent='Дұрыс! ✓';const hit=[...$('bingo').querySelectorAll('.bc')].map(x=>x.classList.contains('hit'));
+        const line=LINES.find(l=>l.every(k=>hit[k]));if(line){bDone=true;line.forEach(k=>$('bingo').children[k].classList.add('win'));$('bMsg').textContent='🎉 БИНГО! Керемет!';$('bCall').textContent='БИНГО! 🎯';}}
+      else{b.classList.add('nope');setTimeout(()=>b.classList.remove('nope'),500);$('bMsg').textContent='Жоқ, бұл басқа сөз. Тағы ізде!';}});};
+  $('bNext').onclick=()=>{if(bDone||!bCalls.length)return;bCur=bCalls.pop();$('bCall').textContent=bGrid[bCur][1];$('bMsg').textContent='Кестеден тап!';};
+  $('bNew').onclick=bNew;bNew();
+
+  /* 7) шақыру таймері */
+  let iT=null;$('iGo').onclick=()=>{let s=180;clearInterval(iT);$('iT').classList.remove('done');iT=setInterval(()=>{s--;$('iT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(iT);$('iT').classList.add('done');}},1000);};
+})();
+
+</script>
+</body>
+</html>
