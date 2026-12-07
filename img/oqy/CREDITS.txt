@@ -49,3 +49,14 @@ show.webp     https://www.pexels.com/photo/10419957/
 plant.webp    https://www.pexels.com/photo/7854116/
 water.webp    https://www.pexels.com/photo/38114640/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/5-sticker.svg
+
+6-сабақ «Киіз үй» (img/oqy/6/)
+kiiz.webp     https://www.pexels.com/photo/12478475/
+nomad.webp    https://www.pexels.com/photo/20464368/
+kerege.webp   https://www.pexels.com/photo/4321588/
+shanyrak.webp https://www.pexels.com/photo/14917791/
+yurts.webp    https://www.pexels.com/photo/32663911/
+kosh.webp     https://www.pexels.com/photo/8863495/
+inside.webp   https://www.pexels.com/photo/5273671/
+today.webp    https://www.pexels.com/photo/32255742/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/6-sticker.svg
