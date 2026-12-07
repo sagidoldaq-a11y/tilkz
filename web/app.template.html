@@ -1462,7 +1462,7 @@ themeBtn.addEventListener("click",()=>{ const t=isDark()?"light":"dark"; documen
 const onLandingNow=()=>view==="landing" && !showingResults;
 function renderAll(){
   const L=t();
-  const gate = authOn() && !USER;
+  const gate = authOn() && (!USER || needLink());
   document.getElementById("auth").hidden=!gate;
   const ub=document.getElementById("userBtn"); ub.hidden=!USER;
   document.getElementById("cabBtn").hidden=!IS_TEACHER;
@@ -1505,6 +1505,9 @@ const SB_CFG = /*__SUPABASE__*/null;
 const LOGIN_DOMAIN = "oqushy.tilkz.app";   // оқушының поштасы жоқ: логин ішкі «пошта» түрінде сақталады
 let sb=null, USER=null, PROFILE=null, IS_TEACHER=false, authMode="login", authMsg="", authBusy=false;
 const authOn = () => !!sb;
+/* Google арқылы кірген, бірақ оқушы профилі жоқ аккаунт: бұрынғы аккаунтқа қосылуы не профиль толтыруы керек */
+const needLink = () => !!(sb && USER && !PROFILE && !IS_TEACHER);
+let linkMode="old";
 /* Қазақстан нөмірі: +7 701 123 45 67, 8 701…, 701… → 77011234567 (дұрыс болмаса – null) */
 const normPhone = v => { let d=(v||"").replace(/\D/g,""); if(d.length===11 && d[0]==="8") d="7"+d.slice(1); if(d.length===10) d="7"+d; return /^7\d{10}$/.test(d) ? d : null; };
 const loginEmail = v => { v=v.trim().toLowerCase(); if(v.includes("@")) return v;
@@ -1521,7 +1524,15 @@ const AUTH_T = {
       doLogin:"Кіру", doReg:"Тіркелу", wait:"Жүктелуде…", out:"Аккаунттан шығу керек пе?",
       e:{empty:"Барлық өріс толтырылуы керек.", code:"Сынып коды қате.", login:"Логин тек латын әріптері, сандар, нүкте, сызықша не астыңғы сызықтан тұрады (3–20 таңба).",
          taken:"Бұл нөмірмен тіркелген аккаунт бар. Ол «Кіру» бетінен ашылады. Жаңа оқушы үшін басқа нөмір керек.", phone:"Оқушының нөмірі қате. Мысалы: +7 701 123 45 67", pphone:"Ата-анасының нөмірі қате. Мысалы: +7 701 123 45 67", pw:"Құпиясөз кемінде 6 таңба болуы керек.", pw2:"Құпиясөздер бірдей емес.", consent:"Ата-ананың келісімі туралы белгі қойылмаған.",
-         bad:"Логин не құпиясөз қате.", google:"Google арқылы кіру әзірге қосылмаған. Логин мен құпиясөзбен кіріңіз.", net:"Байланыс жоқ. Интернет қосылымын тексеріп, қайталап көру керек.", fail:"Тіркелу кезінде қате шықты. Мәліметтерді тексеріп, қайталап көру керек.", confirm:"Тіркелу аяқталмады: платформа баптауы әлі дайын емес. Мұғалімге хабарласу керек."}},
+         bad:"Логин не құпиясөз қате.", google:"Google арқылы кіру әзірге қосылмаған. Логин мен құпиясөзбен кіріңіз.", net:"Байланыс жоқ. Интернет қосылымын тексеріп, қайталап көру керек.", fail:"Тіркелу кезінде қате шықты. Мәліметтерді тексеріп, қайталап көру керек.", confirm:"Тіркелу аяқталмады: платформа баптауы әлі дайын емес. Мұғалімге хабарласу керек."},
+      k:{h:"Бір қадам қалды", lead:m=>`Google арқылы кірдің${m?` (${m})`:""}. Нәтижелерің бір аккаунтта сақталуы үшін төмендегінің бірін таңда.`,
+         old:"Бұрын тіркелгенмін", neu:"Жаңа оқушымын",
+         oldHint:"Платформаға бұрын нөмір не логин арқылы кірген болсаң, соны жаз. Екі аккаунт бірігеді: барлық нәтиже бір жерде сақталады, келесі жолы Google арқылы да, нөмір арқылы да кіре бересің.",
+         newHint:"Платформаға бұрын тіркелмеген болсаң, оқушы туралы мәліметті толтыр. Сонда мұғалім нәтижелеріңді көреді.",
+         doLink:"Аккаунттарды біріктіру", doSave:"Сақтау", out:"Басқа аккаунтпен кіру",
+         e:{taken:"Бұл нөмірмен тіркелген аккаунт бар. «Бұрын тіркелгенмін» бетінде сол аккаунттың нөмірі мен құпиясөзін жазып, біріктіру керек.",
+            fail:"Аккаунттарды біріктіру мүмкін болмады. Қайталап көру керек, болмаса мұғалімге хабарласу керек.",
+            linkFail:"Бұрынғы аккаунтқа кірдің, бірақ Google аккаунтындағы нәтижелер көшпеді. Мұғалімге хабарласу керек."}}},
   ru:{eyebrow:"Читательская грамотность · НИШ, БИЛ", h:"Вход на платформу", lead:"Регистрация бесплатная и простая. Уже зарегистрированные входят по номеру или логину.",
       policy:"Политика конфиденциальности", policyPre:"Как хранятся данные:", login:"Вход", reg:"Регистрация", tHint:"Номер WhatsApp, указанный при регистрации, или прежний логин. Учителя входят по своей почте.", lg:"Логин", lgPh:"Номер или логин",
       ph:"Номер WhatsApp ученика", phHint:"Если у ученика нет своего номера, указывается номер родителей. Этот номер – логин для входа на платформу.", pph:"Номер WhatsApp родителей", pwNew:"Пароль", pw:"Пароль", pw2:"Повтор пароля", code:"Код класса", codeHint:"6-значный код от учителя",
@@ -1531,9 +1542,42 @@ const AUTH_T = {
       doLogin:"Войти", doReg:"Зарегистрироваться", wait:"Загрузка…", out:"Выйти из аккаунта?",
       e:{empty:"Заполнены не все поля.", code:"Неверный код класса.", login:"Логин может содержать только латинские буквы, цифры, точку, дефис или подчёркивание (3–20 символов).",
          taken:"Аккаунт с этим номером уже есть – вход через вкладку «Вход». Для нового ученика нужен другой номер.", phone:"Неверный номер ученика. Пример: +7 701 123 45 67", pphone:"Неверный номер родителей. Пример: +7 701 123 45 67", pw:"Пароль должен быть не короче 6 символов.", pw2:"Пароли не совпадают.", consent:"Не отмечено согласие родителей.",
-         bad:"Неверный логин или пароль.", google:"Вход через Google пока не подключён. Войдите по логину и паролю.", net:"Нет связи. Нужно проверить подключение к интернету и повторить попытку.", fail:"Ошибка при регистрации. Нужно проверить данные и повторить попытку.", confirm:"Регистрация не завершена: платформа ещё не настроена. Нужно сообщить учителю."}}
+         bad:"Неверный логин или пароль.", google:"Вход через Google пока не подключён. Войдите по логину и паролю.", net:"Нет связи. Нужно проверить подключение к интернету и повторить попытку.", fail:"Ошибка при регистрации. Нужно проверить данные и повторить попытку.", confirm:"Регистрация не завершена: платформа ещё не настроена. Нужно сообщить учителю."},
+      k:{h:"Остался один шаг", lead:m=>`Вы вошли через Google${m?` (${m})`:""}. Чтобы все результаты хранились в одном аккаунте, нужно выбрать один из вариантов.`,
+         old:"Уже регистрировался", neu:"Новый ученик",
+         oldHint:"Если ученик уже входил на платформу по номеру или логину, укажите их. Аккаунты объединятся: все результаты будут в одном месте, а входить можно и через Google, и по номеру.",
+         newHint:"Если ученик раньше не регистрировался, заполните данные ученика. Тогда учитель увидит его результаты.",
+         doLink:"Объединить аккаунты", doSave:"Сохранить", out:"Войти в другой аккаунт",
+         e:{taken:"С этим номером уже есть аккаунт. Нужно открыть «Уже регистрировался», ввести номер и пароль этого аккаунта и объединить.",
+            fail:"Не удалось объединить аккаунты. Нужно повторить попытку или сообщить учителю.",
+            linkFail:"Вход в прежний аккаунт выполнен, но результаты из Google-аккаунта не перенесены. Нужно сообщить учителю."}}}
 };
+function renderLink(){
+  const A=AUTH_T[S.lang], K=A.k, box=document.getElementById("auth"), old=linkMode==="old";
+  const grades=`<option value="" selected disabled>${esc(A.gradePick)}</option>`+[4,5,6].map(n=>`<option value="${n}">${A.gradeOpt(n)}</option>`).join("");
+  box.innerHTML = `<span class="eyebrow">${esc(A.eyebrow)}</span><h1>${esc(K.h)}</h1><p class="lead">${esc(K.lead(USER.email||""))}</p>
+   <div class="authcard">
+    <div class="authtabs" role="group"><button type="button" data-lm="old" aria-pressed="${old}">${esc(K.old)}</button><button type="button" data-lm="new" aria-pressed="${!old}">${esc(K.neu)}</button></div>
+    ${old ? `<form class="af" id="linkForm" novalidate>
+      <span class="hint">${esc(K.oldHint)}</span>
+      <label>${esc(A.lgPh)}<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" value="+7 " required></label>
+      <label>${esc(A.pw)}<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" role="alert">${esc(authMsg)}</p>
+      <button class="btn primary" type="submit" ${authBusy?"disabled":""}>${esc(authBusy?A.wait:K.doLink)}</button></form>`
+    : `<form class="af" id="profForm" novalidate>
+      <span class="hint">${esc(K.newHint)}</span>
+      <div class="row2"><label>${esc(A.fn)}<input name="first_name" maxlength="60" autocomplete="given-name" required></label><label>${esc(A.ln)}<input name="last_name" maxlength="60" autocomplete="family-name" required></label></div>
+      <label>${esc(A.grade)}<select name="grade" required>${grades}</select></label>
+      <label>${esc(A.ph)}<input name="phone" type="tel" inputmode="tel" autocomplete="tel" value="+7 " required></label>
+      <label>${esc(A.pph)}<input name="parent_phone" type="tel" inputmode="tel" autocomplete="off" value="+7 " required></label>
+      <span class="hint">${esc(A.policyPre)} <a href="../privacy/" target="_blank" rel="noopener">${esc(A.policy)}</a>.</span>
+      <p class="err" role="alert">${esc(authMsg)}</p>
+      <button class="btn primary" type="submit" ${authBusy?"disabled":""}>${esc(authBusy?A.wait:K.doSave)}</button></form>`}
+   </div>
+   <p style="text-align:center;margin-top:14px"><button type="button" class="btn ghost" data-signout="1">${esc(K.out)}</button></p>`;
+}
 function renderAuth(){
+  if(needLink()) return renderLink();
   const A=AUTH_T[S.lang], box=document.getElementById("auth"), reg=authMode==="reg";
   const grades=`<option value="" selected disabled>${esc(A.gradePick)}</option>`+[4,5,6].map(n=>`<option value="${n}">${A.gradeOpt(n)}</option>`).join("");
   box.innerHTML = `<span class="eyebrow">${esc(A.eyebrow)}</span><h1>${esc(A.h)}</h1><p class="lead">${esc(A.lead)}</p>
@@ -1577,6 +1621,8 @@ document.getElementById("auth").addEventListener("click",async e=>{
   if(e.target.closest("[data-google]")){
     const {error}=await sb.auth.signInWithOAuth({provider:"google", options:{redirectTo:location.origin+location.pathname}});
     if(error){ authMsg=AUTH_T[S.lang].e.google; renderAuth(); } return; }
+  if(e.target.closest("[data-signout]")){ try{ await sb.auth.signOut(); }catch(err){} location.reload(); return; }
+  const lm=e.target.closest("[data-lm]"); if(lm){ linkMode=lm.dataset.lm; authMsg=""; renderAuth(); return; }
   const b=e.target.closest("[data-am]"); if(!b) return; authMode=b.dataset.am; authMsg=""; renderAuth(); });
 document.getElementById("auth").addEventListener("submit",async e=>{
   e.preventDefault(); if(authBusy) return;
@@ -1585,10 +1631,33 @@ document.getElementById("auth").addEventListener("submit",async e=>{
   // Қате болса, форма қайта салынбайды: оқушы енгізген мәліметтер (құпиясөз де) орнында қалады
   const fail=m=>{ authBusy=false; authMsg=m; errEl.textContent=m; btn.disabled=false; btn.textContent=label;
     // Кеңес тек сәтсіздік болғанда шығады: тіркеле алмаса – нөмір туралы, кіре алмаса – логин туралы
-    const key = form.id==="regForm" ? "phone" : "login", lab = form.querySelector(`[name=${key}]`)?.closest("label");
-    if(lab && !lab.querySelector(".hint")) lab.insertAdjacentHTML("beforeend", `<span class="hint">${esc(form.id==="regForm"?A.phHint:A.tHint)}</span>`); };
+    const ph = form.id==="regForm" || form.id==="profForm", key = ph ? "phone" : "login", lab = form.querySelector(`[name=${key}]`)?.closest("label");
+    if(lab && !lab.querySelector(".hint")) lab.insertAdjacentHTML("beforeend", `<span class="hint">${esc(ph?A.phHint:A.tHint)}</span>`); };
   authBusy=true; authMsg=""; errEl.textContent=""; btn.disabled=true; btn.textContent=A.wait;
   try{
+    /* Google аккаунтын бұрынғы аккаунтқа қосу: алдымен Google сессиясымен сұраныс ашылады,
+       содан кейін бұрынғы аккаунтқа құпиясөзбен кіріліп, сол сессиямен біріктіру аяқталады */
+    if(form.id==="linkForm"){
+      if(!f.login||!f.password) return fail(A.e.empty);
+      await flushSync();                                   // Google аккаунтындағы жіберілмеген жауаптар алдымен серверге
+      const st=await sb.rpc("start_account_link");
+      if(st.error) return fail(/fetch|network/i.test(st.error.message)?A.e.net:A.k.e.fail);
+      const {data,error}=await sb.auth.signInWithPassword({email:loginEmail(f.login), password:f.password});
+      if(error) return fail(/fetch|network/i.test(error.message)?A.e.net:A.e.bad);
+      const fin=await sb.rpc("finish_account_link",{p_token:st.data});
+      authBusy=false; await enterAs(data.user);
+      if(fin.error){ console.warn(fin.error); alert(A.k.e.linkFail); }
+      return;
+    }
+    if(form.id==="profForm"){
+      if(!f.first_name||!f.last_name||!f.grade||!f.phone||!f.parent_phone) return fail(A.e.empty);
+      const ph=normPhone(f.phone), pph=normPhone(f.parent_phone);
+      if(!ph) return fail(A.e.phone);
+      if(!pph) return fail(A.e.pphone);
+      const r=await sb.rpc("complete_student_profile",{p_first_name:f.first_name, p_last_name:f.last_name, p_grade:+f.grade, p_phone:ph, p_parent_phone:pph});
+      if(r.error) return fail(/LOGIN_TAKEN/.test(r.error.message)?A.k.e.taken:/fetch|network/i.test(r.error.message)?A.e.net:A.e.fail);
+      authBusy=false; await enterAs(USER); return;
+    }
     if(e.target.id==="loginForm"){
       if(!f.login||!f.password) return fail(A.e.empty);
       const {data,error}=await sb.auth.signInWithPassword({email:loginEmail(f.login), password:f.password});
