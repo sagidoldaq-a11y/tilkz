@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 444" width="700" height="444">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient></defs>
+  <rect width="700" height="444" fill="url(#sky)"/>
+  <path d="M0 250 Q120 200 250 240 T520 225 T700 240 V444 H0Z" fill="#e3eef8"/>
+  <g fill="#3f7a52"><path d="M60 250 l30 -90 l30 90z"/><path d="M600 240 l28 -84 l28 84z"/><path d="M640 246 l20 -60 l20 60z"/></g>
+  <g fill="#fff" opacity=".9"><path d="M72 214 l18 -54 l18 54z"/><path d="M612 206 l16 -50 l16 50z"/></g>
+  <path d="M0 300 Q200 270 350 290 T700 285 V444 H0Z" fill="#fff"/>
+  <g fill="#d7e6f3"><ellipse cx="120" cy="370" rx="12" ry="6"/><ellipse cx="150" cy="352" rx="12" ry="6"/><ellipse cx="180" cy="372" rx="12" ry="6"/><ellipse cx="210" cy="352" rx="12" ry="6"/><ellipse cx="240" cy="372" rx="12" ry="6"/></g>
+  <ellipse cx="400" cy="400" rx="110" ry="14" fill="#cfe0ef"/>
+  <circle cx="400" cy="330" r="82" fill="#fff" stroke="#dbe7f2" stroke-width="4"/>
+  <circle cx="400" cy="210" r="58" fill="#fff" stroke="#dbe7f2" stroke-width="4"/>
+  <circle cx="400" cy="118" r="44" fill="#fff" stroke="#dbe7f2" stroke-width="4"/>
+  <path d="M362 84 Q400 40 438 84 Z" fill="#2f6fd0"/><rect x="356" y="80" width="88" height="12" rx="6" fill="#244f99"/>
+  <circle cx="386" cy="112" r="5" fill="#2b1d14"/><circle cx="414" cy="112" r="5" fill="#2b1d14"/>
+  <path d="M400 120 L432 128 L400 128Z" fill="#ff8a2a"/>
+  <path d="M384 136 Q400 146 416 136" stroke="#2b1d14" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="400" cy="196" r="5" fill="#2b1d14"/><circle cx="400" cy="220" r="5" fill="#2b1d14"/>
+  <path d="M352 200 L270 150 M300 168 L282 140 M300 168 L272 176" stroke="#6b4423" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M448 200 L530 150 M500 168 L518 140" stroke="#6b4423" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g transform="translate(530 146) rotate(-20)">
+    <path d="M-22 6 Q-26 -30 0 -34 Q26 -30 22 6 Z" fill="#e53935"/>
+    <path d="M-22 -10 Q-38 -14 -36 -30 Q-26 -36 -20 -22Z" fill="#e53935"/>
+    <rect x="-24" y="2" width="48" height="14" rx="5" fill="#fff"/>
+    <g fill="#c62828"><rect x="-18" y="5" width="6" height="8"/><rect x="-6" y="5" width="6" height="8"/><rect x="6" y="5" width="6" height="8"/></g>
+  </g>
+  <g fill="#ffd34d"><path d="M580 80 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/><path d="M600 130 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/></g>
+  <g fill="#fff"><circle cx="90" cy="60" r="4"/><circle cx="180" cy="110" r="3"/><circle cx="260" cy="50" r="4"/><circle cx="520" cy="40" r="3"/><circle cx="660" cy="100" r="4"/><circle cx="40" cy="150" r="3"/></g>
+</svg>

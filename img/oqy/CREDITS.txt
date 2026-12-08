@@ -60,3 +60,15 @@ kosh.webp     https://www.pexels.com/photo/8863495/
 inside.webp   https://www.pexels.com/photo/5273671/
 today.webp    https://www.pexels.com/photo/32255742/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/6-sticker.svg
+
+7-сабақ «Жоғалған қолғап» (img/oqy/7/)
+akkala.webp   https://www.pexels.com/photo/30224046/
+iz.webp       https://www.pexels.com/photo/36632144/
+hill.webp     https://www.pexels.com/photo/10743787/
+branch.webp   https://www.pexels.com/photo/35507568/
+yard.webp     https://www.pexels.com/photo/27642770/
+build.webp    https://www.pexels.com/photo/6139668/
+cry.webp      https://www.pexels.com/photo/6615847/
+search.webp   https://www.pexels.com/photo/11503302/
+found.webp    өзіміз салған сурет (aitil), web/oqy-art/7-found.svg
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/7-sticker.svg
