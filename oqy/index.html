@@ -158,8 +158,17 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         <div class="acts"><a class="btn primary" href="7/" id="go7">Сабақты бастау</a></div>
       </div>
     </li>
-    <li class="lesson soon" aria-disabled="true">
+    <li class="lesson">
       <div class="num" aria-hidden="true">8</div>
+      <div>
+        <h2>Аю қалай қыстайды?<span class="done" id="done8" hidden></span></h2>
+        <p>Танымдық мәтін, 67 сөз. Аю күзде қалай дайындалады, қыста не істейді? Кілт сөздер, бір минуттық оқу, 4 сұрақ, суретпен мазмұндау.</p>
+        <div class="tags"><span>мақсат: 50 сөз/мин</span><span>8 қадам</span><span>15 минут</span></div>
+        <div class="acts"><a class="btn primary" href="8/" id="go8">Сабақты бастау</a></div>
+      </div>
+    </li>
+    <li class="lesson soon" aria-disabled="true">
+      <div class="num" aria-hidden="true">9</div>
       <div>
         <h2>Келесі сабақтар</h2>
         <p>Мәтіндер біртіндеп ұзарып, сұрақтар күрделене береді.</p>
@@ -209,7 +218,7 @@ $("#loginForm").addEventListener("submit",async e=>{
 })();
 /* осы құрылғыдағы рекорд: кірген оқушының өз жазбасы, кірмесе – қонақтың жазбасы (oqy-lN:<user_id> / oqy-lN:guest) */
 let OQ_UID="guest";try{const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null");if(a&&a.user&&a.user.id)OQ_UID=a.user.id;}catch(e){}
-for(const n of [1,2,3,4,5,6,7]){try{
+for(const n of [1,2,3,4,5,6,7,8]){try{
   const s=JSON.parse(localStorage.getItem("oqy-l"+n+":"+OQ_UID)||"null");
   if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}
 }catch(e){}}

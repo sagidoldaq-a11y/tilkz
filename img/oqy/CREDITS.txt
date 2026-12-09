@@ -72,3 +72,14 @@ cry.webp      https://www.pexels.com/photo/6615847/
 search.webp   https://www.pexels.com/photo/11503302/
 found.webp    өзіміз салған сурет (aitil), web/oqy-art/7-found.svg
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/7-sticker.svg
+
+8-сабақ «Аю қалай қыстайды?» (img/oqy/8/)
+berries.webp  https://www.pexels.com/photo/9554641/
+apan.webp     https://www.pexels.com/photo/37163484/
+leaves.webp   https://www.pexels.com/photo/36755854/
+snail.webp    https://www.pexels.com/photo/34325970/
+winter.webp   https://www.pexels.com/photo/17646625/
+eat.webp      https://www.pexels.com/photo/7140038/
+sleep.webp    https://www.pexels.com/photo/13421896/
+spring.webp   https://www.pexels.com/photo/40340116/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/8-sticker.svg
