@@ -96,7 +96,7 @@ write.webp    https://www.pexels.com/photo/29559591/
 pred.webp     https://www.pexels.com/photo/8465503/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/9-sticker.svg
 
-10-сабақ «Жаңбыр қайдан келеді?» (img/oqy/10/)
+10-сабақ «Жаңбыр қалай пайда болады?» (img/oqy/10/)
 steam.webp    https://www.pexels.com/photo/27754740/
 drop.webp     https://www.pexels.com/photo/39624660/
 cloud.webp    https://www.pexels.com/photo/8726326/
