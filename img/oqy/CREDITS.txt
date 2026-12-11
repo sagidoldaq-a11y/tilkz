@@ -83,3 +83,27 @@ eat.webp      https://www.pexels.com/photo/7140038/
 sleep.webp    https://www.pexels.com/photo/13421896/
 spring.webp   https://www.pexels.com/photo/40340116/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/8-sticker.svg
+
+9-сабақ «Ұтылу – сабақ» (img/oqy/9/)
+club.webp     https://www.pexels.com/photo/8466176/
+coach.webp    https://www.pexels.com/photo/8465502/
+lose.webp     https://www.pexels.com/photo/16269474/
+calm.webp     https://www.pexels.com/photo/8763101/
+start.webp    https://www.pexels.com/photo/7799582/
+angry.webp    https://www.pexels.com/photo/783941/
+talk.webp     https://www.pexels.com/photo/36764645/
+write.webp    https://www.pexels.com/photo/29559591/
+pred.webp     https://www.pexels.com/photo/8465503/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/9-sticker.svg
+
+10-сабақ «Жаңбыр қайдан келеді?» (img/oqy/10/)
+steam.webp    https://www.pexels.com/photo/27754740/
+drop.webp     https://www.pexels.com/photo/39624660/
+cloud.webp    https://www.pexels.com/photo/8726326/
+cycle.webp    өзіміз салған сурет (aitil), web/oqy-art/10-cycle.svg
+puddle.webp   https://www.pexels.com/photo/38882480/
+sun.webp      https://www.pexels.com/photo/38942968/
+clouds.webp   https://www.pexels.com/photo/31206089/
+rain.webp     https://www.pexels.com/photo/31809293/
+river.webp    https://www.pexels.com/photo/19819710/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/10-sticker.svg
