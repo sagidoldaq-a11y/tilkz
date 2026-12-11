@@ -84,7 +84,7 @@ sleep.webp    https://www.pexels.com/photo/13421896/
 spring.webp   https://www.pexels.com/photo/40340116/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/8-sticker.svg
 
-9-сабақ «Ұтылу – сабақ» (img/oqy/9/)
+9-сабақ «Жеңілу де – сабақ» (img/oqy/9/)
 club.webp     https://www.pexels.com/photo/8466176/
 coach.webp    https://www.pexels.com/photo/8465502/
 lose.webp     https://www.pexels.com/photo/16269474/
