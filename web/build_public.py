@@ -94,6 +94,10 @@ def hw_bank(hw):
             n += 1
             if "words" in it and isinstance(it.get("words"), list) and it["words"] and isinstance(it["words"][0], dict):
                 ans = ", ".join(w["w"] for w in it["words"])
+            elif "parts" in it:
+                ans = "".join(x if isinstance(x, str) else x["a"] for x in it["parts"]).replace("\n", " ")
+            elif "t" in it and "w" in it and isinstance(it["t"], list):
+                ans = ", ".join(it["w"][i] for i in it["t"])
             elif "steps" in it:
                 ans = " → ".join(x["a"] for x in it["steps"])
             elif "chips" in it:

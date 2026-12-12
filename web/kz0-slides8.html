@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="kk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 8. Новый год идёт! — презентация | Қазақша. Старт</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  /* Layout idea: 16:9 stage scaled to window; every rule slide = left: rule card, right: live examples; teacher drawer on the right */
+  --bg:#E9F2FA;--paper:#FFFFFF;--ink:#15304A;--muted:#5B7189;--blue:#1A86C7;--gold:#F0B12B;--mint:#23A47C;--coral:#E0603F;--line:#CFE0EE;
+  --back:#1A86C7;--front:#C2477A;
+  --display:"Rubik","Segoe UI",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#0F2236;font-family:var(--body);color:var(--ink);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+#viewport{position:fixed;inset:0 0 56px 0}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.slide{position:absolute;inset:0;padding:44px 60px 40px;display:none;flex-direction:column;gap:18px}
+.slide.active{display:flex}
+.slide .notes{display:none}
+.tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.tag .dot{width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.slide h2{font-size:42px;line-height:1.1}
+.sub{font-size:21px;color:var(--muted);margin:0}
+.row{display:flex;gap:22px}
+.grow{flex:1;min-width:0}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 22px}
+.frame{background:#FFF7E3;border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;font-size:21px;line-height:1.45}
+.frame b{color:var(--coral)}
+.btn{background:var(--paper);border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:8px 18px;font-weight:800;font-size:17px}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.solid{background:var(--blue);color:#fff}
+.hidden{display:none !important}
+.lvl{display:inline-block;border-radius:999px;padding:3px 12px;font-size:14px;font-weight:800;color:#fff;font-family:var(--display);letter-spacing:.03em}
+.l1{background:var(--mint)}.l2{background:var(--gold);color:var(--ink)}.l3{background:var(--coral)}
+.bk{color:var(--back);font-weight:800}.fr{color:var(--front);font-weight:800}
+.suf{background:#FFF0C2;border-radius:6px;padding:0 4px;font-weight:800;color:var(--coral)}
+.suf2{background:#DDF3EA;border-radius:6px;padding:0 4px;font-weight:800;color:var(--mint)}
+
+/* title */
+.title-wrap{flex:1;display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center}
+.title-wrap h1{font-size:80px;line-height:1;margin-top:12px}
+.title-wrap h1 span{color:var(--blue)}
+.plan{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.plan span{background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:17px}
+.photo{width:100%;border-radius:22px;border:3px solid var(--ink);display:block;object-fit:cover}
+
+/* warmup */
+.flipgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.flip{background:var(--blue);color:#fff;border:none;border-radius:16px;min-height:120px;padding:14px;font-family:var(--display);font-weight:600;font-size:24px;display:grid;place-items:center;text-align:center}
+.flip .a{display:none;font-size:20px;color:var(--mint);margin-top:6px}
+.flip.open{background:var(--paper);color:var(--ink);border:3px solid var(--blue)}
+.flip.open .a{display:block}
+
+/* words */
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.wcard{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.wcard .e{font-size:54px;line-height:1.1}
+.wcard .k{font-family:var(--display);font-size:26px;font-weight:700}
+.wcard .r{font-size:16px;color:var(--muted);min-height:22px;visibility:hidden}
+.wcard.show .r{visibility:visible}
+.wcard .lvl{font-size:12px;padding:2px 10px}
+
+/* phrases */
+.ph{display:flex;flex-direction:column;gap:12px}
+.ph button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 18px;text-align:left}
+.ph .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;flex:none}
+.ph .k{font-family:var(--display);font-size:29px;font-weight:600}
+.ph .r{margin-left:auto;font-size:19px;color:var(--muted);visibility:hidden}
+.ph button.show .r{visibility:visible}
+
+/* rule tables */
+.rt{border-collapse:separate;border-spacing:0;font-size:22px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.rt th,.rt td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.rt th{background:#F1F6FB;font-family:var(--display);font-size:18px;color:var(--muted);font-weight:600}
+.rt tr:last-child td{border-bottom:none}
+.rt td.c{font-weight:800}
+.rt .ex{font-size:19px;color:var(--muted)}
+.vowels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vbox{border-radius:18px;padding:16px 20px;color:#fff}
+.vbox.b{background:var(--back)}.vbox.f{background:var(--front)}
+.vbox h3{font-size:24px;margin-bottom:6px}
+.vbox .v{font-family:var(--display);font-size:40px;font-weight:700;letter-spacing:.12em}
+.vbox p{margin:6px 0 0;font-size:20px}
+.no{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.no .card{display:flex;flex-direction:column;gap:6px}
+.no .big{font-family:var(--display);font-size:32px;font-weight:700}
+.no .big s{color:var(--coral);text-decoration-thickness:3px}
+.no .ru{font-size:18px;color:var(--muted)}
+
+/* plural quiz */
+.pq{flex:1;display:flex;flex-direction:column;align-items:center;gap:20px;justify-content:center}
+.pq .w{font-family:var(--display);font-size:84px;font-weight:700}
+.pq .w .s{color:var(--coral)}
+.pq .ru{font-size:22px;color:var(--muted);margin-top:-12px}
+.sufs{display:grid;grid-template-columns:repeat(3,150px);gap:12px}
+.sufs button{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px;font-family:var(--display);font-size:30px;font-weight:700}
+.sufs button.right{border-color:var(--mint);background:#E4F6EF}
+.sufs button.wrong{border-color:var(--coral);background:#FDEBE5}
+.dots{display:flex;gap:8px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--line);display:block}
+.dots i.r{background:var(--mint)}.dots i.w{background:var(--coral)}.dots i.c{box-shadow:0 0 0 3px var(--ink)}
+.why{font-size:19px;color:var(--muted);min-height:28px;text-align:center}
+
+/* possessive table */
+.pt{border-collapse:separate;border-spacing:0;font-size:21px;width:100%;background:var(--paper);border-radius:16px;overflow:hidden;border:2px solid var(--line)}
+.pt th,.pt td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.pt th{background:#F1F6FB;font-family:var(--display);font-size:17px;color:var(--muted);font-weight:600}
+.pt td.p{font-weight:700;color:var(--muted)}
+.pt td.f{font-family:var(--display);font-size:23px;font-weight:600}
+.pt tr.sep td{border-top:3px solid var(--ink)}
+.pt tr.hl td{background:#FFF7E3}
+
+/* builder */
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:7px 14px;font-weight:800;font-size:19px}
+.pick button.on{border-color:var(--blue);background:#DDEFFB}
+.plab{font-weight:800;font-size:16px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.out{font-family:var(--display);font-size:52px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:20px 28px;line-height:1.2}
+.out .pr{color:#A9C4DC;font-size:34px}
+.out .r{color:#fff}.out .pl{color:var(--gold)}.out .po{color:#7FE0BE}
+.out small{display:block;font-family:var(--body);font-size:21px;color:#A9C4DC;font-weight:600;margin-top:8px}
+
+/* formula */
+.formula{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:40px;font-weight:700;flex-wrap:wrap}
+.formula span.b{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:8px 18px}
+.formula span.pl{border-color:var(--gold);background:#FFF3D4}
+.formula span.po{border-color:var(--mint);background:#E4F6EF}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .card{font-size:30px;font-family:var(--display);font-weight:600}
+.ok{color:var(--mint)}.bad{color:var(--coral)}
+
+/* speaking */
+.q ol{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px;font-size:22px;font-weight:700}
+
+/* reflection */
+.faces{display:flex;gap:16px}
+.face{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:17px;width:170px;text-align:center}
+.face .e{font-size:50px}
+.face.on{border-color:var(--gold);background:#FFF3D4}
+.hw{background:var(--ink);color:#fff;border-radius:20px;padding:22px 26px;font-size:21px;line-height:1.5}
+.hw h3{font-size:27px;color:var(--gold);margin-bottom:8px}
+.hw ol{margin:0;padding-left:24px}
+.hw b{color:#FFE08A}
+
+/* bar + drawer */
+#bar{position:fixed;left:0;right:0;bottom:0;height:56px;background:#0F2236;color:#DCE8F3;display:flex;align-items:center;gap:12px;padding:0 16px;font-size:15px}
+#bar button,#bar a{background:#1E3A57;border:1px solid #2E5378;color:#fff;border-radius:10px;padding:7px 14px;font-weight:700;text-decoration:none}
+#bar button:hover{background:#2A4E73}
+#bar .sp{flex:1}
+#prog{position:absolute;left:0;top:0;height:3px;background:var(--gold);transition:width .3s}
+#stitle{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#clock{font-variant-numeric:tabular-nums;font-weight:800;color:#fff}
+#clock.late{color:#FFB199}
+.kbd{opacity:.6;font-size:13px}
+#drawer{position:fixed;top:0;right:0;bottom:56px;width:min(440px,92vw);background:#F7FAFD;color:var(--ink);box-shadow:-10px 0 40px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;z-index:20}
+#drawer.open{transform:none}
+#drawer header{padding:14px 20px;border-bottom:2px solid var(--line);font-family:var(--display);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+#drawer header button{background:none;border:none;font-size:22px;color:var(--muted)}
+.dbody{flex:1;overflow:auto;padding:16px 20px 30px;font-size:15.5px;line-height:1.5}
+.dbody h4{font-family:var(--display);font-size:17px;margin:16px 0 6px}
+.dbody h4:first-child{margin-top:0}
+.dbody ul{padding-left:20px;margin:6px 0}
+.dbody .say{background:#FFF7E3;border-left:4px solid var(--gold);padding:8px 12px;border-radius:6px;margin:8px 0}
+.dbody .watch{background:#EAF4FB;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+.jk{background:#DCEBFF;border-radius:6px;padding:0 4px;font-weight:800;color:#1A5FB4}
+.jkt{color:#1A5FB4}
+.goal{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+.goal .gl{margin:0;font-weight:800;color:var(--muted);font-size:18px;text-transform:uppercase;letter-spacing:.05em}
+.goal .gs{margin:0;font-family:var(--display);font-size:36px;font-weight:600;line-height:1.25}
+.goal .gr{margin:0;font-size:19px;color:var(--muted)}
+.pt.jt td.f{font-size:24px}
+.chain{display:flex;flex-direction:column;gap:18px}
+.formula .fx{font-family:var(--body);font-size:22px;font-weight:700;color:var(--muted);margin-left:8px}
+.formula span.jkb{border-color:#1A5FB4;background:#DCEBFF}
+.legend{display:flex;gap:22px;align-items:center;font-weight:700;font-size:17px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:6px;vertical-align:-3px;border:2px solid}
+.legend i.pl{background:#FFF3D4;border-color:var(--gold)}.legend i.po{background:#E4F6EF;border-color:var(--mint)}.legend i.jkb{background:#DCEBFF;border-color:#1A5FB4}
+.quote{background:var(--ink);color:#fff;border-radius:20px;padding:24px 30px}
+.quote p{margin:0;font-family:var(--display);font-size:40px;font-weight:600;line-height:1.2}
+.quote .jk{background:#2D6FC4;color:#fff}
+.quote span{display:block;margin-top:8px;color:var(--gold);font-weight:800;font-size:19px}
+.prov{display:flex;flex-direction:column;gap:10px}
+.prov button{display:flex;align-items:center;gap:16px;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 18px;text-align:left}
+.prov .k{font-family:var(--display);font-size:24px;font-weight:600}
+.prov .r{margin-left:auto;font-size:18px;color:var(--muted);visibility:hidden;text-align:right}
+.prov button.show .r{visibility:visible}
+.sufs.six{grid-template-columns:repeat(3,170px)}
+.out .jkc{color:#8EC5FF}
+.basket{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bcard{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;min-height:96px}
+.bcard .e{grid-row:1/3;font-size:44px;line-height:1}
+.bcard .k{font-family:var(--display);font-size:24px;font-weight:700;visibility:hidden}
+.bcard .t{font-size:18px;color:var(--muted);font-weight:700}
+.bcard .a{display:none;font-family:var(--display);font-size:22px;font-weight:600;color:var(--mint)}
+.bcard.s1 .k{visibility:visible}
+.bcard.s2 .t{display:none}.bcard.s2 .a{display:block}
+.bcard.s2{border-color:var(--mint);background:#F2FBF7}
+.train{display:flex;gap:10px;align-items:stretch}
+.wagon{flex:1;border-radius:18px;border:3px solid var(--ink);background:var(--paper);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-height:120px;position:relative}
+.wagon:not(:last-child)::after{content:"";position:absolute;right:-13px;top:50%;width:16px;height:6px;background:var(--ink)}
+.wagon .wl{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.wagon .wv{font-family:var(--display);font-size:40px;font-weight:700;min-height:48px}
+.wagon.w0{background:#EAF2FA}.wagon.w1{border-color:var(--gold);background:#FFF3D4}.wagon.w2{border-color:var(--mint);background:#E4F6EF}.wagon.w3{border-color:#1A5FB4;background:#DCEBFF}
+.wagon.off{opacity:.35}
+.wagon.empty .wv{color:var(--muted);font-size:24px}
+.tout{font-family:var(--display);font-size:50px;font-weight:600;background:var(--ink);color:#fff;border-radius:18px;padding:16px 26px;min-height:92px}
+.tout .pl{color:var(--gold)}.tout .po{color:#7FE0BE}.tout .jkc{color:#8EC5FF}
+.tru{font-size:22px;color:var(--muted);font-weight:700}
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ecard{background:var(--paper);border:2px solid var(--coral);border-radius:16px;padding:12px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.ecard .w{font-family:var(--display);font-size:25px;font-weight:600;color:var(--coral)}
+.ecard .c,.ecard .x{display:none}
+.ecard.open{border-color:var(--mint)}
+.ecard.open .w{text-decoration:line-through;font-size:19px;color:var(--muted)}
+.ecard.open .c{display:block;font-family:var(--display);font-size:25px;font-weight:600;color:var(--mint)}
+.ecard.open .x{display:block;font-size:16px;color:var(--muted);font-weight:700}
+.mt{font-size:24px;line-height:1.65}
+.mt i{font-style:normal}
+.mt.on i.l{background:#FFF0C2;color:#B07A00;border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.p{background:#DDF3EA;color:var(--mint);border-radius:5px;padding:0 3px;font-weight:800}
+.mt.on i.j{background:#DCEBFF;color:#1A5FB4;border-radius:5px;padding:0 3px;font-weight:800}
+.legend.col{flex-direction:column;align-items:flex-start;gap:8px}
+.quote .qs{background:#5A4A12;color:#FFE08A}
+.topic{display:flex;align-items:center;gap:14px;background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:12px 16px;font-family:var(--display);font-size:23px;font-weight:600;text-align:left}
+.topic .e{font-size:34px}
+.topic.on{border-color:var(--blue);background:#DDEFFB}
+.timer{display:flex;align-items:center;gap:14px;margin-top:6px}
+.timer span{font-family:var(--display);font-size:44px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer span.done{color:var(--coral)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check button{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;text-align:left;font-weight:700;font-size:16px}
+.check button.on{border-color:var(--mint);background:#E4F6EF}
+.check .b{font-size:22px}
+.chair{font-size:150px;line-height:1;width:300px;text-align:center}
+.star{display:flex;gap:14px;align-items:center;background:var(--paper);border:2px solid var(--gold);border-radius:16px;padding:14px 18px;font-size:24px;font-weight:700}
+.star span{font-size:30px}
+.star.wish{border-color:var(--blue)}
+.kos{background:#FBE3EE;border-radius:6px;padding:0 4px;font-weight:800;color:#B0346A}
+.formula span.kosb{border-color:#C2477A;background:#FBE3EE}
+.formula span.auxb{border-color:#7A4FC2;background:#EEE6FB}
+.slot{display:flex;align-items:center;justify-content:center;gap:30px;margin-top:10px}
+.reel{min-width:520px;min-height:130px;background:var(--ink);color:#fff;border-radius:24px;border:6px solid var(--gold);font-family:var(--display);font-size:46px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:10px 26px;text-align:center;box-shadow:inset 0 -10px 0 rgba(255,255,255,.08)}
+.reel.spin{animation:rl .09s linear infinite}
+@keyframes rl{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.reel.sm{min-width:0;flex:1;font-size:44px;min-height:120px}
+.reels{display:flex;gap:16px;margin-top:6px}
+.reels .reel:nth-child(2){border-color:#C2477A}.reels .reel:nth-child(3){border-color:#7A4FC2}
+.btn.big{font-size:24px;padding:14px 34px}
+.ransw{font-family:var(--display);font-size:40px;font-weight:700;color:var(--mint);min-width:420px}
+.poses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pose{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pose .e{font-size:60px;line-height:1.1}
+.pose b{font-family:var(--display);font-size:34px}
+.pose>span:not(.e){font-size:17px;color:var(--muted);font-weight:700}
+.pose i{font-style:normal;font-family:var(--display);font-size:22px;font-weight:600;visibility:hidden}
+.pose i u{text-decoration:none;color:#1A5FB4;background:#DCEBFF;border-radius:5px;padding:0 3px}
+.pose.on{border-color:var(--blue);background:#EAF4FC}.pose.on i{visibility:visible}
+.ct td{font-family:var(--display);font-size:21px;font-weight:600;text-align:center}.ct th{text-align:center}
+.chips2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}
+.chips2 button{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 18px;font-family:var(--display);font-size:22px;font-weight:600}
+.chips2 button.sel{background:var(--gold);border-color:var(--gold)}
+.buckets{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;flex:1}
+.bucket{background:var(--paper);border:3px dashed var(--line);border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:background .2s}
+.bucket .e{font-size:44px}.bucket b{font-family:var(--display);font-size:28px}
+.bucket .in{display:flex;flex-direction:column;gap:6px;width:100%}
+.bucket .in span{background:#E4F6EF;border-radius:10px;padding:4px 8px;font-weight:700;font-size:17px;text-align:center}
+.bucket.bad{background:#FDE7E1;border-color:var(--coral)}.bucket.good{background:#E4F6EF;border-color:var(--mint)}
+.house{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:10px;flex:1;background:#C9DCEB;border-radius:22px;padding:10px;position:relative}
+.room{background:#FFFDF6;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;padding-top:20px}
+.room.yard{background:#DDF3D8}
+.rn{position:absolute;top:6px;left:12px;font-weight:800;font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.who{background:#fff;border:3px solid var(--line);border-radius:16px;padding:4px 12px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:120px}
+.who .we{font-size:40px}.who b{font-family:var(--display);font-size:20px}.who i{font-style:normal;font-size:13px;color:var(--muted);font-weight:700}
+.who:hover,.who.on{border-color:var(--gold);background:#FFF3D4}
+.mimecard{width:420px;height:300px;border-radius:26px;background:var(--ink);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:6px solid var(--gold);text-align:center;padding:20px}
+.mimecard .e{font-size:110px;line-height:1}
+.mimecard b{font-family:var(--display);font-size:34px}
+.mimecard.flip{animation:fl .4s}
+@keyframes fl{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.mt2{font-family:var(--display);font-size:56px;font-weight:700;font-variant-numeric:tabular-nums;min-width:90px}
+.mt2.done{color:var(--coral)}
+.phone{width:440px;height:520px;background:#EDE7DE;border:10px solid var(--ink);border-radius:36px;padding:16px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;justify-content:flex-end}
+.phone .ph{background:var(--ink);color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;font-size:15px;align-self:stretch;text-align:center;margin-bottom:auto}
+.msg{max-width:80%;border-radius:16px;padding:8px 14px;font-size:21px;font-weight:600;line-height:1.3;animation:pop .25s}
+.msg.in{background:#fff;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#D6F5C8;align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.neg{background:#FDE2DC;border-radius:6px;padding:0 4px;font-weight:800;color:#C0392B}
+.formula span.negb{border-color:#E0603F;background:#FDE2DC}
+.wgrid.g4{grid-template-columns:repeat(4,1fr)}
+.wcard .r b{color:#B0346A}
+.parts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.part{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display)}
+.part b{font-size:30px}.part>span{font-size:22px;color:var(--muted)}
+.part i{font-style:normal;font-size:32px;font-weight:700;visibility:hidden}
+.part i u{text-decoration:none;color:#C0392B;background:#FDE2DC;border-radius:6px;padding:0 3px}
+.part small{font-family:var(--body);font-size:15px;font-weight:800;color:var(--coral);visibility:hidden}
+.part.on{border-color:var(--coral);background:#FFF5F2}.part.on i,.part.on small{visibility:visible}
+.rt.yn td{font-family:var(--display);font-size:21px;font-weight:600;padding:6px 14px}.rt.yn th{padding:6px 14px}
+.rt.yn td:first-child{font-family:var(--body);font-weight:800;color:var(--muted)}
+.flash{width:440px;height:330px;border-radius:26px;background:var(--ink);border:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.flash .e{font-size:150px;line-height:1}.flash b{font-family:var(--display);font-size:30px}
+.flash.gone .e{animation:fade .4s forwards}
+@keyframes fade{to{opacity:0;transform:scale(.6)}}
+.detector{width:330px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.dial{width:300px;height:150px;border-radius:150px 150px 0 0;background:conic-gradient(from 270deg at 50% 100%,#23A47C 0 60deg,#F0B12B 60deg 120deg,#E0603F 120deg 180deg,transparent 180deg);position:relative;border:6px solid var(--ink);border-bottom:none}
+.dial i{position:absolute;left:50%;bottom:0;width:6px;height:130px;background:var(--ink);border-radius:3px;transform-origin:bottom center;transform:translateX(-50%) rotate(-70deg);transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.lamp{font-family:var(--display);font-size:30px;font-weight:800;padding:8px 26px;border-radius:999px;background:#D9DEE5;color:#9AA6B8}
+.lamp.on{background:var(--coral);color:#fff;animation:blink .5s 3}
+@keyframes blink{50%{opacity:.3}}
+.accuse{font-family:var(--display);font-size:36px;font-weight:700;background:#FFF1EC;border:3px solid var(--coral);border-radius:18px;padding:14px 20px}
+.truth{font-size:22px;font-weight:700;color:var(--muted);min-height:34px}
+.truth span{font-size:44px;vertical-align:middle;margin-left:8px}
+.suspects{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:1}
+.sus{background:var(--paper);border:3px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;overflow:hidden}
+.sus>.e{font-size:56px;line-height:1}.sus>b{font-family:var(--display);font-size:24px}
+.sus q{font-size:17px;font-weight:700;background:#EAF4FC;border-radius:12px;padding:8px 10px;text-align:center;quotes:"«" "»"}
+.sus .cam{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;margin-top:auto}
+.sus .cv{display:none;flex-direction:column;align-items:center;gap:4px;font-family:var(--display);font-size:18px;font-weight:600;text-align:center;background:#16304A;color:#fff;border-radius:12px;padding:8px;width:100%}
+.sus .cv span{font-size:44px}
+.sus.on .cv{display:flex}.sus.on .cam{display:none}.sus.on{border-color:var(--blue)}
+.sus .stamp{display:none;position:absolute;top:40px;left:50%;transform:translateX(-50%) rotate(-14deg);border:4px solid var(--coral);color:var(--coral);font-family:var(--display);font-weight:800;font-size:28px;padding:2px 12px;border-radius:10px;background:rgba(255,255,255,.85)}
+.sus.cat.on .stamp{display:block;animation:stampin .4s}
+.sus.cat.on{border-color:var(--coral);background:#FFF5F2}
+@keyframes stampin{0%{transform:translateX(-50%) rotate(-14deg) scale(2.5);opacity:0}100%{transform:translateX(-50%) rotate(-14deg) scale(1);opacity:1}}
+.prov{background:var(--ink);color:#fff;border-radius:24px;padding:30px 40px;font-family:var(--display);font-size:56px;text-align:center;position:relative;display:flex;flex-direction:column;align-items:center}
+.prov .pq{display:none}.prov small{font-family:var(--body);font-size:20px;color:#9FB3C8;margin-top:8px}
+.prov .neg{background:#7A2A1E;color:#FFD3C8}
+.coin{width:240px;height:240px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE9A8,#F0B12B 55%,#B07A00);border:8px solid #9C6B00;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:120px;font-weight:800;color:#5A3A00;box-shadow:0 10px 0 #7A5300}
+.coin.flip{animation:cflip .9s ease-out}
+@keyframes cflip{0%{transform:rotateX(0) translateY(0)}40%{transform:rotateX(900deg) translateY(-90px)}100%{transform:rotateX(1800deg) translateY(0)}}
+.coin.yes span{color:#0F6B4A}.coin.no span{color:#A52A1A}
+.ccard{font-family:var(--display);font-size:40px;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:14px 22px}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+.scene{background:#FFFDF6;border:3px solid var(--line);border-radius:20px;padding:34px 12px 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative;align-items:center}
+.scene.s2{background:#F3F8FF}
+.scene .sl{position:absolute;top:6px;left:14px;font-family:var(--display);font-weight:800;font-size:20px;color:var(--muted)}
+.pp{background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pp span{font-size:34px;line-height:1.1}.pp b{font-size:15px}
+button.pp:hover,button.pp.on{border-color:var(--gold);background:#FFF3D4}
+.out .kos2{color:#C9B2F2}.out .ngc{color:#FF9C88}
+.sus .stamp{top:auto;bottom:70px}
+.scene{grid-template-columns:repeat(3,1fr);align-content:center;gap:12px}
+.pp{padding:10px 4px}.pp span{font-size:50px}.pp b{font-size:19px}
+.cs{background:#D5F2F5;color:#0B7285;border-radius:6px;padding:0 3px;font-weight:800}
+.out .cs{background:#0B7285;color:#E3FAFC}
+.prov2{background:var(--ink);color:#fff;border-radius:24px;padding:30px 40px;font-family:var(--display);font-size:60px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.prov2 small{font-family:var(--body);font-size:20px;color:#9FB3C8;margin-top:8px}
+.prov2 .cs{background:#0B7285;color:#E3FAFC}
+.wheelbox{position:relative;width:340px;height:340px}
+.wptr{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;color:var(--ink);z-index:2}
+.wheel{width:340px;height:340px;border-radius:50%;border:8px solid var(--ink);position:relative;transition:transform 3s cubic-bezier(.2,.8,.2,1)}
+.wheel span{position:absolute;left:50%;top:50%;margin:-14px 0 0 -60px;width:120px;text-align:center;font-weight:800;font-size:18px;transform-origin:center}
+.wtopic{font-family:var(--display);font-size:40px;font-weight:700}
+.wemo{font-size:60px;min-height:72px;letter-spacing:.1em}
+.dtable{flex:1;position:relative;background:radial-gradient(circle at 50% 50%,#C0392B 0 44%,#E8C07A 44% 47%,#7A4B2A 47% 100%);border-radius:50%;max-width:560px;aspect-ratio:1;align-self:center;height:100%}
+.dit{position:absolute;transform:translate(-50%,-50%);background:#FFF8EA;border:3px solid #E8C07A;border-radius:50%;width:84px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dit span{font-size:40px;line-height:1}.dit b{font-size:13px;font-weight:800;visibility:hidden;position:absolute;bottom:-20px;background:#fff;border-radius:999px;padding:0 8px;white-space:nowrap}
+.dit.seen b{visibility:visible}.dit.on{border-color:var(--gold);transform:translate(-50%,-50%) scale(1.12)}
+.ttask{font-family:var(--display);font-size:30px;font-weight:700;background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px}
+.tow{display:flex;gap:4px;min-height:84px;align-items:center;justify-content:center;border:3px dashed var(--line);border-radius:18px;padding:10px;flex-wrap:wrap}
+.tow.ok{border-color:var(--mint);background:#E4F6EF}.tow.bad{border-color:var(--coral);background:#FDE7E1}
+.tpool{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.blk{border:0;border-radius:12px;padding:10px 16px;font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink)}
+.blk:disabled{opacity:.3}
+.bk-r{background:#E3E8EE}.bk-pl{background:#FFE6A3}.bk-po{background:#C9EFD9}.bk-cs{background:#CDEFF4}.bk-jk{background:#D6E4FF}
+.order{width:300px;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:12px}
+.order i{font-style:normal;font-size:22px;color:var(--muted)}.ostep{display:flex;flex-direction:column;align-items:center}
+.ostep .blk{font-size:22px;padding:6px 14px}.ostep small{font-size:14px;color:var(--muted);font-weight:700}.ostep b{font-size:14px;margin:4px 0;color:var(--muted)}
+.jboard{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.jcol{display:flex;flex-direction:column;gap:8px}
+.jh{background:var(--ink);color:#fff;border-radius:12px;padding:8px 4px;text-align:center;font-weight:800;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:center}
+.jcell{flex:1;border:0;border-radius:14px;background:#1E5AA8;color:#FFD66B;font-family:var(--display);font-size:32px;font-weight:700}
+.jcell.on{background:var(--gold);color:var(--ink)}.jcell.used{background:#E3E8EE;color:var(--ink);font-size:30px}.jcell.used.jcat{background:#FDE7E1}.jcell.used.jme{background:#E4F6EF}
+.jscore{display:flex;gap:10px}.jscore div{flex:1;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:6px;text-align:center}
+.jscore span{display:block;font-weight:800;font-size:15px}.jscore b{font-family:var(--display);font-size:36px}
+.jq{font-family:var(--display);font-size:26px;font-weight:700;background:#FFF7E0;border:2px solid var(--gold);border-radius:16px;padding:12px;min-height:90px}
+.jq small{display:block;font-family:var(--body);font-size:14px;color:var(--muted)}
+.acard{font-family:var(--display);font-size:40px;font-weight:700;background:var(--paper);border:3px solid var(--ink);border-radius:24px 24px 24px 6px;padding:22px;min-height:150px}
+.acard .ae{font-size:50px;display:block}.acard mark{background:var(--gold);border-radius:8px;padding:0 6px}
+.qlist{width:330px;display:flex;flex-direction:column;gap:8px}
+.ql{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;font-size:19px}
+.ql.on{background:var(--gold);border-color:var(--gold);transform:scale(1.04)}
+.bingo{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bc{border:3px solid var(--line);background:var(--paper);border-radius:14px;font-family:var(--display);font-size:22px;font-weight:700}
+.bc.hit{background:#CDEFF4;border-color:#0B7285}.bc.win{background:var(--gold);border-color:var(--gold)}.bc.nope{background:#FDE7E1;border-color:var(--coral)}
+.bcall{font-family:var(--display);font-size:28px;font-weight:700;background:var(--ink);color:#fff;border-radius:16px;padding:16px;min-height:110px;display:flex;align-items:center}
+.invite{flex:1;background:#FFFDF6;border:3px solid #E8C07A;border-radius:22px;padding:18px 26px;font-family:var(--display);font-size:26px;font-weight:600;line-height:1.35;position:relative}
+.invite .ih{font-size:16px;font-weight:800;letter-spacing:.2em;color:#B07A00;margin-bottom:4px}.invite p{margin:4px 0}
+.gapx{border-bottom:3px dashed #B07A00;color:#7A5300;padding:0 4px}
+span.pl{background:#FFE6A3;color:#8A5A00;border-radius:6px;padding:0 3px;font-weight:800;border:0}
+span.po{background:#C9EFD9;color:#0F6B4A;border-radius:6px;padding:0 3px;font-weight:800;border:0}
+span.jk{background:#DCEBFF;color:#1A5FB4;border-radius:6px;padding:0 3px;font-weight:800}
+span.nq{background:#FBE3EE;color:#B0346A;border-radius:6px;padding:0 3px;font-weight:800}
+.snowbox{width:330px;height:470px;position:relative;background:linear-gradient(#DDEBFA,#F4F9FF);border-radius:24px;border:3px solid #C7DBF2;overflow:hidden}
+.snowbox .flakes{position:absolute;top:10px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:40px;opacity:.6}
+.sp{position:absolute;left:50%;transform:translateX(-50%) scale(.2);opacity:0;transition:.45s cubic-bezier(.3,1.6,.5,1)}
+.sp.on{opacity:1;transform:translateX(-50%) scale(1)}
+.sp.base{bottom:20px;width:190px;height:190px;border-radius:50%;background:#fff;box-shadow:inset -12px -10px 0 #E2ECF7}
+.sp.mid{bottom:180px;width:140px;height:140px;border-radius:50%;background:#fff;box-shadow:inset -10px -8px 0 #E2ECF7}
+.sp.head{bottom:300px;width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:inset -8px -6px 0 #E2ECF7;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2}
+.sp.head i{font-style:normal;font-size:30px}.sp.head b{font-size:28px;margin-top:-6px}
+.sp.scarf{bottom:282px;font-size:58px;z-index:3}
+.sp.hat{bottom:388px;font-size:62px;z-index:3}
+.snowbox.done{animation:wig .6s 2}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.sq{font-family:var(--display);font-size:38px;font-weight:700;background:var(--ink);color:#fff;border-radius:18px;padding:16px 20px;min-height:96px;display:flex;align-items:center}
+.tree{flex:1;position:relative;max-width:560px;align-self:center;height:100%}
+.tree::before{content:"";position:absolute;left:50%;top:8%;transform:translateX(-50%);width:0;height:0;border-left:230px solid transparent;border-right:230px solid transparent;border-bottom:500px solid #2F8F5B;border-radius:6px}
+.tree .trunk{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:70px;height:60px;background:#8B5A2B;border-radius:6px}
+.tree .star{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:52px}
+.bb{position:absolute;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;border:4px solid #F0B12B;background:#FFF8EA;font-size:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.bb b{position:absolute;bottom:-22px;font-size:14px;font-weight:800;background:#fff;border-radius:999px;padding:0 8px;white-space:nowrap;visibility:hidden}
+.bb.seen b{visibility:visible}.bb.on{border-color:#E0603F;transform:translate(-50%,-50%) scale(1.15)}
+.scene8{font-size:64px;line-height:1.35;text-align:center;background:#F4F9FF;border:3px solid #C7DBF2;border-radius:24px;padding:20px 30px}
+.ptitle{font-family:var(--display);font-size:40px;font-weight:700}
+.guess{display:flex;flex-direction:column;gap:10px}
+.guess button{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 16px;font-size:22px;font-weight:700}
+.guess button.on{border-color:var(--gold);background:#FFF3D4}
+.rtxt{flex:1;background:#FFFDF6;border:3px solid #E8C07A;border-radius:22px;padding:14px 22px;font-size:23px;line-height:1.55;overflow:auto}
+.rtxt p{margin:0 0 6px}
+.tw{border:0;background:none;font:inherit;padding:0 2px;border-radius:6px;color:var(--ink);cursor:pointer}
+.tw:hover,.tw.on{background:#FFF3D4}
+.sent.cur{background:#DCEBFF;border-radius:8px;box-shadow:0 0 0 3px #DCEBFF}
+.gloss8{font-size:22px;background:var(--ink);color:#fff;border-radius:16px;padding:14px;min-height:96px}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;flex:1}
+.gift{border:3px solid var(--line);border-radius:18px;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px}
+.gift span{font-size:52px;line-height:1}.gift b{font-family:var(--display);font-size:24px}
+.gift.open{background:#FFF3D4;border-color:var(--gold);animation:pop .35s}
+.gift i{font-style:normal;font-weight:700;font-size:18px;text-align:center}
+.hunt8{font-size:22px}
+.cats{display:flex;flex-direction:column;gap:8px}
+.cats button{display:flex;justify-content:space-between;align-items:center;border:3px solid transparent;border-radius:14px;padding:10px 14px;font-weight:800;font-size:19px}
+.cats button.on{border-color:var(--ink)}
+.c-pl{background:#FFE6A3}.c-po{background:#C9EFD9}.c-cs{background:#CDEFF4}.c-jk{background:#D6E4FF}.c-nq{background:#FBE3EE}
+.tw.f-pl{box-shadow:inset 0 -10px 0 #FFD66B}.tw.f-po{box-shadow:inset 0 -10px 0 #8FDDB5}.tw.f-cs{box-shadow:inset 0 -10px 0 #96DCE6}.tw.f-jk{box-shadow:inset 0 -10px 0 #A9C4FF}.tw.f-nq{box-shadow:inset 0 -10px 0 #F4B3CF}
+.tw.f-pl.f-cs,.tw.f-po.f-cs{box-shadow:inset 0 -10px 0 #96DCE6,inset 0 -18px 0 #8FDDB5}
+.tw.miss{background:#FDE7E1;text-decoration:line-through}
+.wand{display:flex;align-items:center;gap:20px;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:20px}
+.wbadge{min-width:110px;height:110px;border-radius:50%;background:#7A4FC2;color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:30px;font-weight:800;padding:0 10px}
+.wsent{font-family:var(--display);font-size:38px;font-weight:700}
+.wand.zap .wbadge{animation:zap .5s}
+@keyframes zap{0%{transform:rotate(-30deg) scale(.5)}60%{transform:rotate(10deg) scale(1.2)}100%{transform:none}}
+
+#drawer,#clock,#clockBtn,#bar .kbd{display:none!important}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<!-- 1 -->
+<section class="slide" data-time="2" data-title="Сәлемдесу">
+  <div class="title-wrap">
+    <div>
+      <div class="tag"><span class="dot"></span>Қазақша. Старт · 8-сабақ · Оқылым және қайталау</div>
+      <h1>Жаңа жыл келе <span>жатыр!</span></h1>
+      <p class="sub" style="margin-top:14px">Новый год идёт! · Читаем текст и повторяем всю грамматику</p>
+      <div class="plan"><span>Қардан адам</span><span>Шырша</span><span>Мәтін</span><span>Сыйлықтар</span><span>Жалғау аңшысы</span><span>Аяз атаға хат</span></div>
+    </div>
+    <div class="goal">
+      <p class="gl">Сабақтың соңында айта аламын:</p>
+      <p class="gs">Біз шырша<span class="cs">ға</span> ойыншық<span class="pl">тар</span> іліп жатыр<span class="jk">мыз</span>.</p>
+      <p class="gs">Менің тілег<span class="po">ім</span> — жаңа шана.</p>
+      <p class="gr">Мы вешаем игрушки на ёлку. Моё желание — новые санки.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Жаңа өмірлік тақырып — <b>Жаңа жыл</b>. Оқылым мәтіні «Жаңа жыл келе жатыр!» (≈ 90 сөз) барлық өткен грамматиканы қамтиды: көптік, тәуелдік, жіктік, нақ осы шақ (болымды және болымсыз), септіктер.</p>
+    <div class="say">«Жаңа жылға аз қалды! Бүгін Ерлан деген баланың үйіне барамыз — ол бізге өз отбасы туралы айтып береді.»</div>
+    <p>Түстер: <span class="pl">көптік</span> · <span class="po">тәуелдік</span> · <span class="cs">септік</span> · <span class="jk">жіктік</span> · <span class="nq">нақ осы шақ</span>.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-time="5" data-title="Қардан адам: қайталау">
+  <div class="tag"><span class="dot"></span>Қайталау · 1–7-сабақтар</div>
+  <h2>Қардан адам жасайық! ⛄ Әр дұрыс жауап — бір бөлік</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="snowbox" id="snow">
+      <div class="sp hat">🎩</div><div class="sp head"><i>👀</i><b>🥕</b></div><div class="sp scarf">🧣</div><div class="sp mid"></div><div class="sp base"></div>
+      <div class="flakes">❄️ ❄️ ❄️</div>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="sq" id="sQ">«Сұрақ» батырмасын бас!</div>
+      <div class="row"><button class="btn solid big" id="sNext">Сұрақ</button><button class="btn" id="sAns">Жауабы</button><button class="btn" id="sOk">✓ Дұрыс — бөлік қос!</button></div>
+      <div class="out" id="sOut" style="font-size:30px;min-height:84px"></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Жылдам қайталау: көптік, тәуелдік, жіктік, нақ осы шақ (✓ / ✗), септік. Әр дұрыс жауапқа қардан адамның бір бөлігі қосылады: астыңғы шар → ортаңғы → бас → шарф → қалпақ.</p>
+    <ul><li>Алты сұрақ — алты бөлік. Қате болса, «Жауабы» батырмасы, сосын келесі сұрақ.</li>
+    <li>Соңында: «Қардан адам не істеп тұр?» — «Ол бізге қарап тұр!» (еркін жауап).</li></ul>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-time="4" data-title="Шырша: жаңа сөздер">
+  <div class="tag"><span class="dot"></span>Жаңа сөздер · Жаңа жыл</div>
+  <h2>Шыршадағы ойыншықтарды бас! 🎄</h2>
+  <div class="row grow">
+    <div class="tree" id="tree">
+      <div class="trunk"></div><div class="star">⭐</div>
+      <button class="bb" style="left:50%;top:22%" data-k="шырша" data-r="ёлка">🎄</button>
+      <button class="bb" style="left:40%;top:36%" data-k="қыс" data-r="зима">❄️</button>
+      <button class="bb" style="left:60%;top:36%" data-k="қар" data-r="снег">🌨️</button>
+      <button class="bb" style="left:32%;top:52%" data-k="сыйлық" data-r="подарок">🎁</button>
+      <button class="bb" style="left:50%;top:50%" data-k="Аяз ата" data-r="Дед Мороз">🎅</button>
+      <button class="bb" style="left:68%;top:52%" data-k="ойыншық" data-r="игрушка">🧸</button>
+      <button class="bb" style="left:26%;top:69%" data-k="шам" data-r="лампочка, огонёк">💡</button>
+      <button class="bb" style="left:42%;top:68%" data-k="мереке" data-r="праздник">🎉</button>
+      <button class="bb" style="left:58%;top:68%" data-k="тілек" data-r="желание">🌠</button>
+      <button class="bb" style="left:74%;top:69%" data-k="шана" data-r="санки">🛷</button>
+    </div>
+    <div style="width:380px;display:flex;flex-direction:column;gap:12px">
+      <div class="out" id="tOut" style="font-size:36px;min-height:110px">Ойыншықты бас!</div>
+      <div class="frame" style="font-size:19px">Мәтіндегі көмекші сөздер:<br><b>дала</b> — улица (на улице) · <b>жау</b> — идти (о снеге) · <b>ілу</b> — вешать · <b>жану</b> — гореть · <b>жасау</b> — делать · <b>қардан адам</b> — снеговик · <b>пойыз</b> — поезд · <b>қандай?</b> — какой?</div>
+      <button class="btn" id="tAll">Барлығын көрсету</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>10 жаңа сөз: қыс, қар, шырша, сыйлық, Аяз ата, ойыншық, шам, мереке, тілек, шана. Оң жақта — мәтінді түсінуге керек көмекші сөздер (жаттатпаймыз).</p>
+    <ul><li>Әр сөзбен жылдам сұрақ: «Сенің тілегің қандай?», «Шыршада не бар?» — «Шыршада ойыншықтар бар.»</li>
+    <li>Ескерту: тілек + ім → тіле<b>г</b>ім (к → г), сыйлық + ым → сыйлы<b>ғ</b>ым (қ → ғ).</li></ul>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-time="2" data-title="Оқымас бұрын">
+  <div class="tag"><span class="dot"></span>Оқылым · оқымас бұрын</div>
+  <h2>Мәтін не туралы? Болжап көр! 🔮</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="scene8">🏠🎄<br>👩‍🍳🥯 👴👵🍵<br>👦✉️🎅 👧⛄<br>🚆➡️🏠</div>
+    <div class="grow" style="display:flex;flex-direction:column;gap:12px">
+      <div class="ptitle">«Жаңа жыл келе жатыр!»</div>
+      <div class="guess" id="guess">
+        <button>Мәтінде кімдер бар?</button>
+        <button>Олар қайда?</button>
+        <button>Кім не істеп жатыр?</button>
+        <button>Кім келе жатыр? Қайдан?</button>
+      </div>
+      <div class="frame" style="font-size:19px">Суретке қарап, болжамыңды айт: <b>Менің ойымша, …</b></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Оқымас бұрын — болжау. Оқушы суретке қарап, сұрақтарға қысқа жауап береді. Сұрақты басқанда белгіленеді (кейін мәтіннен тексереміз).</p>
+    <ul><li>«Менің ойымша» — «по-моему». Тек тіркес ретінде беріңіз.</li></ul>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-time="6" data-title="Мәтін">
+  <div class="tag"><span class="dot"></span>Оқылым · мәтін</div>
+  <h2>Жаңа жыл келе жатыр!</h2>
+  <div class="row grow">
+    <div class="rtxt" id="rtxt"></div>
+    <div style="width:330px;display:flex;flex-direction:column;gap:12px">
+      <div class="row"><button class="btn solid" id="rNext">Келесі сөйлем ▶</button><button class="btn" id="rAll">Бәрі</button></div>
+      <div class="gloss8" id="gl">Сөзді бас — аудармасы осында шығады.</div>
+      <div class="frame" style="font-size:18px">1) Мұғалім оқиды. 2) Сен сөйлем-сөйлеммен оқы. 3) Түсініксіз сөзді бас.</div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (6 мин)</h4>
+    <p>Мәтінді үш рет: (1) мұғалім мәнерлеп оқиды, (2) оқушы «Келесі сөйлем» батырмасымен бір-бір сөйлемнен дауыстап оқиды, (3) түсініксіз сөздерді басып, аудармасын көреді.</p>
+    <ul><li>Оқылым қатесін бірден түзетпеңіз — сөйлем соңында қайталатыңыз.</li>
+    <li>Болжам тексеру: 4-слайдтағы сұрақтарға мәтін не дейді?</li></ul>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-time="5" data-title="Сыйлықтар: сұрақтар">
+  <div class="tag"><span class="dot"></span>Оқылым · түсіну</div>
+  <h2>Сыйлықты аш — сұраққа жауап бер! Сен — Ерлансың 🎁</h2>
+  <div class="gifts" id="gifts"></div>
+  <div class="row" style="align-items:center">
+    <div class="out grow" id="gOut" style="font-size:30px;min-height:84px">Сыйлық таңда!</div>
+    <button class="btn" id="gAns">Жауабы</button>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Мәтінді түсіну. Оқушы — Ерлан, сұрақтар оған қойылады («Анаң не істеп тұр?»), сондықтан жауапта тәуелдікті өзгертеді: анаң → анам, інің → інім.</p>
+    <ul><li>Толық сөйлеммен жауап берсін.</li></ul>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-time="8" data-title="Жалғау аңшысы">
+  <div class="tag"><span class="dot"></span>Ойын · жалғау аңшысы</div>
+  <h2>Жалғау аңшысы 🏹 Мәтіннен тап!</h2>
+  <div class="row grow">
+    <div class="rtxt hunt8" id="htxt"></div>
+    <div style="width:330px;display:flex;flex-direction:column;gap:10px">
+      <div class="cats" id="cats">
+        <button data-c="pl" class="c-pl">Көптік <b>0/0</b></button>
+        <button data-c="po" class="c-po">Тәуелдік <b>0/0</b></button>
+        <button data-c="cs" class="c-cs">Септік <b>0/0</b></button>
+        <button data-c="jk" class="c-jk">Жіктік <b>0/0</b></button>
+        <button data-c="nq" class="c-nq">Нақ осы шақ <b>0/0</b></button>
+      </div>
+      <div class="why" id="hMsg">Санатты таңда, сосын мәтіннен сөздерді бас!</div>
+      <button class="btn" id="hShow">Осы санатты көрсету</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (8 мин) — сабақтың шыңы</h4>
+    <p>Бүкіл грамматиканы мәтін арқылы бекіту. Оқушы санатты таңдайды да, сол жалғауы бар сөздерді мәтіннен табады. Әр санатта санауыш бар.</p>
+    <ul><li>Септік санатында әр сөзге сұрағын қойсын: «диванда — Кімде? Неде? Қайда?»</li>
+    <li>Нақ осы шақта — көмекші етістіктерді табады: тұр, отыр, жатырмыз, жүр, жатқан жоқпыз.</li>
+    <li>Есімдіктер де септеледі: менің, біздің, сенің — «Кімнің? Ненің?» (септік санатына кіреді).</li>
+    <li>Бір сөзде екі жалғау болуы мүмкін: жас<b>та</b><b>мын</b> (септік + жіктік), дос<b>ым</b><b>мен</b> (тәуелдік + септік).</li></ul>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-time="5" data-title="Өзгерт!">
+  <div class="tag"><span class="dot"></span>Ойын · сиқырлы таяқша</div>
+  <h2>Сиқырлы таяқша 🪄 Сөйлемді өзгерт!</h2>
+  <div class="row grow" style="align-items:center">
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="wand"><span class="wbadge" id="mBadge">?</span><div class="wsent" id="mSent">Таяқшаны сілте!</div></div>
+      <div class="row"><button class="btn solid big" id="mGo">🪄 Сілте!</button><button class="btn" id="mAns">Жауабы</button></div>
+      <div class="out" id="mOut" style="font-size:30px;min-height:84px"></div>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (5 мин)</h4>
+    <p>Мәтіндегі сөйлемдерді түрлендіру: болымды → болымсыз (✗), жақты ауыстыру (Мен / Біз / Сен), жекеше → көпше, Қайдан → Қайда. Сиқырлы таяқша тапсырманы белгімен көрсетеді.</p>
+    <ul><li>Оқушы өзгертілген сөйлемді дауыстап айтады, сосын «Жауабы».</li></ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-time="2" data-title="Абай: Қыс">
+  <div class="tag"><span class="dot"></span>Әдебиет · Абай Құнанбайұлы</div>
+  <h2>Абай қысты кімге ұқсатады?</h2>
+  <div class="prov2" style="font-size:42px"><b>Ақ киімді, денелі, ақ сақалды,<br>Соқыр, мылқау, танымас тірі жанды.</b><small>Абай, «Қыс» өлеңі</small></div>
+  <div class="row">
+    <div class="frame grow" style="font-size:20px"><b>ақ киімді</b> — в белой одежде · <b>ақ сақалды</b> — с белой бородой · <b>соқыр</b> — слепой · <b>мылқау</b> — немой</div>
+    <div class="frame grow" style="font-size:20px">Абай қысты <b>ақ сақалды қартқа</b> ұқсатады. Ол кімге ұқсайды? 🎅 — <b>Аяз атаға!</b></div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <p>Абайдың «Қыс» өлеңінің алғашқы екі жолы. Ақын қысты ақ киімді, ақ сақалды кейіпкер ретінде суреттейді. Оқушы Аяз атамен салыстырады.</p>
+    <ul><li>Сұрақ: «Қыс қандай түсті?» — «Ақ!» Сөздерді жаттатпаңыз, тек мағынасын түсіндіріңіз.</li></ul>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-time="4" data-title="Аяз атаға хат">
+  <div class="tag"><span class="dot"></span>Жазылым · хат</div>
+  <h2>Аяз атаға хат жаз! ✉️🎅</h2>
+  <div class="row grow">
+    <div class="invite">
+      <div class="ih">✉️ АЯЗ АТАҒА</div>
+      <p>Қымбатты Аяз ата!</p>
+      <p>Менің атым <span class="gapx">…</span>. Мен <span class="gapx">…</span> жастамын.</p>
+      <p>Қазір мен <span class="gapx">… -ып / -іп / -п</span> отырмын.</p>
+      <p>Менің отбасымда <span class="gapx">…</span> адам бар.</p>
+      <p>Менің тілегім — <span class="gapx">…</span>.</p>
+      <p>Біз сізді <span class="gapx">үйде</span> күтіп отырмыз!</p>
+    </div>
+    <div style="width:360px;display:flex;flex-direction:column;gap:12px">
+      <div class="frame" style="font-size:19px">Ерланның хатын үлгі етіп, <b>өз хатыңды</b> жаз. 5–6 сөйлем.</div>
+      <div class="mt2" id="iT">4:00</div>
+      <button class="btn solid" id="iGo">Таймер</button>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (4 мин)</h4>
+    <p>Жазылым: Аяз атаға хат. Хатта барлық жалғау бар: жастамын (септік + жіктік), отырмын (нақ осы шақ), отбасымда (тәуелдік + септік), тілегім (тәуелдік), сізді (Кімді?).</p>
+    <ul><li>Хатты чатқа жазып жіберсін — бірден тексеріңіз. Ең жақсы сөйлемді мақтаңыз!</li></ul>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-time="2" data-title="Қорытынды және үй тапсырмасы">
+  <div class="tag"><span class="dot"></span>Қорытынды</div>
+  <h2>Жаңа жыл құтты болсын! 🎄</h2>
+  <div class="row grow">
+    <div class="grow" style="display:flex;flex-direction:column;gap:14px">
+      <div class="faces" id="faces">
+        <button class="face"><span class="e">🎄</span>Мәтінді түсіндім, жалғауларды таптым!</button>
+        <button class="face"><span class="e">🙂</span>Көбін түсіндім</button>
+        <button class="face"><span class="e">😕</span>Мәтін әлі қиын</button>
+      </div>
+      <div class="frame">Ал сенің тілегің қандай?<br><b>Менің тілегім — …</b></div>
+    </div>
+    <div class="hw" style="width:480px;align-self:flex-start">
+      <h3>Үй тапсырмасы</h3>
+      <ol>
+        <li>aitil.kz/kz0/8/ — <b>жаңа ойындар:</b> «Қардан адам» ⛄, мәтін бойынша сұрақтар 📖, жалғау аңшысы 🏹, Аяз атаға хат ✉️.</li>
+        <li>Мәтінді дауыстап оқып, аудиоға жазып, мұғалімге жібер.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="notes">
+    <h4>Мақсаты (2 мин)</h4>
+    <ul><li>Соңғы сұрақ: «Сенің тілегің қандай?» — «Менің тілегім — …»</li>
+    <li>Үй тапсырмасы: aitil.kz/kz0/8/. Барлық ойын түрі жаңа. Мәтінді дауыстап оқу — оқу техникасына.</li></ul>
+  </div>
+</section>
+
+</div></div>
+
+<div id="bar">
+  <div id="prog"></div>
+  <button id="prev" aria-label="Алдыңғы слайд">◀</button>
+  <span id="counter" style="font-variant-numeric:tabular-nums;font-weight:700"></span>
+  <button id="next" aria-label="Келесі слайд">▶</button>
+  <span id="stitle"></span>
+  <span class="sp"></span>
+  <span class="kbd">жоспар: <span id="plan"></span></span>
+  <span id="clock">00:00</span><span class="kbd">/ 45:00</span>
+  <button id="clockBtn">Бастау</button>
+  <button id="fsBtn">Толық экран</button>
+  <a href="../../">← К курсу</a>
+</div>
+
+<aside id="drawer" aria-label="Мұғалім панелі">
+  <header><span>Мұғалімге нұсқаулық</span><button id="drawerClose" aria-label="Жабу">×</button></header>
+  <div class="dbody" id="notesBox"></div>
+</aside>
+
+<script>
+
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const stage=document.getElementById('stage');
+  let cur=0;
+  function fit(){const w=innerWidth-24,h=innerHeight-56-24;const s=Math.min(w/1280,h/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+  addEventListener('resize',fit);fit();
+
+  const starts=[];let acc=0;slides.forEach(s=>{starts.push(acc);acc+=+s.dataset.time;});
+  const mm=m=>String(Math.floor(m)).padStart(2,'0')+':00';
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===cur));
+    const sl=slides[cur];
+    document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;
+    document.getElementById('stitle').textContent=sl.dataset.title+' · '+sl.dataset.time+' мин';
+    document.getElementById('plan').textContent=mm(starts[cur])+'–'+mm(starts[cur]+(+sl.dataset.time));
+    document.getElementById('prog').style.width=((cur+1)/slides.length*100)+'%';
+    const n=sl.querySelector('.notes');
+    document.getElementById('notesBox').innerHTML='<h4 style="margin-top:0">'+(cur+1)+'. '+sl.dataset.title+'</h4>'+(n?n.innerHTML:'');
+    try{history.replaceState(null,'','#s'+(cur+1));}catch(e){}
+  }
+  document.getElementById('prev').onclick=()=>show(cur-1);
+  document.getElementById('next').onclick=()=>show(cur+1);
+  const drawer=document.getElementById('drawer');
+  const toggleDrawer=()=>drawer.classList.toggle('open');
+  
+  document.getElementById('drawerClose').onclick=toggleDrawer;
+  document.addEventListener('keydown',e=>{
+    const t=e.target; if(t.isContentEditable||/TEXTAREA|INPUT/.test(t.tagName))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')show(cur+1);
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')show(cur-1);
+    
+  });
+  const m=location.hash.match(/^#s(\d+)$/); show(m?+m[1]-1:0);
+
+  let t0=null,el=0,tick=null;const clock=document.getElementById('clock'),cb=document.getElementById('clockBtn');
+  function draw(){const s=Math.floor((el+(t0?Date.now()-t0:0))/1000);clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');clock.classList.toggle('late',s>(starts[cur]+(+slides[cur].dataset.time))*60);}
+  cb.onclick=()=>{if(t0){el+=Date.now()-t0;t0=null;clearInterval(tick);cb.textContent='Жалғастыру';}else{t0=Date.now();tick=setInterval(draw,500);cb.textContent='Пауза';}draw();};
+  document.getElementById('fsBtn').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}};
+
+  
+  document.querySelectorAll('#faces .face').forEach(f=>f.onclick=()=>document.querySelectorAll('#faces .face').forEach(x=>x.classList.toggle('on',x===f)));
+  const $=id=>document.getElementById(id);
+  const shuf=a=>[...a].sort(()=>Math.random()-.5);
+  const deckOf=a=>{let d=[];return ()=>{if(!d.length)d=shuf(a);return d.pop();};};
+
+  /* 1) қардан адам */
+  const SQ=[['кітап → көп','кітаптар'],['менің + қалам','қаламым'],['Біз + оқушы','Біз оқушымыз.'],['Мен + сурет салу (қазір)','Мен сурет салып отырмын.'],['Ол + ұйықтау ✗','Ол ұйықтап жатқан жоқ.'],['Кімге? Неге? Қайда? — мектеп','мектепке'],
+    ['Кіммен? Немен? — пойыз','пойызбен'],['сендердің + әже','әжелерің'],['Мен + сенің досың','Мен сенің досыңмын.'],['Кімнен? Неден? Қайдан? — дүкен','дүкеннен']];
+  const sNext=deckOf(SQ);let sc=null,parts=0;const ORDER=['base','mid','head','scarf','hat'];
+  $('sNext').onclick=()=>{sc=sNext();$('sQ').textContent=sc[0];$('sOut').textContent='';};
+  $('sAns').onclick=()=>{if(sc)$('sOut').textContent=sc[1];};
+  $('sOk').onclick=()=>{if(!sc)return;if(parts<ORDER.length){document.querySelector('#snow .'+ORDER[parts]).classList.add('on');parts++;}
+    $('sOut').textContent=parts>=ORDER.length?'⛄ Қардан адам дайын! Керемет!':'✓ Жарайсың!';if(parts>=ORDER.length)$('snow').classList.add('done');sc=null;$('sQ').textContent=parts>=ORDER.length?'Қардан адам: «Рахмет!» 😊':'Келесі сұрақ!';};
+
+  /* 2) шырша */
+  document.querySelectorAll('#tree .bb').forEach(b=>{b.insertAdjacentHTML('beforeend',`<b>${b.dataset.k}</b>`);b.onclick=()=>{b.classList.add('seen');document.querySelectorAll('#tree .bb').forEach(x=>x.classList.toggle('on',x===b));$('tOut').innerHTML=`<b>${b.dataset.k}</b><br><small style="font-size:22px;opacity:.8">${b.dataset.r}</small>`;};});
+  $('tAll').onclick=()=>document.querySelectorAll('#tree .bb').forEach(b=>b.classList.add('seen'));
+
+  /* 3) болжау */
+  document.querySelectorAll('#guess button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+  /* 4) мәтін: сөйлемдер, сөздер, белгілер (pl, po, cs, jk, nq) */
+  const TX=[[['Сәлем!']],[['Менің','cs'],['атым','po'],['Ерлан.']],[['Мен'],['он'],['бір'],['жастамын.','cs jk']],
+    [['Қазір'],['қыс.']],[['Далада','cs'],['қар'],['жауып'],['тұр.','nq']],[['Біздің','cs'],['үйде','cs'],['мереке!']],
+    [['Біз'],['шыршаға','cs'],['ойыншықтар','pl'],['іліп'],['жатырмыз.','nq jk']],[['Шыршада','cs'],['шамдар','pl'],['жанып'],['тұр.','nq']],
+    [['Анам','po'],['ас'],['үйде','cs'],['бауырсақ'],['пісіріп'],['тұр.','nq']],[['Атам','po'],['мен'],['әжем','po'],['диванда','cs'],['шай'],['ішіп'],['отыр.','nq']],
+    [['Інім','po'],['Аяз'],['атаға','cs'],['хат'],['жазып'],['отыр.','nq']],[['Ол'],['көп'],['сыйлық'],['күтіп'],['отыр.','nq']],
+    [['Қарындасым','po'],['аулада','cs'],['қардан','cs'],['адам'],['жасап'],['жүр.','nq']],
+    [['Мен'],['досыммен','po cs'],['телефонмен','cs'],['сөйлесіп'],['тұрмын.','nq jk']],
+    [['Біз'],['бүгін'],['қонаққа','cs'],['бара'],['жатқан','nq'],['жоқпыз.','nq jk']],[['Қонақтар','pl'],['бізге','cs'],['келе'],['жатыр!','nq']],
+    [['Олар'],['Алматыдан','cs'],['пойызбен','cs'],['келе'],['жатыр.','nq']],[['Менің','cs'],['тілегім','po'],['—'],['жаңа'],['шана.']],[['Ал'],['сенің','cs'],['тілегің','po'],['қандай?']]];
+  const PARA=[[0,1,2],[3,4,5],[6,7],[8,9],[10,11],[12],[13],[14,15],[16],[17,18]];
+  const GL={'Сәлем':'привет','атым':'моё имя (ат + ым)','жастамын':'мне … лет (жас + та + мын)','Қазір':'сейчас','қыс':'зима','Далада':'на улице (дала + да)','қар':'снег','жауып':'идёт (о снеге)','тұр':'вспом. глагол: стоит / идёт',
+    'Біздің':'наш','үйде':'дома (үй + де)','мереке':'праздник','шыршаға':'на ёлку (шырша + ға)','ойыншықтар':'игрушки (ойыншық + тар)','іліп':'вешая (ілу)','жатырмыз':'(мы) … сейчас','Шыршада':'на ёлке','шамдар':'огоньки (шам + дар)','жанып':'горя (жану)',
+    'Анам':'моя мама','ас':'еда; ас үй — кухня','бауырсақ':'баурсак','пісіріп':'готовя (пісіру)','Атам':'мой дедушка','мен':'и','әжем':'моя бабушка','диванда':'на диване','шай':'чай','ішіп':'пьём (ішу)','отыр':'сидит / вспом. глагол',
+    'Інім':'мой младший брат','Аяз':'Аяз ата — Дед Мороз','атаға':'(кому?) деду','хат':'письмо','жазып':'пиша (жазу)','көп':'много','сыйлық':'подарок','күтіп':'ожидая (күту)',
+    'Қарындасым':'моя младшая сестра','аулада':'во дворе','қардан':'из снега','адам':'человек; қардан адам — снеговик','жасап':'делая (жасау)','жүр':'вспом. глагол: ходит / занимается','досыммен':'с моим другом','телефонмен':'по телефону','сөйлесіп':'разговаривая (сөйлесу)','тұрмын':'(я) … сейчас',
+    'бүгін':'сегодня','қонаққа':'в гости','бара':'идя (бару)','жатқан':'не (… -ған жоқ)','жоқпыз':'мы не …','Қонақтар':'гости','бізге':'к нам','келе':'приходя (келу)','жатыр':'вспом. глагол: идёт сейчас','Олар':'они','Алматыдан':'из Алматы','пойызбен':'на поезде',
+    'Менің':'мой','тілегім':'моё желание','жаңа':'новый','шана':'санки','Ал':'а','сенің':'твой','тілегің':'твоё желание','қандай':'какой?','Мен':'я','он':'десять','бір':'один','Ерлан':'Ерлан (имя)','Біз':'мы','Ол':'он / она'};
+  const clean=w=>w.replace(/[.,!?—]/g,'');
+  const render=(el,hunt)=>{el.innerHTML=PARA.map(p=>'<p>'+p.map(si=>`<span class="sent" data-s="${si}">`+TX[si].map((t,ti)=>t[0]==='—'?'—':`<button class="tw" data-tags="${t[1]||''}">${t[0]}</button>`).join(' ')+'</span>').join(' ')+'</p>').join('');};
+  render($('rtxt'));let rs=-1;
+  $('rtxt').querySelectorAll('.tw').forEach(b=>b.onclick=()=>{$('rtxt').querySelectorAll('.tw').forEach(x=>x.classList.toggle('on',x===b));const k=clean(b.textContent);$('gl').innerHTML=`<b>${k}</b> — ${GL[k]||'…'}`;});
+  $('rNext').onclick=()=>{rs=(rs+1)%TX.length;$('rtxt').querySelectorAll('.sent').forEach(s=>s.classList.toggle('cur',+s.dataset.s===rs));};
+  $('rAll').onclick=()=>{rs=-1;$('rtxt').querySelectorAll('.sent').forEach(s=>s.classList.remove('cur'));};
+
+  /* 5) сыйлықтар */
+  const GQ=[['Сен неше жастасың?','Мен он бір жастамын.'],['Далада не болып жатыр?','Далада қар жауып тұр.'],['Анаң не істеп тұр?','Анам ас үйде бауырсақ пісіріп тұр.'],['Інің кімге хат жазып отыр?','Інім Аяз атаға хат жазып отыр.'],
+    ['Қарындасың не істеп жүр?','Қарындасым аулада қардан адам жасап жүр.'],['Қонақтар қайдан, немен келе жатыр?','Олар Алматыдан пойызбен келе жатыр.'],['Сендер бүгін қонаққа бара жатырсыңдар?','Жоқ, біз бүгін қонаққа бара жатқан жоқпыз.'],['Сенің тілегің қандай?','Менің тілегім — жаңа шана.']];
+  let gc=null;
+  $('gifts').innerHTML=GQ.map((q,i)=>`<button class="gift" data-i="${i}"><span>🎁</span><b>${i+1}</b></button>`).join('');
+  $('gifts').querySelectorAll('.gift').forEach(b=>b.onclick=()=>{gc=GQ[+b.dataset.i];b.classList.add('open');b.innerHTML=`<span>✨</span><i>${gc[0]}</i>`;$('gOut').textContent=gc[0];});
+  $('gAns').onclick=()=>{if(gc)$('gOut').textContent=gc[1];};
+
+  /* 6) жалғау аңшысы */
+  render($('htxt'));let hc=null;const CN={pl:'Көптік',po:'Тәуелдік',cs:'Септік',jk:'Жіктік',nq:'Нақ осы шақ'};
+  const total=c=>[...$('htxt').querySelectorAll('.tw')].filter(b=>b.dataset.tags.split(' ').includes(c)).length;
+  const found=c=>[...$('htxt').querySelectorAll('.tw.f-'+c)].length;
+  const upd=()=>$('cats').querySelectorAll('button').forEach(b=>{const c=b.dataset.c;b.querySelector('b').textContent=found(c)+'/'+total(c);});upd();
+  $('cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{hc=b.dataset.c;$('cats').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('htxt').className='rtxt hunt8 mode-'+hc;$('hMsg').textContent=CN[hc]+': мәтіннен сөздерді бас!';});
+  $('htxt').querySelectorAll('.tw').forEach(b=>b.onclick=()=>{if(!hc){$('hMsg').textContent='Алдымен санатты таңда!';return;}
+    if(b.dataset.tags.split(' ').includes(hc)){b.classList.add('f-'+hc);upd();$('hMsg').textContent=found(hc)===total(hc)?'🎉 '+CN[hc]+': бәрі табылды!':'Дұрыс! ✓';}
+    else{b.classList.add('miss');setTimeout(()=>b.classList.remove('miss'),500);$('hMsg').textContent='Бұл сөзде '+CN[hc].toLowerCase()+' жоқ. Тағы ізде!';}});
+  $('hShow').onclick=()=>{if(!hc)return;$('htxt').querySelectorAll('.tw').forEach(b=>{if(b.dataset.tags.split(' ').includes(hc))b.classList.add('f-'+hc);});upd();};
+
+  /* 7) сиқырлы таяқша */
+  const MG=[['Анам бауырсақ пісіріп тұр.','✗','Анам бауырсақ пісіріп тұрған жоқ.'],['Інім хат жазып отыр.','Мен','Мен хат жазып отырмын.'],['Ол көп сыйлық күтіп отыр.','Біз','Біз көп сыйлық күтіп отырмыз.'],
+    ['Шыршада шам жанып тұр.','көп','Шыршада шамдар жанып тұр.'],['Мен он бір жастамын.','Сен','Сен он бір жастасың.'],['Қарындасым аулада ойнап жүр.','сенің','Қарындасың аулада ойнап жүр.'],
+    ['Біз шыршаға ойыншықтар іліп жатырмыз.','✗','Біз шыршаға ойыншықтар іліп жатқан жоқпыз.'],['Олар Алматыдан келе жатыр.','Қайда? ➡️','Олар Алматыға бара жатыр.']];
+  const mNext=deckOf(MG);let mc=null;
+  $('mGo').onclick=()=>{mc=mNext();const w=document.querySelector('.wand');w.classList.remove('zap');void w.offsetWidth;w.classList.add('zap');$('mBadge').textContent=mc[1];$('mSent').textContent=mc[0];$('mOut').textContent='';};
+  $('mAns').onclick=()=>{if(mc)$('mOut').textContent=mc[2];};
+
+  /* 8) хат таймері */
+  let iT=null;$('iGo').onclick=()=>{let s=240;clearInterval(iT);$('iT').classList.remove('done');iT=setInterval(()=>{s--;$('iT').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s<=0){clearInterval(iT);$('iT').classList.add('done');}},1000);};
+})();
+
+</script>
+</body>
+</html>

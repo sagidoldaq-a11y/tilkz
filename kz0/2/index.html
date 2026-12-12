@@ -203,6 +203,21 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .oddc{min-height:96px;border-radius:18px;border:2px solid var(--line);background:var(--surface);font-size:21px;font-weight:800;padding:8px}
 .oddc.odd{background:var(--gold);border-color:var(--gold);transform:rotate(-3deg)}
 .oddc.same{opacity:.6}.oddc.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.rtext{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin:6px 0;font-size:16px}
+.rtext summary{font-weight:800;cursor:pointer}.rtext p{margin:4px 0;line-height:1.45}
+.snowman{display:flex;justify-content:center;gap:4px;font-size:30px;margin:4px 0}.snowman .melt{opacity:.15;filter:grayscale(1)}
+.wslots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.wslots span{width:34px;height:42px;border-bottom:3px solid var(--ink);display:flex;align-items:flex-end;justify-content:center;font-size:24px;font-weight:800}
+.wslots span.sp{border:0;width:14px}
+.abc{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.abc .tile{min-width:0;min-height:40px;font-size:18px;padding:0}
+.abc .tile.hitl{background:var(--ok-soft);color:var(--ok)}.abc .tile.usedl{background:var(--bad-soft);opacity:.5}
+.hunt{text-align:left;line-height:2.4;font-size:19px;margin-top:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px}
+.hw{border:0;background:none;font:inherit;font-weight:600;padding:2px 3px;border-radius:6px;color:var(--ink)}
+.hw.got{background:var(--gold);font-weight:800}.hw.nope{background:var(--bad-soft);text-decoration:line-through;color:var(--bad)}
+.letter{background:#FFFDF6;border:2px solid #E8C07A;border-radius:16px;padding:14px;font-size:18px;line-height:2.2;font-weight:600}
+.cz{font:inherit;font-weight:800;border:2px solid var(--accent);border-radius:8px;padding:2px 4px;background:var(--accent-soft);color:var(--ink);max-width:100%}
+.cz.ok{border-color:var(--ok);background:var(--ok-soft)}.cz.bad{border-color:var(--bad);background:var(--bad-soft)}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
 .tabs button{border:0;background:transparent;min-height:44px;border-radius:11px;font-weight:700;font-size:16px;color:var(--muted)}
@@ -324,10 +339,14 @@ function taskScreen(){
   if(r.type==="stack") return stackTask(head,r,it);
   if(r.type==="ask") return askTask(head,r,it);
   if(r.type==="odd") return oddTask(head,r,it);
+  if(r.type==="snow") return snowTask(head,r,it);
+  if(r.type==="read") return pickTask(head,r,it);
+  if(r.type==="hunt") return huntTask(head,r,it);
+  if(r.type==="cloze") return clozeTask(head,r,it);
 }
 function pickTask(head,r,it){
   const opts=shuffle(it.o);
-  app.innerHTML=`${head}
+  app.innerHTML=`${head}${r.text?`<details class="rtext" ${S.qi===0||S.inRetry?"open":""}><summary>📖 ${esc(r.textTitle||"Текст")}</summary><div lang="kk">${r.text.split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}</div></details>`:""}
    ${it.pic?`<div class="pic" aria-hidden="true">${it.pic}</div>`:""}
    ${it.p?`<div class="prompt" ${(it.prompt_ru||r.prompt_ru)?"":'lang="kk"'}>${esc(it.p)}</div>`:""}
    ${it.ru?`<div class="hint">${esc(it.ru)}</div>`:`<div class="hint">${esc(r.hint||"")}</div>`}
@@ -604,6 +623,53 @@ function oddTask(head,r,it){
       if(tries>=2){ app.querySelectorAll(".oddc").forEach(x=>{x.disabled=true; if(x.dataset.o===it.a)x.classList.add("odd");}); answer(false,it,b.dataset.o,it.a+" — "+it.why); }
       else softWrong(); }
   });
+}
+
+
+/* ---------- 8-сабақ: қардан адам, жалғау аңшысы, хат ---------- */
+const KZ_ABC="аәбвгғдежзийкқлмнңоөпрстуұүфхһчшыіэюя".split("");
+function snowTask(head,r,it){
+  const word=it.a, MAX=6; let miss=0; const got=new Set([" ","-"]);
+  const parts=["⚪","⚪","⚪","👀","🥕","🎩"];
+  const draw=()=>{
+    const done=[...word].every(ch=>got.has(ch));
+    app.innerHTML=`${head}<div class="snowman">${parts.map((p,i)=>`<span class="${i<MAX-miss?"":"melt"}">${p}</span>`).join("")}</div>
+     <div class="hint">${esc(it.hint)} · ошибок можно: ${MAX-miss}</div>
+     <div class="wslots" lang="kk">${[...word].map(ch=>`<span class="${ch===" "?"sp":""}">${got.has(ch)&&ch!==" "?esc(ch):""}</span>`).join("")}</div>
+     <div class="abc" lang="kk">${KZ_ABC.map(l=>`<button class="tile ${got.has(l)?(word.includes(l)?"hitl":"usedl"):""}" type="button" data-l="${l}" ${got.has(l)||done||miss>=MAX?"disabled":""}>${l}</button>`).join("")}</div>`;
+    app.querySelectorAll(".abc .tile").forEach(b=>b.onclick=()=>{ const l=b.dataset.l; got.add(l); if(!word.includes(l)){ miss++; wrongs.push(l); }
+      const fin=[...word].every(ch=>got.has(ch)); draw();
+      if(fin){ tries=miss>2?1:0; setTimeout(()=>answer(true,it,null,word),300); }
+      else if(miss>=MAX){ tries=2; [...word].forEach(ch=>got.add(ch)); draw(); answer(false,it,null,word); } });
+  };
+  draw();
+}
+function huntTask(head,r,it){
+  const T=new Set(it.t); let found=0, miss=0;
+  app.innerHTML=`${head}<div class="prompt" style="font-size:19px">${esc(it.p)}</div>
+   <div class="hint">Найди: <b id="hn">0</b> из ${it.t.length}</div>
+   <div class="hunt" lang="kk">${it.w.map((w,k)=>`<button class="hw" type="button" data-k="${k}">${esc(w)}</button>`).join(" ")}</div>`;
+  app.querySelectorAll(".hw").forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; b.disabled=true;
+    if(T.has(k)){ b.classList.add("got"); found++; document.getElementById("hn").textContent=found;
+      if(found===it.t.length){ app.querySelectorAll(".hw").forEach(x=>x.disabled=true); tries=miss?1:0; setTimeout(()=>answer(true,it,null,it.t.map(i=>it.w[i].replace(/[.,!?—]/g,"")).join(", ")),300); } }
+    else { miss++; wrongs.push(b.textContent); b.classList.add("nope");
+      if(miss>=4){ app.querySelectorAll(".hw").forEach(x=>{x.disabled=true; if(T.has(+x.dataset.k)) x.classList.add("got");}); tries=2; answer(false,it,null,it.t.map(i=>it.w[i].replace(/[.,!?—]/g,"")).join(", ")); } }
+  });
+}
+function clozeTask(head,r,it){
+  let gi=0;
+  const html=it.parts.map(pt=>typeof pt==="string"?esc(pt).replace(/\n/g,"<br>"):`<select class="cz" data-g="${gi++}"><option value="">…</option>${shuffle(pt.o).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`).join("");
+  const gaps=it.parts.filter(pt=>typeof pt!=="string");
+  app.innerHTML=`${head}<div class="hint">${esc(r.hint||"Выбери правильные слова в письме")}</div>
+   <div class="letter" lang="kk">${html}</div>
+   <div class="actionbar"><div class="in"><button class="btn primary block" id="chk" type="button" disabled>Проверить</button></div></div>`;
+  const sels=[...app.querySelectorAll(".cz")], chk=document.getElementById("chk");
+  sels.forEach(s=>s.onchange=()=>{ s.classList.remove("bad"); chk.disabled=sels.some(x=>!x.value); });
+  const full=it.parts.map(pt=>typeof pt==="string"?pt:pt.a).join("").replace(/\n/g," ");
+  chk.onclick=()=>{ let bad=0; sels.forEach(s=>{ const g=gaps[+s.dataset.g]; if(s.value===g.a){ s.classList.add("ok"); s.disabled=true; } else { bad++; s.classList.add("bad"); wrongs.push(s.value); } });
+    if(!bad){ chk.disabled=true; answer(true,it,null,full); }
+    else { tries++; if(tries>=2){ sels.forEach(s=>{ const g=gaps[+s.dataset.g]; s.value=g.a; s.disabled=true; }); chk.disabled=true; answer(false,it,null,full); } else softWrong(); }
+  };
 }
 
 /* ---------- scoring ---------- */
