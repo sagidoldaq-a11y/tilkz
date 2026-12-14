@@ -107,3 +107,15 @@ clouds.webp   https://www.pexels.com/photo/31206089/
 rain.webp     https://www.pexels.com/photo/31809293/
 river.webp    https://www.pexels.com/photo/19819710/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/10-sticker.svg
+
+11-сабақ «Қарлығаштың құйрығы неге айыр?» (img/oqy/11/)
+taste.webp    https://www.pexels.com/photo/8511865/
+peck.webp     https://www.pexels.com/photo/37147308/
+buzz.webp     https://www.pexels.com/photo/27178285/
+fork.webp     https://www.pexels.com/photo/28029243/
+fly.webp      https://www.pexels.com/photo/33144164/
+snake.webp    https://www.pexels.com/photo/35908435/
+bite.webp     https://www.pexels.com/photo/12972048/
+perch.webp    https://www.pexels.com/photo/38855419/
+tail.webp     https://www.pexels.com/photo/37781899/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/11-sticker.svg

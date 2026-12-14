@@ -118,8 +118,8 @@ def oqy_bank(L):
     items = [{"id": p + "cold", "number": 1, "stem": f"Суық оқу, 1 минут (мақсат: {L['goal']} сөз/мин)", "options": {}, "key": "", "skill": "O7", "level": n, "metric": True},
              {"id": p + "hot", "number": 2, "stem": f"Ыстық оқу, 1 минут (мақсат: {L['goal']} сөз/мин)", "options": {}, "key": "", "skill": "O6", "level": n, "metric": True}]
     for i, q in enumerate(L["quiz"]):
-        items.append({"id": p + f"q{i+1}", "number": 3 + i, "stem": q["q"], "options": {str(j): o for j, o in enumerate(q["o"])},
-                      "key": str(q["a"]), "skill": q.get("skill") or ["O1", "O2", "O3", "O4"][i], "level": n})
+        items.append({"id": p + f"q{i+1}", "number": 3 + i, "stem": q["q"], "options": {str(j): o for j, o in enumerate(q.get("o") or q.get("items"))},
+                      "key": str(q["a"]) if "a" in q else "-".join(str(j + 1) for j in range(len(q["items"]))), "skill": q.get("skill") or ["O1", "O2", "O3", "O4"][i], "level": n})
     items.append({"id": p + "retell", "number": 3 + len(L["quiz"]), "stem": "Мазмұндау: үлкен кісі белгілеген тұстар", "options": {}, "key": "", "skill": "O5", "level": n, "metric": True})
     return {"bank_id": f"oqy-{n}", "track": "oqy", "label": f"Оқы. Түсін. Мазмұнда. · {n}-сабақ «{L['title']}»", "skills": OQ_SKILLS, "items": items, "texts": []}
 oqy_lessons = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((here / "oqy-lessons").glob("*.json"), key=lambda x: int(x.stem))]

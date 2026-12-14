@@ -126,6 +126,21 @@ h2{font-size:24px;line-height:1.15;margin:0;font-weight:900}
 .time b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .clock{font-size:44px;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
 .qnum{color:var(--soft);font-weight:900;font-size:15px}
+.pb{display:block;height:.35em}
+.txt .w{white-space:nowrap}
+.qtype{display:inline-block;margin-left:8px;background:var(--hl);border-radius:99px;padding:2px 10px;font-size:14px;font-weight:900;color:var(--ink)}
+.opts.tf{flex-direction:row}.opts.tf .opt{flex:1;justify-content:center;font-size:20px}
+.ord{display:flex;flex-direction:column;gap:10px}
+.ord .opt i{background:var(--paper)}.ord .opt.on i{background:var(--sky);color:#fff}
+.ord .opt.bad{animation:shake .35s;border-color:var(--no,#e5484d)}
+.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mt .pic{position:relative;border:3px solid var(--line);border-radius:18px;overflow:hidden;aspect-ratio:4/3;padding:0;background:var(--paper)}
+.mt .pic .ph{width:100%;height:100%;object-fit:cover;display:block}
+.mt .pic.done{border-color:var(--ok)}.mt .pic.done::after{content:attr(data-w);position:absolute;left:0;right:0;bottom:0;background:var(--ok);color:#fff;font-weight:900;font-size:17px;padding:4px 8px;text-align:center}
+.mt .pic.bad{animation:shake .35s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:10px 18px;font-weight:900;font-size:19px}
+.chip.sel{border-color:var(--sky);background:light-dark(#eaf5ff,#17324f)}.chip.done{opacity:.35;pointer-events:none}
 .hint{background:var(--hl);border-radius:16px;padding:12px 16px;font-weight:800;font-size:18px}
 .hint small{display:block;font-size:14px;color:var(--soft)}
 .cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -189,7 +204,7 @@ const L={"n": 3, "title": "Әжемнің туған күні", "desc": "2-сы�
 const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"},LOGIN_DOMAIN='oqushy.tilkz.app';
 let sb=null,USER=null,PROF=null;
 const S=L.sentences,GOAL=L.goal,KEYS=L.keys,PRED=L.pred.opts,QUIZ=L.quiz,SCN=L.scenes,CHECK=L.check;
-const W=[];S.forEach((s,si)=>{let pre='';s.split(' ').forEach(t=>{if(/[\p{L}\d]/u.test(t)){W.push({t:pre+t,si});pre=''}else if(W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else pre+=t+' '})});
+const W=[];S.forEach((s,si)=>{let pre='';s.split(' ').forEach(t=>{if(/[\p{L}\d]/u.test(t)){W.push({t:pre+t,si});pre=''}else if(W.length&&W.at(-1).si===si)W.at(-1).t+=' '+t;else pre+=t+'\u00a0'})});
 const STEPS=['Кілт сөздер','Болжау','Суық оқу','Үлгімен оқу','Қайталап оқу','Сұрақтар','Мазмұндау','Ыстық оқу'];
 const PRAISE=['Дұрыс!','Жарайсың!','Тамаша!','Дәл таптың!'];
 const $=s=>document.querySelector(s);
@@ -243,7 +258,7 @@ function bounce(){const p=document.querySelector('.buddy .pup');if(p){p.classLis
 const buddy=(t,m='happy')=>`<div class="buddy"><div class="pup">${pup(m)}</div><p class="bubble" id="say">${t}</p></div>`;
 function say(t,m){const b=$('#say');if(b){b.innerHTML=t;const p=b.previousElementSibling;if(m)p.innerHTML=pup(m)}bounce();}
 const adult=t=>`<div class="adult" role="note"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg>Үлкен кісіге</b><span>${t.charAt(0).toUpperCase()+t.slice(1)}</span></div>`;
-const textHTML=(cls='')=>`<div class="txt ${cls}" id="txt">${W.map((w,i)=>`<span class="w" data-i="${i}">${w.t}</span>`).join(' ')}</div>`;
+const PARA=new Set(L.paras||[]);const textHTML=(cls='')=>`<div class="txt ${cls}" id="txt">${W.map((w,i)=>`${i&&PARA.has(w.si)&&W[i-1].si!==w.si?'<i class="pb"></i>':''}<span class="w" data-i="${i}">${w.t}</span>`).join(' ')}</div>`;
 function drawRoad(){const svg=$('#road'),w=svg.clientWidth||600,h=56,a=46,b=w-46,step=st.step;
  const xs=STEPS.map((_,i)=>a+(b-a)*i/7),ys=STEPS.map((_,i)=>h/2+(i%2?7:-7));
  let d=`M18 ${h/2+10}`;xs.forEach((x,i)=>{const px=i?xs[i-1]:18,py=i?ys[i-1]:h/2+10;d+=` C${(px+x)/2} ${py} ${(px+x)/2} ${ys[i]} ${x} ${ys[i]}`});d+=` C${(xs[7]+w-18)/2} ${ys[7]} ${(xs[7]+w-18)/2} ${h/2+10} ${w-18} ${h/2+10}`;
@@ -263,8 +278,17 @@ function welcome(){stage.innerHTML=`<div class="hero"><div class="pup">${pup('ha
  setMain('Бастайық!',()=>{if(inp)st.name=inp.value.trim();st.started=new Date().toISOString();go(1)});}
 /* 1 */
 function words(){stage.innerHTML=buddy(`${st.name?esc(st.name)+', а':'А'}лдымен жаңа сөздермен танысайық. Карточканы түрт!`)+`<div class="grid2">${KEYS.map((k,i)=>`<button class="flip${st.flipped.has(i)?' open':''}" data-i="${i}" aria-label="${k.w}"><div class="in"><div class="face front"><b>${k.w}</b><small>түрт</small></div><div class="face back">${scene(k.p)}<p><b>${k.w}</b>${k.m}</p></div></div></button>`).join('')}</div>`;
- const upd=()=>{const left=4-st.flipped.size;setMain(left?`Тағы ${left} карточка`:'Жалғастыру',()=>go(2),!left)};
+ const upd=()=>{const left=4-st.flipped.size;setMain(left?`Тағы ${left} карточка`:(L.match?'Ойын: сәйкестендір':'Жалғастыру'),()=>L.match?matchGame():go(2),!left)};
  stage.querySelectorAll('.flip').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;b.classList.toggle('open');if(!st.flipped.has(i)){st.flipped.add(i);stars(1);if(st.flipped.size===4)say('Жарайсың! Төрт сөздің бәрін білесің.')}speak(KEYS[i].w);upd();}));upd();}
+function matchGame(){const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const pics=st.mOrd||(st.mOrd=sh([0,1,2,3])),chips=st.cOrd||(st.cOrd=sh([0,1,2,3]));st.mDone=st.mDone||[];let sel=null;
+ stage.innerHTML=buddy('Енді ойнайық! Сөзді түрт те, оған сай суретті тап.')+`<div class="chips">${chips.map(i=>`<button class="chip${st.mDone.includes(i)?' done':''}" data-i="${i}">${KEYS[i].w}</button>`).join('')}</div><div class="mt">${pics.map(i=>`<button class="pic${st.mDone.includes(i)?' done':''}" data-i="${i}" data-w="${KEYS[i].w}" aria-label="сурет">${scene(KEYS[i].p)}</button>`).join('')}</div>`;
+ const upd=()=>setMain(st.mDone.length<4?`Тағы ${4-st.mDone.length} жұп`:'Жалғастыру',()=>go(2),st.mDone.length===4);
+ stage.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{stage.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');sel=+c.dataset.i;speak(KEYS[sel].w);snd('tap')}));
+ stage.querySelectorAll('.pic').forEach(p=>p.addEventListener('click',()=>{const i=+p.dataset.i;if(st.mDone.includes(i))return;
+  if(sel===null){say('Алдымен жоғарыдағы сөзді түрт.');return}
+  if(i===sel){st.mDone.push(i);p.classList.add('done');stage.querySelector(`.chip[data-i="${i}"]`).classList.add('done');sel=null;snd('ok');stars(1,'m'+i);if(st.mDone.length===4)say('Тамаша! Барлық сөзді тауып шықтың.','wow');upd()}
+  else{p.classList.remove('bad');void p.offsetWidth;p.classList.add('bad');snd('no');say('Бұл сурет басқа сөзге сай. Тағы байқап көр.','sad')}}));upd();}
 /* 2 */
 function predict(){stage.innerHTML=`<h2>${L.title}</h2><div class="scene">${scene(L.pred.scene)}</div>`+buddy(L.pred.ask)+`<div class="opts">${PRED.map((p,i)=>`<button class="opt${st.pred===i?' sel':''}" data-i="${i}"><i>${'АӘБ'[i]}</i>${p}</button>`).join('')}</div>`;
  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{st.pred=+b.dataset.i;stage.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));stars(1,'pred');say('Қызық болжам! Оқығанда тексереміз.');setMain('Жалғастыру',()=>go(3));}));
@@ -303,12 +327,22 @@ function practice(){const P={run:false,t0:0};
  render();}
 /* 6 */
 function quiz(){let qi=0;show();
- function show(){const Q=QUIZ[qi];let tries=0;stage.innerHTML=`<span class="qnum">${qi+1}/4 сұрақ</span><h2>${Q.q}</h2><div class="opts">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><i>${'АӘБ'[i]}</i>${o}</button>`).join('')}</div><div id="qh"></div>`+buddy('Ойланып, бір жауапты таңда.')+`<button class="link" id="tt">Мәтінді ашу</button><div id="qt" hidden><h2 style="margin-bottom:10px">${L.title}</h2>${textHTML()}</div>`;
+ function show(){const Q=QUIZ[qi];let tries=0;const TF=Q.type==='tf',OR=Q.type==='order';stage.innerHTML=`<span class="qnum">${qi+1}/4 сұрақ</span>${TF?'<span class="qtype">Дұрыс па, бұрыс па?</span>':OR?'<span class="qtype">Ретімен қой</span>':''}<h2>${Q.q}</h2>${OR?`<div class="ord">${Q.show.map(i=>`<button class="opt" data-i="${i}"><i></i>${Q.items[i]}</button>`).join('')}</div>`:`<div class="opts${TF?' tf':''}">${Q.o.map((o,i)=>`<button class="opt" data-i="${i}"><i>${TF?['✓','✗'][i]:'АӘБ'[i]}</i>${o}</button>`).join('')}</div>`}<div id="qh"></div>`+buddy(OR?'Оқиғаларды болған ретімен түрт: алдымен не болды?':TF?'Бұл сөйлем мәтінге сай ма? Ойланып, таңда.':'Ойланып, бір жауапты таңда.')+`<button class="link" id="tt">Мәтінді ашу</button><div id="qt" hidden><h2 style="margin-bottom:10px">${L.title}</h2>${textHTML()}</div>`;
   const qt=$('#qt'),tt=$('#tt');
   const openText=hl=>{qt.hidden=false;tt.textContent='Мәтінді жабу';if(hl)qt.querySelectorAll('.w').forEach(w=>{if(Q.ev.includes(W[+w.dataset.i].si))w.classList.add('ev')});later(()=>(qt.querySelector('.w.ev')||qt).scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'}),80)};
   tt.addEventListener('click',()=>{if(qt.hidden)openText(false);else{qt.hidden=true;tt.textContent='Мәтінді ашу'}});
   setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',null,false);
   const ev=`«${Q.ev.map(i=>S[i]).join(' ')}»`;
+  const nextQ=()=>{qi++;qi<4?show():go(7)},endLbl=qi<3?'Келесі сұрақ':'Мазмұндауға өту';
+  if(OR){let seq=[];const bs=[...stage.querySelectorAll('.ord .opt')];
+   const paint=()=>bs.forEach(b=>{const k=seq.indexOf(+b.dataset.i);b.classList.toggle('on',k>=0);b.querySelector('i').textContent=k>=0?k+1:''});
+   bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;const k=seq.indexOf(i);if(k>=0)seq=seq.slice(0,k);else seq.push(i);snd('tap');paint();
+    if(seq.length<Q.items.length)return;
+    if(seq.every((v,j)=>v===j)){bs.forEach(x=>{x.disabled=true;x.classList.remove('bad');x.classList.add('ok')});snd('ok');st.quiz[qi]=tries===0;st.qs[qi]=tries===0?'ok':'wrong1';stars(tries===0?3:1);say(PRAISE[qi],'wow');$('#qh').innerHTML=`<div class="hint"><small>Мәтінде былай жазылған:</small>${ev}</div>`;setMain(endLbl,nextQ);return}
+    tries++;(st.qw[qi]||(st.qw[qi]=[])).push(seq.map(v=>v+1).join('-'));snd('no');bs.forEach(x=>{x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')});
+    if(tries===1){say('Ретін тағы ойлап көр. Мәтіндегі сары сөйлемдерге қара.','sad');openText(true);later(()=>{seq=[];bs.forEach(x=>x.classList.remove('bad'));paint()},500)}
+    else{seq=Q.items.map((_,j)=>j);paint();bs.forEach(x=>{x.disabled=true;x.classList.remove('bad');x.classList.add('ok')});st.quiz[qi]=false;st.qs[qi]='revealed';say('Дұрыс реті – осы. Келесіде өзің табасың!');setMain(endLbl,nextQ)}}));
+   return}
   stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;
    if(i===Q.a){b.classList.add('ok');stage.querySelectorAll('.opt').forEach(x=>x.disabled=true);snd('ok');st.quiz[qi]=tries===0;st.qs[qi]='ok';stars(tries===0?3:1);say(PRAISE[qi],'wow');if(!qt.hidden)openText(true);$('#qh').innerHTML=`<div class="hint"><small>Мәтінде былай жазылған:</small>${ev}</div>`;setMain(qi<3?'Келесі сұрақ':'Мазмұндауға өту',()=>{qi++;qi<4?show():go(7)});return}
    tries++;(st.qw[qi]||(st.qw[qi]=[])).push(String(i));b.classList.add('no');b.disabled=true;snd('no');
