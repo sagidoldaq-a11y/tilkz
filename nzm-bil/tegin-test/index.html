@@ -196,9 +196,9 @@ function result() {
   const L = level(right.length);
   const report = `Сәлеметсіз бе! НЗМ, БИЛ тегін тест нәтижесі:\n` +
     `Бала: ${S.name}, ${S.grade}-сынып\nНәтиже: ${right.length}/${Q.length} (${L.t})\n` +
-    (right.length ? `✅ Мықты: ${right.map(q => q.skill).join("; ")}\n` : "") +
-    (wrong.length ? `📌 Жаттықтыру керек: ${wrong.map(q => q.skill).join("; ")}\n` : "") +
-    `Нәтижені түсіндіріп берсеңіз.`;
+    (right.length ? `Мықты дағдылар: ${right.map(q => q.skill).join("; ")}\n` : "") +
+    (wrong.length ? `Жаттықтыру керек: ${wrong.map(q => q.skill).join("; ")}\n` : "") +
+    `Нәтижені талдап беруіңізді сұраймын.`;
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(report)}`;
   app.innerHTML = `
   <div class="center">
