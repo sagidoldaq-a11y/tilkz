@@ -78,6 +78,13 @@ demo = demo.replace("<title>aitil</title>", "<title>НЗМ, БИЛ. Қазақ �
 demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{if(!localStorage.getItem("tilkz-probnyi")){localStorage.setItem("tilkz-lang","ru");localStorage.setItem("tilkz-probnyi","1")}}catch(e){}</script>', 1)
 (out / "probnyi").mkdir(exist_ok=True)
 (out / "probnyi" / "index.html").write_text(demo_head + demo + "</body></html>", encoding="utf-8")
+# 2в) Тегін диагностикалық тест (Facebook жарнамасы → WhatsApp): тіркелусіз, 10 сұрақ, content/diag_v1.json
+diag = json.loads((root / "content" / "diag_v1.json").read_text(encoding="utf-8"))
+dt = (here / "tegin-test.html").read_text(encoding="utf-8")
+assert dt.count("/*__DIAG__*/null") == 1
+dt = dt.replace("/*__DIAG__*/null", json.dumps(diag, ensure_ascii=False).replace("</", "<\\/"))
+(out / "tegin-test").mkdir(exist_ok=True)
+(out / "tegin-test" / "index.html").write_text(dt, encoding="utf-8")
 # 2б) Құпиялық саясаты
 (root / "privacy").mkdir(exist_ok=True)
 shutil.copyfile(here / "privacy.html", root / "privacy" / "index.html")
