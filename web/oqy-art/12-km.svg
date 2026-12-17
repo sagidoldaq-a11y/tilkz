@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500">
+  <rect width="600" height="500" fill="#bfe3ff"/>
+  <path d="M0 300 Q300 260 600 300 V500 H0Z" fill="#d9c99a"/>
+  <path d="M250 500 L330 300 L350 300 L420 500Z" fill="#6b6f76"/>
+  <path d="M335 500 L339 460 M339 430 L341 400 M342 370 L343 345 M344 322 L344 305" stroke="#fff" stroke-width="6"/>
+  <rect x="120" y="150" width="14" height="230" fill="#8a8f96"/>
+  <rect x="40" y="70" width="230" height="110" rx="12" fill="#1f7a3a" stroke="#fff" stroke-width="6"/>
+  <text x="155" y="148" font-family="Arial,sans-serif" font-weight="700" font-size="58" fill="#fff" text-anchor="middle">80 км</text>
+  <text x="155" y="225" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#123a66" text-anchor="middle">1 км = 1000 метр</text>
+</svg>

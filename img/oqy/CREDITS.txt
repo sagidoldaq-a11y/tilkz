@@ -119,3 +119,15 @@ bite.webp     https://www.pexels.com/photo/12972048/
 perch.webp    https://www.pexels.com/photo/38855419/
 tail.webp     https://www.pexels.com/photo/37781899/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/11-sticker.svg
+
+12-сабақ «Ақбөкен» (img/oqy/12/) — Wikimedia Commons
+nose.webp     «Saiga tartarica (cropped).jpg», Navinder Singh, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Saiga_tartarica_(cropped).jpg
+herd.webp     «Saiga tatarica tatarica 168634110.jpg», Лариса Артемьева, CC0
+calf.webp     «Saiga tatarica tatarica 127195486.jpg», Лариса Артемьева, CC0
+stand.webp    «Saiga tatarica tatarica 78543401.jpg», Лариса Артемьева, CC0
+winter.webp   «Saiga tatarica tatarica 81831036.jpg», Лариса Артемьева, CC0
+calf2.webp    «Saiga tatarica tatarica 128448849.jpg», Лариса Артемьева, CC0
+many.webp     «Saiga antelope 5.jpg», AlyonaKaptyonkina, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Saiga_antelope_5.jpg
+big.webp      «Saiga tatarica tatarica 81831106 (cropped).jpg», Лариса Артемьева, CC0
+km.webp       өзіміз салған сурет (aitil), web/oqy-art/12-km.svg
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/12-sticker.svg
