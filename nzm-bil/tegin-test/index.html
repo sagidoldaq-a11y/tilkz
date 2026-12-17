@@ -185,7 +185,7 @@ function question() {
 }
 
 function level(n) {
-  if (n >= 8) return {t: "Жақсы база", c: "var(--ok-soft)", m: "Негізгі дағдылар қалыптасқан. Емтиханға күрделірек сұрақтармен жаттығу керек."};
+  if (n >= 8) return {t: "Жақсы деңгей", c: "var(--ok-soft)", m: "Негізгі дағдылар қалыптасқан. Емтиханға күрделірек сұрақтармен жаттығу керек."};
   if (n >= 5) return {t: "Орташа деңгей", c: "var(--gold-soft)", m: "Бірнеше дағдыны жүйелі жаттықтыру керек. Жүйелі жаттығу нәтижені тез көтереді."};
   return {t: "Бастапқы деңгей", c: "var(--bad-soft)", m: "Мәтінмен жұмыс дағдысын негізінен бастаған жөн. Ерте бастау – үлкен артықшылық."};
 }
@@ -196,8 +196,8 @@ function result() {
   const L = level(right.length);
   const report = `Сәлеметсіз бе! НЗМ, БИЛ тегін тест нәтижесі:\n` +
     `Бала: ${S.name}, ${S.grade}-сынып\nНәтиже: ${right.length}/${Q.length} (${L.t})\n` +
-    (right.length ? `Мықты дағдылар: ${right.map(q => q.skill).join("; ")}\n` : "") +
-    (wrong.length ? `Жаттықтыру керек: ${wrong.map(q => q.skill).join("; ")}\n` : "") +
+    (right.length ? `Мықты жағы: ${right.map(q => q.skill).join("; ")}\n` : "") +
+    (wrong.length ? `Көңіл бөлуді қажет етеді: ${wrong.map(q => q.skill).join("; ")}\n` : "") +
     `Нәтижені талдап беруіңізді сұраймын.`;
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(report)}`;
   app.innerHTML = `
