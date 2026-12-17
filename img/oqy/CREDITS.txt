@@ -129,6 +129,6 @@ winter.webp   «Saiga tatarica tatarica 81831036.jpg», Лариса Артем�
 calf2.webp    «Saiga tatarica tatarica 128448849.jpg», Лариса Артемьева, CC0
 many.webp     «Saiga antelope 5.jpg», AlyonaKaptyonkina, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Saiga_antelope_5.jpg
 big.webp      «Saiga tatarica tatarica 81831106 (cropped).jpg», Лариса Артемьева, CC0
-km.webp       өзіміз салған сурет (aitil), web/oqy-art/12-km.svg
+km2.webp      өзіміз салған сурет (aitil), web/oqy-art/12-km.svg
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/12-sticker.svg
 cute.webp     суретті сайт иесі берді (2026-12-17)
