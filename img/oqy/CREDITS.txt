@@ -139,9 +139,9 @@ smile.webp    https://www.pexels.com/photo/36998127/
 shy.webp      https://www.pexels.com/photo/9780689/
 goalie.webp   https://www.pexels.com/photo/37440711/
 class.webp    https://www.pexels.com/photo/7929443/
-alone.webp    https://www.pexels.com/photo/7929412/
-talk.webp     https://www.pexels.com/photo/8422182/
-keeper.webp   https://www.pexels.com/photo/10347890/
-friends.webp  https://www.pexels.com/photo/12961193/
+s1.webp       https://www.pexels.com/photo/7929452/
+s2.webp       https://www.pexels.com/photo/8456131/
+s3.webp       https://www.pexels.com/photo/38122957/
+s4.webp       https://www.pexels.com/photo/8457870/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/13-sticker.svg
 pred.webp     суретті сайт иесі берді (2026-12-18)
