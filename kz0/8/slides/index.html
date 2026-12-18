@@ -514,14 +514,14 @@ span.nq{background:#FBE3EE;color:#B0346A;border-radius:6px;padding:0 3px;font-we
     <div class="tree" id="tree">
       <div class="trunk"></div><div class="star">⭐</div>
       <button class="bb" style="left:50%;top:22%" data-k="шырша" data-r="ёлка">🎄</button>
-      <button class="bb" style="left:40%;top:36%" data-k="қыс" data-r="зима">❄️</button>
+      <button class="bb" style="left:40%;top:36%" data-k="қыс" data-r="зима">🧥</button>
       <button class="bb" style="left:60%;top:36%" data-k="қар" data-r="снег">🌨️</button>
       <button class="bb" style="left:32%;top:52%" data-k="сыйлық" data-r="подарок">🎁</button>
       <button class="bb" style="left:50%;top:50%" data-k="Аяз ата" data-r="Дед Мороз">🎅</button>
-      <button class="bb" style="left:68%;top:52%" data-k="ойыншық" data-r="игрушка">🧸</button>
+      <button class="bb" style="left:68%;top:52%" data-k="ойыншық" data-r="игрушка">🪆</button>
       <button class="bb" style="left:26%;top:69%" data-k="шам" data-r="лампочка, огонёк">💡</button>
       <button class="bb" style="left:42%;top:68%" data-k="мереке" data-r="праздник">🎉</button>
-      <button class="bb" style="left:58%;top:68%" data-k="тілек" data-r="желание">🌠</button>
+      <button class="bb" style="left:58%;top:68%" data-k="тілек" data-r="желание">🤞</button>
       <button class="bb" style="left:74%;top:69%" data-k="шана" data-r="санки">🛷</button>
     </div>
     <div style="width:380px;display:flex;flex-direction:column;gap:12px">
@@ -794,8 +794,8 @@ span.nq{background:#FBE3EE;color:#B0346A;border-radius:6px;padding:0 3px;font-we
     $('sOut').textContent=parts>=ORDER.length?'⛄ Аққала дайын! Керемет!':'✓ Жарайсың!';if(parts>=ORDER.length)$('snow').classList.add('done');sc=null;$('sQ').textContent=parts>=ORDER.length?'Аққала: «Рахмет!» 😊':'Келесі сұрақ!';};
 
   /* 2) шырша */
-  document.querySelectorAll('#tree .bb').forEach(b=>{b.insertAdjacentHTML('beforeend',`<b>${b.dataset.k}</b>`);b.onclick=()=>{b.classList.add('seen');document.querySelectorAll('#tree .bb').forEach(x=>x.classList.toggle('on',x===b));$('tOut').innerHTML=`<b>${b.dataset.k}</b><br><small style="font-size:22px;opacity:.8">${b.dataset.r}</small>`;};});
-  $('tAll').onclick=()=>document.querySelectorAll('#tree .bb').forEach(b=>b.classList.add('seen'));
+  document.querySelectorAll('#tree .bb').forEach(b=>{const l=document.createElement('b');l.textContent=b.dataset.k;l.style.cssText=`position:absolute;left:${b.style.left};top:calc(${b.style.top} + 48px);transform:translateX(-50%);z-index:50;font-size:21px;font-weight:800;background:#fff;border:2px solid #F0B12B;border-radius:999px;padding:2px 12px;white-space:nowrap;visibility:hidden;pointer-events:none`;b.lbl=l;$('tree').appendChild(l);b.onclick=()=>{b.classList.add('seen');l.style.visibility='visible';document.querySelectorAll('#tree .bb').forEach(x=>x.classList.toggle('on',x===b));$('tOut').innerHTML=`<b>${b.dataset.k}</b><br><small style="font-size:22px;opacity:.8">${b.dataset.r}</small>`;};});
+  $('tAll').onclick=()=>document.querySelectorAll('#tree .bb').forEach(b=>{b.classList.add('seen');b.lbl.style.visibility='visible';});
 
   /* 3) болжау */
   document.querySelectorAll('#guess button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
