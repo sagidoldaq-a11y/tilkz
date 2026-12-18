@@ -132,3 +132,15 @@ big.webp      «Saiga tatarica tatarica 81831106 (cropped).jpg», Лариса �
 km2.webp      өзіміз салған сурет (aitil), web/oqy-art/12-km.svg
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/12-sticker.svg
 cute.webp     суретті сайт иесі берді (2026-12-17)
+
+13-сабақ «Жаңа сыныптас» (img/oqy/13/)
+proud.webp    https://www.pexels.com/photo/6256332/
+smile.webp    https://www.pexels.com/photo/36998127/
+shy.webp      https://www.pexels.com/photo/9780689/
+goalie.webp   https://www.pexels.com/photo/37440711/
+class.webp    https://www.pexels.com/photo/7929443/
+alone.webp    https://www.pexels.com/photo/7929412/
+talk.webp     https://www.pexels.com/photo/8422182/
+keeper.webp   https://www.pexels.com/photo/10347890/
+friends.webp  https://www.pexels.com/photo/12961193/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/13-sticker.svg
