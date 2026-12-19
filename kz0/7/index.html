@@ -81,6 +81,9 @@ textarea{width:100%;min-height:120px;border:1.5px solid var(--line);border-radiu
 .tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tile{min-height:50px;min-width:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:21px;font-weight:700}
 .tile.used{visibility:hidden}
+.slots .typing{font-size:21px;font-weight:700;padding:0 4px;border-bottom:2px solid var(--accent);min-height:30px}
+.slots.nokey{animation:nokey .3s}
+@keyframes nokey{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .slots .tile{background:var(--accent-soft);border-color:transparent}
 .slots .ph{color:var(--muted);font-size:15px}
 
@@ -273,6 +276,21 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S)); let pr={}; try{
 
 const app=document.getElementById("app"), ptsEl=document.getElementById("pts"), bar=document.getElementById("bar");
 const sheet=document.getElementById("sheet"), shT=document.getElementById("sh-title"), shX=document.getElementById("sh-text"), shN=document.getElementById("sh-next");
+
+/* ---------- пернетақта: әріп құрайтын тапсырмаларды тінтуірсіз де орындауға болады ---------- */
+let keyHandler=null;
+const HAS_KB=matchMedia("(hover:hover) and (pointer:fine)").matches;
+/* орыс/ағылшын раскладкасы қосулы болса да қазақ әрпі шығады: пернелер қазақ раскладкасының орнымен (ЙЦУКЕН + 2,3,4,5,8,9,0,-,=) */
+const KEYPOS={KeyQ:"й",KeyW:"ц",KeyE:"у",KeyR:"к",KeyT:"е",KeyY:"н",KeyU:"г",KeyI:"ш",KeyO:"щ",KeyP:"з",BracketLeft:"х",BracketRight:"ъ",
+ KeyA:"ф",KeyS:"ы",KeyD:"в",KeyF:"а",KeyG:"п",KeyH:"р",KeyJ:"о",KeyK:"л",KeyL:"д",Semicolon:"ж",Quote:"э",
+ KeyZ:"я",KeyX:"ч",KeyC:"с",KeyV:"м",KeyB:"и",KeyN:"т",KeyM:"ь",Comma:"б",Period:"ю",Backquote:"ё",
+ Digit2:"ә",Digit3:"і",Digit4:"ң",Digit5:"ғ",Digit8:"ү",Digit9:"ұ",Digit0:"қ",Minus:"ө",Equal:"һ"};
+function keyChars(e){ const out=[]; if(e.key&&e.key.length===1&&e.key!==" ") out.push(e.key.toLowerCase()); const p=KEYPOS[e.code]; if(p&&!out.includes(p)) out.push(p); return out; }
+document.addEventListener("keydown",e=>{
+  if(!keyHandler||e.ctrlKey||e.metaKey||e.altKey||e.isComposing||sheet.classList.contains("show")) return;
+  const t=e.target; if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)) return;
+  if(keyHandler(e)) e.preventDefault();
+});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -319,7 +337,7 @@ function current(){
 }
 let tries=0, wrongs=[];
 function taskScreen(){
-  tries=0; wrongs=[];
+  tries=0; wrongs=[]; keyHandler=null;
   const {r,it}=current();
   const n=S.inRetry?`Повтор ${S.qi+1} / ${S.retry.length}`:`${S.qi+1} / ${r.items.length}`;
   const head=`<div class="qhead"><span class="eyebrow">${S.inRetry?"Работа над ошибками":esc(r.title)}</span><span class="qcount">${n}${S.streak>=2?` · <span class="streak">серия ${S.streak} 🔥</span>`:""}</span></div>`;
@@ -379,23 +397,42 @@ function wordsTask(head,it){
 }
 function wireBuild(src,built,need,getStr,target,it,sep,full){
   const slots=document.getElementById("slots"), tiles=document.getElementById("tiles"), chk=document.getElementById("chk"), clr=document.getElementById("clr");
+  let buf="", done=false;
+  const ph=(sep?"Нажимай на слова":"Нажимай на буквы")+(HAS_KB?" или пиши на клавиатуре":"");
   function paint(){
     slots.className="slots";
-    slots.innerHTML=built.length?built.map((i,k)=>`<button class="tile" type="button" data-k="${k}">${esc(src[i])}</button>`).join(""):`<span class="ph">${sep?"Нажимай на слова":"Нажимай на буквы"}</span>`;
+    slots.innerHTML=(built.length||buf)?built.map((i,k)=>`<button class="tile" type="button" data-k="${k}">${esc(src[i])}</button>`).join("")+(buf?`<span class="typing">${esc(buf)}</span>`:""):`<span class="ph">${ph}</span>`;
     tiles.querySelectorAll(".tile").forEach(t=>t.classList.toggle("used",built.includes(+t.dataset.i)));
     chk.disabled=built.length!==need;
     slots.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{built.splice(+t.dataset.k,1); paint();});
   }
-  tiles.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const i=+t.dataset.i; if(built.includes(i))return; built.push(i); paint();});
-  clr.onclick=()=>{built.length=0; paint();};
+  tiles.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const i=+t.dataset.i; if(built.includes(i))return; buf=""; built.push(i); paint();});
+  clr.onclick=()=>{built.length=0; buf=""; paint();};
+  /* пернетақта: әріптерді (сөздерді) теріп жазуға болады; Backspace – соңғысын өшіру, Enter – тексеру */
+  const nw=w=>w.toLowerCase().replace(/[.,!?;:«»"“”—–]/g,"");
+  const free=()=>src.map((_,i)=>i).filter(i=>!built.includes(i));
+  const nokey=()=>{slots.classList.remove("nokey"); void slots.offsetWidth; slots.classList.add("nokey");};
+  const commit=()=>{const i=free().find(i=>nw(src[i])===buf); if(i===undefined) return false; built.push(i); buf=""; paint(); return true;};
+  keyHandler=e=>{
+    if(done) return false;
+    if(e.key==="Enter"){ if(buf){ if(!commit()) nokey(); } else if(!chk.disabled) chk.click(); return true; }
+    if(e.key==="Backspace"){ if(buf) buf=buf.slice(0,-1); else built.pop(); paint(); return true; }
+    if(e.key==="Escape"||e.key==="Delete"){ clr.click(); return true; }
+    if(e.key===" "){ if(sep&&buf&&!commit()) nokey(); return true; }
+    const cs=keyChars(e); if(!cs.length) return false;
+    if(!sep){ for(const c of cs){ const i=free().find(i=>src[i].toLowerCase()===c); if(i!==undefined){ built.push(i); paint(); return true; } } nokey(); return true; }
+    for(const c of cs){ const b=buf+c, m=free().filter(i=>nw(src[i]).startsWith(b)); if(!m.length) continue;
+      buf=b; if(m.every(i=>nw(src[i])===b)) commit(); else paint(); return true; }
+    nokey(); return true;
+  };
   chk.onclick=()=>{
     const ok=getStr()===target;
     if(ok){ slots.classList.add("ok"); lock(); answer(true,it); }
     else{ tries++; wrongs.push(getStr()); slots.classList.add("bad");
       if(tries>=2){ lock(); answer(false,it,getStr(),full||target); }
-      else { softWrong(()=>{built.length=0; paint();}); } }
+      else { softWrong(()=>{built.length=0; buf=""; paint();}); } }
   };
-  function lock(){ tiles.querySelectorAll(".tile").forEach(t=>t.disabled=true); slots.querySelectorAll(".tile").forEach(t=>t.disabled=true); chk.disabled=true; clr.disabled=true; }
+  function lock(){ done=true; tiles.querySelectorAll(".tile").forEach(t=>t.disabled=true); slots.querySelectorAll(".tile").forEach(t=>t.disabled=true); chk.disabled=true; clr.disabled=true; }
   paint();
 }
 
@@ -643,6 +680,7 @@ function snowTask(head,r,it){
       else if(miss>=MAX){ tries=2; [...word].forEach(ch=>got.add(ch)); draw(); answer(false,it,null,word); } });
   };
   draw();
+  keyHandler=e=>{ for(const c of keyChars(e)){ if(!KZ_ABC.includes(c)) continue; const b=app.querySelector(`.abc .tile[data-l="${c}"]`); if(b&&!b.disabled) b.click(); return true; } return false; };
 }
 function huntTask(head,r,it){
   const T=new Set(it.t); let found=0, miss=0;
@@ -777,6 +815,7 @@ function showSheet(kind,title,html,btn,cb){sheet.className="sheet show "+kind; s
 function hideSheet(){sheet.className="sheet";}
 shN.onclick=()=>{const cb=sheetCb; sheetCb=null; if(cb)cb();};
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&sheet.classList.contains("show")&&document.activeElement!==shN){e.preventDefault();shN.click();}});
+
 
 /* ---------- confetti ---------- */
 function confetti(){
