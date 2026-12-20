@@ -22,11 +22,6 @@
   --wa:#1DA851;
   --f:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;
-  --line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;
-  --ok:#4CC593;--ok-soft:#173A2E;--bad:#F2877F;--bad-soft:#3A1F1E;--gold:#F2C14E;--gold-soft:#3A3115;
-}}
 :root[data-theme="dark"]{
   color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;
   --line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;
@@ -44,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .home .ai{color:var(--accent)}
 .prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.themebtn{flex:none;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;display:grid;place-items:center;font-size:18px;line-height:1;padding:0}
 .cnt{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;font-size:15px;min-width:44px;text-align:right}
 main{max-width:680px;margin:0 auto;padding:8px 16px 120px}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -111,9 +107,18 @@ details.text[open] summary::after{content:"Жабу ▴"}
   <a class="home" href="../../" title="Басты бет"><span class="ai">ai</span>til</a>
   <div class="prog" aria-hidden="true"><i id="pbar"></i></div>
   <div class="cnt" id="cnt"></div>
+  <button type="button" class="themebtn" id="themeBtn"></button>
 </div></header>
 <main id="app"></main>
 <div class="bar" id="bar" hidden><div class="in" id="barIn"></div></div>
+<script>
+(function(){
+  const b=document.getElementById("themeBtn");
+  const paint=()=>{const d=document.documentElement.dataset.theme==="dark";b.textContent=d?"☀":"☾";const l=d?"Жарық фон":"Қараңғы фон";b.title=l;b.setAttribute("aria-label",l);};
+  b.addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("tilkz-theme",t);}catch(e){}paint();});
+  paint();
+})();
+</script>
 <script>
 const DIAG = /*__DIAG__*/null;
 const WA = "77082141226";
@@ -158,7 +163,7 @@ function start() {
   <input type="text" id="nm" autocomplete="given-name" maxlength="40" placeholder="Мысалы: Айша" value="${esc(S.name)}">
   <label class="f">Сыныбы</label>
   <div class="grades" role="group" aria-label="Сыныбы">${[4,5,6,7].map(g => `<button type="button" data-g="${g}" aria-pressed="${S.grade===g}">${g}</button>`).join("")}</div>
-  <div class="note"><span aria-hidden="true">💡</span><span>Бала тестті <b>өзі, көмексіз</b> шешсін. Сонда нәтиже шынайы болады.</span></div>`;
+  <div class="note"><span aria-hidden="true">💡</span><span>Бала тестті <b>өзі, көмексіз</b> орындасын. Сонда нәтиже шынайы болады.</span></div>`;
   const nm = document.getElementById("nm");
   const ok = () => { document.getElementById("go").disabled = !(nm.value.trim() && S.grade); };
   nm.oninput = () => { S.name = nm.value.trim(); ok(); };
