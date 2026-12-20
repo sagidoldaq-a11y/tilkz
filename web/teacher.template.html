@@ -100,6 +100,12 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 :root[data-theme="dark"] .pill.mid{background:#3A3215;color:#F2C230}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pill.mid{background:#3A3215;color:#F2C230}}
 .empty{padding:26px;text-align:center;color:var(--muted)}
+.diagcard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:14px 0 18px}
+.kpi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.funnel{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.funnel div{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.funnel i{display:block;height:14px;border-radius:99px;background:var(--accent);min-width:2px}
+.funnel em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 /* Жолақтар */
 .bars{display:grid;gap:10px}
 .bar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 5.5em;gap:12px;align-items:center;font-size:14px}
@@ -268,11 +274,12 @@ const bankLabel = id => { const b=bankById[id]; if(!b) return id; if(b.label) re
   const same=BANKS.filter(x=>x.track===b.track && !BB_BANKS.has(x.bank_id)); return `${tr} · ${same.indexOf(b)+1}-нұсқа`; };
 
 /* ---------- Беттер ---------- */
-function route(){ if(view==="classes") renderClasses(); else if(view==="class") renderClass(); else renderStudent(); window.scrollTo({top:0}); }
+function route(){ if(view==="classes") renderClasses(); else if(view==="class") renderClass(); else if(view==="diag") renderDiag(); else renderStudent(); window.scrollTo({top:0}); }
 const invite = c => `Платформаға кіру сілтемесі: ${location.origin}${location.pathname.replace(/mugalim\/?(index\.html)?$/,"")}nzm-bil/\n«Тіркелу» бетінде сынып кодын енгіз: ${c.code}\nЛогин мен құпиясөзіңді жазып ал, келесі жолы солармен кіресің. Тіркелу үшін ата-анаңнан рұқсат сұра.`;
 
 function renderClasses(){
   app.innerHTML=`<span class="eyebrow">Мұғалім кабинеті</span><h1>Сыныптарым</h1><p class="sub">Оқушы тек сынып коды арқылы тіркеле алады. Кодты және тіркелу сілтемесін оқушыларға жіберіңіз.</p>
+   <div class="panel diagcard"><div><b>Тегін тест</b><div class="meta">Бетті неше адам ашты, неше адам бастады, неше адам аяқтады және әр баланың нәтижесі</div></div><button class="btn primary sm" data-nav="diag">Статистиканы ашу</button></div>
    ${classes.length?`<div class="classes">${classes.map(c=>`<div class="ccard ${c.active?"":"closed"}">
       <h3>${esc(c.name)}</h3><div class="code">${esc(c.code)}</div>
       <div class="meta">${c.n} оқушы · ${c.active?"тіркелу ашық":"тіркелу жабық"} · ашылған күні ${fmtDate(c.created_at)}</div>
@@ -289,6 +296,9 @@ app.addEventListener("click",async e=>{
     c.active=!c.active; toast(c.active?"Тіркелу ашылды":"Тіркелу жабылды. Тіркелген оқушылар бұрынғыдай кіре береді."); route(); }
   if(b.dataset.nav==="classes"){ view="classes"; await loadClasses(); route(); }
   if(b.dataset.nav==="class"){ view="class"; route(); }
+  if(b.dataset.nav==="diag"){ view="diag"; await loadDiag(); route(); }
+  if(b.dataset.dp){ diagP=b.dataset.dp; route(); }
+  if(b.dataset.act==="diagre"){ await loadDiag(); route(); toast("Жаңартылды"); }
   if(b.dataset.tab){ tab=b.dataset.tab; route(); }
   if(b.dataset.sort){ st.sort=b.dataset.sort; route(); }
   if(b.dataset.stu){ stuId=b.dataset.stu; view="student"; route(); }
@@ -403,6 +413,57 @@ function renderStudent(){
       return `<div class="qi"><div class="h"><b>${esc(bankLabel(r.bank_id))} · ${it.number}-${it.bank.track==="oqy"?"тапсырма":"сұрақ"}</b><span>${esc(SKILLS[it.skill]||it.skill)} · ${it.level}-деңгей</span>${stat(r)}</div>
         <div class="stem">${esc(it.stem)}</div><div class="ans">${it.metric?`<span class="k">Нәтиже: ${esc(r.tries.join("; "))}</span>`:r.tries.map(l=>`<span class="w">✗ Таңдағаны: ${esc(it.options[l]||l)}</span>`).join("")+`<span class="k">✓ Дұрыс жауап: ${esc(it.options[it.key])}</span>`}</div></div>`; }).join("")}</div>`
    :`<div class="panel empty">Қате жоқ.</div>`}`;
+}
+
+/* ---------- Тегін тест статистикасы (aitil.kz/nzm-bil/tegin-test/) ---------- */
+let diag=null, diagP="7";
+const TRACK_FROM="2026-12-20";
+const almDay = d => new Date(new Date(d).getTime()+5*3600e3).toISOString().slice(0,10);
+async function loadDiag(){
+  app.innerHTML=`<p class="sub">Жүктеліп жатыр…</p>`;
+  try{
+    const [ev,res,leads]=await Promise.all([
+      fetchAll(()=>sb.from("diag_events").select("day,visitor,event,from_wa").order("id")),
+      fetchAll(()=>sb.from("diag_results").select("created_at,child_name,grade,score,token,lead_id,analysis_sent_at").order("created_at",{ascending:false})),
+      fetchAll(()=>sb.from("wa_leads").select("id,phone,profile_name"))]);
+    diag={ev,res,leads:Object.fromEntries(leads.map(l=>[l.id,l]))};
+  }catch(e){ diag={err:e.message||String(e)}; }
+}
+function renderDiag(){
+  const crumbs=`<div class="crumbs"><button data-nav="classes">← Сыныптарым</button></div>`;
+  if(!diag||diag.err){ app.innerHTML=crumbs+`<p class="err">Деректерді алу мүмкін болмады: ${esc(diag&&diag.err)}</p>`; return; }
+  const today=almDay(Date.now());
+  const since = diagP==="all" ? "0000" : almDay(Date.now()-(+diagP-1)*864e5);
+  const ev=diag.ev.filter(e=>e.day>=since), res=diag.res.filter(r=>almDay(r.created_at)>=since);
+  const uniq = k => new Set(ev.filter(e=>e.event===k).map(e=>e.visitor)).size;
+  const views=uniq("view"), starts=uniq("start"), fins=res.length, fromWa=res.filter(r=>r.token).length;
+  const avg = fins ? (res.reduce((a,r)=>a+r.score,0)/fins).toFixed(1).replace(".",",") : "—";
+  const per = (a,b) => b ? Math.round(100*a/b)+"%" : "—";
+  const mx=Math.max(views,starts,fins,1), bar=(lbl,n,sub)=>`<div><span>${lbl}</span><i style="width:${Math.round(100*n/mx)}%"></i><em>${n}</em></div>`;
+  const periods=[["1","Бүгін"],["7","7 күн"],["30","30 күн"],["all","Барлығы"]];
+  // Күндер бойынша
+  const days={}; const add=(d,k,v)=>{ (days[d] ||= {view:new Set(),start:new Set(),fin:0}); if(k==="fin") days[d].fin++; else days[d][k].add(v); };
+  for(const e of ev) if(e.event!=="finish") add(e.day,e.event,e.visitor);
+  for(const r of res) add(almDay(r.created_at),"fin");
+  const dayRows=Object.keys(days).sort().reverse();
+  const fmtD = d => `${d.slice(8,10)}.${d.slice(5,7)}.${d.slice(0,4)}`;
+  const waOf = r => { const l=r.lead_id&&diag.leads[r.lead_id]; return l ? waLink(l.phone)+(l.profile_name?`<div class="meta">${esc(l.profile_name)}</div>`:"") : (r.token?"WhatsApp":"—"); };
+  app.innerHTML=crumbs+`<span class="eyebrow">НЗМ, БИЛ · тегін тест</span><h1>Тегін тест</h1>
+   <p class="sub">Бетті ашқандар мен бастағандар бір құрылғыдан тәулігіне бір рет саналады. Олар ${fmtD(TRACK_FROM)} бастап есептеледі, ал аяқталған тесттер толық сақталған.</p>
+   <div class="vtabs">${periods.map(([k,t])=>`<button data-dp="${k}" aria-pressed="${diagP===k}">${t}</button>`).join("")}<button data-act="diagre" style="margin-left:auto">↻ Жаңарту</button></div>
+   <div class="kpis">
+    <div class="kpi"><b>${views}</b><span>Бетті ашты</span></div>
+    <div class="kpi"><b>${starts}</b><span>Тестті бастады</span><small>ашқандардың ${per(starts,views)}</small></div>
+    <div class="kpi"><b>${fins}</b><span>Тестті аяқтады</span><small>бастағандардың ${per(fins,starts)}</small></div>
+    <div class="kpi"><b>${avg}</b><span>Орташа нәтиже (10-нан)</span><small>WhatsApp-тан: ${fromWa}</small></div>
+   </div>
+   <div class="panel funnel">${bar("Ашты",views)}${bar("Бастады",starts)}${bar("Аяқтады",fins)}</div>
+   ${dayRows.length?`<h2>Күндер бойынша</h2><div class="tablewrap" style="margin-bottom:18px"><table><thead><tr><th>Күні</th><th>Ашты</th><th>Бастады</th><th>Аяқтады</th></tr></thead><tbody>
+     ${dayRows.map(d=>`<tr><td>${fmtD(d)}${d===today?" · бүгін":""}</td><td class="n">${days[d].view.size}</td><td class="n">${days[d].start.size}</td><td class="n">${days[d].fin}</td></tr>`).join("")}</tbody></table></div>`:""}
+   <h2>Нәтижелер (${fins})</h2>
+   ${fins?`<div class="tablewrap"><table><thead><tr><th>Уақыты</th><th>Баланың аты</th><th>Сыныбы</th><th>Нәтиже</th><th>WhatsApp</th><th>Талдау жіберілді</th></tr></thead><tbody>
+     ${res.map(r=>`<tr><td>${fmtDT(r.created_at)}</td><td><b>${esc(r.child_name)||"—"}</b></td><td class="n">${r.grade??"—"}</td><td class="n">${pill(r.score*10).replace(/\d+%/,r.score+"/10")}</td><td>${waOf(r)}</td><td>${r.analysis_sent_at?fmtDT(r.analysis_sent_at):"—"}</td></tr>`).join("")}</tbody></table></div>`
+   :`<div class="panel empty">Бұл кезеңде тест аяқтаған адам жоқ.</div>`}`;
 }
 
 /* ---------- Оқушының құпиясөзі және өшіру ---------- */

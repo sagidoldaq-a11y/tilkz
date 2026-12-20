@@ -134,6 +134,15 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 // WhatsApp-боттан келген жеке сілтеме: ?t=TOKEN
 try { const t = new URLSearchParams(location.search).get("t"); if (t && /^[A-Z0-9]{8,10}$/.test(t)) { if (S.t !== t) { S.t = t; S.sub = null; } save(); } } catch (e) {}
 const CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+// Статистика: бетті ашу, тестті бастау, аяқтау (бір келуші бір оқиғаны тәулігіне бір рет жазады)
+const SB = /*__SUPABASE__*/null;
+let VID = ""; try { VID = localStorage.getItem("tilkz-vid") || ""; if (!/^[A-Za-z0-9]{12,32}$/.test(VID)) { VID = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => CODE_AB[x % 32]).join(""); localStorage.setItem("tilkz-vid", VID); } } catch (e) { VID = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => CODE_AB[x % 32]).join(""); }
+function track(ev) {
+  if (!SB) return;
+  try { fetch(SB.url + "/rest/v1/rpc/diag_track", {method: "POST", keepalive: true,
+    headers: {"content-type": "application/json", apikey: SB.key},
+    body: JSON.stringify({p_visitor: VID, p_event: ev, p_grade: S.grade || null, p_wa: !!S.t})}).catch(() => {}); } catch (e) {}
+}
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => CODE_AB[x % 32]).join("");
 // Нәтижені серверге бір рет жібереді. S.sub = {code, st: "wait"|"sent"|"saved"|"fail"}
 function submit(onDone) {
@@ -171,7 +180,7 @@ function start() {
     S.grade = +b.dataset.g; app.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); ok();
   });
   setBar(`<button class="btn primary" id="go" type="button">Тестті бастау</button>`);
-  document.getElementById("go").onclick = () => { S.name = nm.value.trim(); S.step = "q"; S.i = 0; save(); render(); };
+  document.getElementById("go").onclick = () => { S.name = nm.value.trim(); S.step = "q"; S.i = 0; save(); track("start"); render(); };
   ok();
 }
 
@@ -258,6 +267,7 @@ function result() {
   </div>
   <p class="muted center foot"><button class="hintbtn" id="again" type="button" style="margin:0">Тестті қайта бастау</button></p>`;
   setBar(sentNow || waiting ? "" : `<a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a>`);
+  if (!S.sub) track("finish");
   if (!S.sub || S.sub.st === "wait") submit(() => { if (S.step === "result") result(); });
   document.getElementById("again").onclick = () => { S = {step: "start", name: S.name, grade: S.grade, t: S.t, i: 0, ans: {}, hints: {}}; save(); render(); };
 }
@@ -266,6 +276,7 @@ function render() {
   progress(); window.scrollTo(0, 0);
   if (S.step === "q") question(); else if (S.step === "result") result(); else start();
 }
+track("view");
 render();
 </script>
 </body>

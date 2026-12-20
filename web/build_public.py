@@ -83,6 +83,8 @@ diag = json.loads((root / "content" / "diag_v1.json").read_text(encoding="utf-8"
 dt = (here / "tegin-test.html").read_text(encoding="utf-8")
 assert dt.count("/*__DIAG__*/null") == 1
 dt = dt.replace("/*__DIAG__*/null", json.dumps(diag, ensure_ascii=False).replace("</", "<\\/"))
+assert dt.count("/*__SUPABASE__*/null") == 1
+dt = dt.replace("/*__SUPABASE__*/null", json.dumps(SUPABASE))
 (out / "tegin-test").mkdir(exist_ok=True)
 (out / "tegin-test" / "index.html").write_text(dt, encoding="utf-8")
 # 2б) Құпиялық саясаты
