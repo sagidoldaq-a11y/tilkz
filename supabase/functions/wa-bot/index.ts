@@ -79,6 +79,21 @@ async function remind() {
   return n;
 }
 
+async function processBody(body: any) {
+  for (const entry of body?.entry ?? []) {
+    for (const ch of entry?.changes ?? []) {
+      const v = ch?.value ?? {};
+      const names: Record<string, string> = {};
+      for (const c of v.contacts ?? []) if (c?.wa_id) names[c.wa_id] = c?.profile?.name ?? "";
+      for (const msg of v.messages ?? []) {
+        if (!msg?.from) continue;
+        const text = msg.text?.body ?? msg.button?.text ?? msg.interactive?.button_reply?.title ?? `[${msg.type}]`;
+        await onMessage(String(msg.from), String(text), names[msg.from] || null, !!msg.referral);
+      }
+    }
+  }
+}
+
 Deno.serve(async (req) => {
   const url = new URL(req.url);
   const key = await cfg("webhook_key");
@@ -86,7 +101,7 @@ Deno.serve(async (req) => {
   const action = url.searchParams.get("action");
 
   if (action === "setup") {
-    const hook = `https://${url.host}/functions/v1/wa-bot?k=${key}`;
+    const hook = `${Deno.env.get("SUPABASE_URL")}/functions/v1/wa-bot?k=${key}`;
     return ok(await setWebhook(hook));
   }
   if (action === "remind") return ok({ reminded: await remind() });
@@ -94,21 +109,10 @@ Deno.serve(async (req) => {
 
   let body: any;
   try { body = await req.json(); } catch { return ok(); }
-  try {
-    for (const entry of body?.entry ?? []) {
-      for (const ch of entry?.changes ?? []) {
-        const v = ch?.value ?? {};
-        const names: Record<string, string> = {};
-        for (const c of v.contacts ?? []) if (c?.wa_id) names[c.wa_id] = c?.profile?.name ?? "";
-        for (const msg of v.messages ?? []) {
-          if (!msg?.from) continue;
-          const text = msg.text?.body ?? msg.button?.text ?? msg.interactive?.button_reply?.title ?? `[${msg.type}]`;
-          await onMessage(String(msg.from), String(text), names[msg.from] || null, !!msg.referral);
-        }
-      }
-    }
-  } catch (e) {
-    await log(null, "sys", "error", "", false, String(e));
-  }
+  // 360dialog 80 мс ішінде 200 жауап күтеді: өңдеуді фонда жүргіземіз
+  const job = processBody(body).catch((e) => log(null, "sys", "error", "", false, String(e)));
+  // deno-lint-ignore no-explicit-any
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(job); else await job;
   return ok();
 });
