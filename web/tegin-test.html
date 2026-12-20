@@ -118,6 +118,7 @@ details.text[open] summary::after{content:"Жабу ▴"}
 const DIAG = /*__DIAG__*/null;
 const WA = "77082141226";
 const KEY = "tilkz-diag-v1";
+const API = "https://yqfepngubehrupkitklr.supabase.co/functions/v1/diag-submit";
 const Q = DIAG.questions, TX = Object.fromEntries(DIAG.texts.map(t => [t.id, t]));
 const app = document.getElementById("app"), bar = document.getElementById("bar"), barIn = document.getElementById("barIn");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -125,6 +126,20 @@ const paras = s => s.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
 let S = {step: "start", name: "", grade: 0, i: 0, ans: {}, hints: {}};
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.ans) S = s; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+// WhatsApp-боттан келген жеке сілтеме: ?t=TOKEN
+try { const t = new URLSearchParams(location.search).get("t"); if (t && /^[A-Z0-9]{8,10}$/.test(t)) { if (S.t !== t) { S.t = t; S.sub = null; } save(); } } catch (e) {}
+const CODE_AB = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), x => CODE_AB[x % 32]).join("");
+// Нәтижені серверге бір рет жібереді. S.sub = {code, st: "wait"|"sent"|"saved"|"fail"}
+function submit(onDone) {
+  if (S.sub && S.sub.st !== "wait") return;
+  if (!S.sub) { S.sub = {code: newCode(), st: "wait"}; save(); }
+  fetch(API, {method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({t: S.t || null, code: S.sub.code, name: S.name, grade: S.grade, ans: S.ans})})
+    .then(r => r.json()).then(j => {
+      if (j && j.ok) S.sub = {code: j.code, st: j.sent ? "sent" : "saved"}; else S.sub.st = "fail";
+    }).catch(() => { S.sub.st = "fail"; }).finally(() => { save(); onDone && onDone(); });
+}
 
 function progress() {
   const done = S.step === "result" ? Q.length : S.step === "q" ? S.i : 0;
@@ -194,10 +209,13 @@ function result() {
   const right = Q.filter(q => S.ans[q.n] === q.answer);
   const wrong = Q.filter(q => S.ans[q.n] !== q.answer);
   const L = level(right.length);
+  const sentNow = S.sub && S.sub.st === "sent";
+  const waiting = !S.sub || S.sub.st === "wait";
   const report = `Сәлеметсіз бе! НЗМ, БИЛ тегін тест нәтижесі:\n` +
     `Бала: ${S.name}, ${S.grade}-сынып\nНәтиже: ${right.length}/${Q.length} (${L.t})\n` +
     (right.length ? `Мықты жағы: ${right.map(q => q.skill).join("; ")}\n` : "") +
     (wrong.length ? `Көңіл бөлуді қажет етеді: ${wrong.map(q => q.skill).join("; ")}\n` : "") +
+    (S.sub && S.sub.st === "saved" ? `Код: ${S.sub.code}\n` : "") +
     `Нәтижені талдап беруіңізді сұраймын.`;
   const wa = `https://wa.me/${WA}?text=${encodeURIComponent(report)}`;
   app.innerHTML = `
@@ -207,9 +225,12 @@ function result() {
     <div class="lvl" style="background:${L.c}">${L.t}</div>
     <p>${L.m}</p>
   </div>
-  <div class="stack">
-    <a class="btn wa block" href="${wa}" target="_blank" rel="noopener">Нәтижені WhatsApp-қа жіберу</a>
-    <p class="muted center" style="font-size:14px;margin:0">Мұғалім нәтижені түсіндіріп, не жаттықтыру керегін айтады. Тегін.</p>
+  <div class="stack">${sentNow
+    ? `<div class="note" style="margin:0;background:var(--ok-soft)"><span aria-hidden="true">✅</span><span><b>Толық талдау WhatsApp-қа жіберілді.</b> Мұғаліммен чатты ашып қараңыз.</span></div>`
+    : waiting
+    ? `<button class="btn wa block" type="button" disabled>Нәтиже сақталуда…</button>`
+    : `<a class="btn wa block" href="${wa}" target="_blank" rel="noopener">Нәтижені WhatsApp-қа жіберу</a>
+    <p class="muted center" style="font-size:14px;margin:0">Толық талдау WhatsApp-қа бірден келеді. Тегін.</p>`}
   </div>
   <div class="card" style="margin-top:18px">
     <h3>Дағдылар бойынша</h3>
@@ -231,8 +252,9 @@ function result() {
     <a class="btn block" href="../">Тренажермен танысу</a>
   </div>
   <p class="muted center foot"><button class="hintbtn" id="again" type="button" style="margin:0">Тестті қайта бастау</button></p>`;
-  setBar(`<a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a>`);
-  document.getElementById("again").onclick = () => { S = {step: "start", name: S.name, grade: S.grade, i: 0, ans: {}, hints: {}}; save(); render(); };
+  setBar(sentNow || waiting ? "" : `<a class="btn wa" href="${wa}" target="_blank" rel="noopener">WhatsApp-қа жіберу</a>`);
+  if (!S.sub || S.sub.st === "wait") submit(() => { if (S.step === "result") result(); });
+  document.getElementById("again").onclick = () => { S = {step: "start", name: S.name, grade: S.grade, t: S.t, i: 0, ans: {}, hints: {}}; save(); render(); };
 }
 
 function render() {
