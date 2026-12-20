@@ -465,6 +465,10 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 
 <script>
 const BANKS = { kk: [/*__BANK__*/null, /*__BANK_L1_V2__*/null, /*__BANK_L1_V3__*/null, /*__BANK_L1_V4__*/null, /*__BANK_L1_V5__*/null, /*__BANK_L1_V6__*/null, /*__BANK_L1_V7__*/null, /*__BANK_L1_V8__*/null, /*__BANK_L1_V9__*/null, /*__BANK_L1_V10__*/null, /*__BANK_L1_V11__*/null, /*__BANK_L1_V12__*/null].filter(Boolean), ru: [/*__BANK_L2__*/null, /*__BANK_L2_V2__*/null, /*__BANK_L2_V3__*/null, /*__BANK_L2_V4__*/null, /*__BANK_L2_V5__*/null, /*__BANK_L2_V6__*/null, /*__BANK_L2_V7__*/null, /*__BANK_L2_V8__*/null, /*__BANK_L2_V9__*/null, /*__BANK_L2_V10__*/null, /*__BANK_L2_V11__*/null].filter(Boolean) };
+/* Қазақ сыныбына орыс сыныбының нұсқалары да беріледі: алдымен орыс сыныбының нұсқалары, одан кейін қазақ сыныбының нұсқалары.
+   Орыс сыныбының тізімі өзгермейді. Бұрынғы (тек қазақ нұсқалары болған) реттік нөмір KK_OWN бойынша оқылады. */
+const KK_OWN = BANKS.kk.slice();
+BANKS.kk = [...BANKS.ru, ...BANKS.kk];
 let BANK = BANKS.kk[0];
 const bankOf = (l, v) => { const a = BANKS[l] || BANKS.kk; return a[v] || a[0]; };
 /* Таңдалған нұсқа bank_id бойынша сақталады (S.vid). Бұрынғы сақтауда тек реттік нөмір (S.vars) болған:
@@ -473,8 +477,10 @@ const OLD_BB = {kk:["kaz-L1-sagidolda-2026-v1","kaz-L1-nis-sample-v1"], ru:["kaz
 function varIdx(l){
   const a=BANKS[l]||BANKS.kk, id=(S.vid||{})[l];
   if(id){ const i=a.findIndex(b=>b.bank_id===id); if(i>=0) return i; }
-  let v=(S.vars||{})[l]||0; const gone=(OLD_BB[l]||[]).filter(x=>!a.some(b=>b.bank_id===x)).length;
-  return Math.max(0, Math.min(a.length-1, v-gone));
+  const own = l==="kk" ? KK_OWN : a;
+  let v=(S.vars||{})[l]||0; const gone=(OLD_BB[l]||[]).filter(x=>!own.some(b=>b.bank_id===x)).length;
+  const ob=own[Math.max(0, Math.min(own.length-1, v-gone))];
+  return Math.max(0, a.indexOf(ob));
 }
 function setVar(l, vi){ (S.vid ||= {})[l]=bankOf(l,vi).bank_id; S.vars[l]=vi; }
 
@@ -1439,7 +1445,7 @@ function variantCard(b, vi){
 }
 function landingHTML(){
   const ru=S.lang==="ru", l2 = BANK.track==="second_language";
-  return `<div class="land-head"><span class="eyebrow">${ru?"Читательская грамотность":"Оқу сауаттылығы"} · ${l2?(ru?"казахский язык как второй":"қазақ тілі (екінші тіл)"):(ru?"казахский язык как первый":"қазақ тілі (бірінші тіл)")}</span>
+  return `<div class="land-head"><span class="eyebrow">${ru?"Читательская грамотность":"Оқу сауаттылығы"}${ru?"":" · қазақ тілі"}${!ru?"":" · "+(l2?(ru?"казахский язык как второй":"қазақ тілі (екінші тіл)"):(ru?"казахский язык как первый":"қазақ тілі (бірінші тіл)"))}</span>
       <h1>НЗМ, БИЛ. Қазақ тілі</h1>
       <p>${ru?"Выбери вариант. После каждого ответа — объяснение и доказательство из текста. В конце — отчёт по навыкам.":"Нұсқаны таңда. Әр жауаптан кейін түсініктеме мен мәтіннен дәлел. Соңында дағдылар бойынша есеп."}</p></div>
     <div class="variants">${(BANKS[S.lang]||BANKS.kk).map(variantCard).join("")}</div>`;
