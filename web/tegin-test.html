@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google" content="notranslate">
 <title>Тегін тест: НЗМ, БИЛ. Қазақ тілі – aitil</title>
-<meta name="description" content="Балаңыздың НЗМ, БИЛ қазақ тілі деңгейін тегін тексеріңіз: 10 сұрақ, 15 минут, дағдылар бойынша нәтиже.">
+<meta name="description" content="Балаңыздың НЗМ, БИЛ қазақ тілі деңгейін тегін тексеріңіз: 10 сұрақ, 20 минут, дағдылар бойынша нәтиже.">
 <meta property="og:title" content="Тегін тест: НЗМ, БИЛ. Қазақ тілі">
-<meta property="og:description" content="10 сұрақ · 15 минут · Тегін. Нәтижесін мұғалім түсіндіреді.">
+<meta property="og:description" content="10 сұрақ · 20 минут · Тегін. Нәтижесін мұғалім түсіндіреді.">
 <meta property="og:image" content="https://aitil.kz/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,6 +70,8 @@ details.text summary::after{content:"Ашу ▾";color:var(--accent);font-size:1
 details.text[open] summary::after{content:"Жабу ▴"}
 .tbody{padding:0 18px 16px;font-size:17px;line-height:1.65;font-family:Georgia,"Times New Roman",serif}
 .tbody p{margin:0 0 12px}
+.tbody p.src{font-family:var(--f);font-size:13px;color:var(--muted);margin:4px 0 0}
+.tbody p.src a{color:var(--accent)}
 .skill{display:inline-block;font-size:13px;font-weight:700;color:var(--muted);background:var(--line);border-radius:8px;padding:4px 10px;margin-bottom:10px}
 .opts{display:grid;gap:10px;margin:6px 0 18px}
 .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:17px;line-height:1.4}
@@ -122,7 +124,7 @@ details.text[open] summary::after{content:"Жабу ▴"}
 <script>
 const DIAG = /*__DIAG__*/null;
 const WA = "77082141226";
-const KEY = "tilkz-diag-v1";
+const KEY = "tilkz-diag-v2";
 const API = "https://yqfepngubehrupkitklr.supabase.co/functions/v1/diag-submit";
 const Q = DIAG.questions, TX = Object.fromEntries(DIAG.texts.map(t => [t.id, t]));
 const app = document.getElementById("app"), bar = document.getElementById("bar"), barIn = document.getElementById("barIn");
@@ -166,8 +168,8 @@ function start() {
   app.innerHTML = `
   <div class="eyebrow">НЗМ, БИЛ · Қазақ тілі</div>
   <h1>Балаңыздың оқу сауаттылығын тегін тексеріңіз</h1>
-  <div class="chips"><span class="chip">10 сұрақ</span><span class="chip">~15 минут</span><span class="chip">Тегін</span></div>
-  <p class="muted">Екі қысқа мәтін және НЗМ, БИЛ емтиханындағыдай сұрақтар. Соңында қай дағды мықты, қайсысын жаттықтыру керек екені көрінеді.</p>
+  <div class="chips"><span class="chip">10 сұрақ</span><span class="chip">~20 минут</span><span class="chip">Тегін</span></div>
+  <p class="muted">Үш мәтін және НЗМ, БИЛ емтиханындағыдай сұрақтар. Соңында қай дағды мықты, қайсысын жаттықтыру керек екені көрінеді.</p>
   <label class="f" for="nm">Баланың аты</label>
   <input type="text" id="nm" autocomplete="given-name" maxlength="40" placeholder="Мысалы: Айша" value="${esc(S.name)}">
   <label class="f">Сыныбы</label>
@@ -189,7 +191,7 @@ function question() {
   const firstOfText = S.i === 0 || Q[S.i - 1].text_id !== q.text_id;
   const sel = S.ans[q.n];
   app.innerHTML = `
-  <details class="text"${firstOfText ? " open" : ""}><summary>Мәтін: «${esc(t.title)}»</summary><div class="tbody">${paras(t.body)}</div></details>
+  <details class="text"${firstOfText ? " open" : ""}><summary>Мәтін: «${esc(t.title)}»</summary><div class="tbody">${paras(t.body)}${t.source_url ? `<p class="src">Дереккөз: <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name)}</a></p>` : ""}</div></details>
   <span class="skill">${esc(q.skill)}</span>
   <h2>${S.i + 1}. ${esc(q.stem)}</h2>
   ${S.hints[q.n] ? `<div class="hint">💡 ${esc(q.hint)}</div>` : `<button class="hintbtn" id="hb" type="button">💡 Кеңес керек пе?</button>`}
