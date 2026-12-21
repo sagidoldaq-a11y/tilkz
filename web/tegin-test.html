@@ -124,12 +124,12 @@ details.text[open] summary::after{content:"Жабу ▴"}
 <script>
 const DIAG = /*__DIAG__*/null;
 const WA = "77082141226";
-const KEY = "tilkz-diag-v2";
+const KEY = "tilkz-" + DIAG.id;
 const API = "https://yqfepngubehrupkitklr.supabase.co/functions/v1/diag-submit";
 const Q = DIAG.questions, TX = Object.fromEntries(DIAG.texts.map(t => [t.id, t]));
 const app = document.getElementById("app"), bar = document.getElementById("bar"), barIn = document.getElementById("barIn");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const paras = s => s.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("");
+const paras = s => s.split(/\n\n+/).map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</p>`).join("");
 let S = {step: "start", name: "", grade: 0, i: 0, ans: {}, hints: {}};
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.ans) S = s; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -191,7 +191,7 @@ function question() {
   const firstOfText = S.i === 0 || Q[S.i - 1].text_id !== q.text_id;
   const sel = S.ans[q.n];
   app.innerHTML = `
-  <details class="text"${firstOfText ? " open" : ""}><summary>Мәтін: «${esc(t.title)}»</summary><div class="tbody">${paras(t.body)}${t.source_url ? `<p class="src">Дереккөз: <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name)}</a></p>` : ""}</div></details>
+  <details class="text"${firstOfText ? " open" : ""}><summary>Мәтін: «${esc(t.title)}»</summary><div class="tbody">${paras(t.body)}${t.source_url ? `<p class="src">Дереккөз: <a href="${esc(t.source_url)}" target="_blank" rel="noopener">${esc(t.source_name)}</a></p>` : t.source_name ? `<p class="src">Дереккөз: ${esc(t.source_name)}</p>` : ""}</div></details>
   <span class="skill">${esc(q.skill)}</span>
   <h2>${S.i + 1}. ${esc(q.stem)}</h2>
   ${S.hints[q.n] ? `<div class="hint">💡 ${esc(q.hint)}</div>` : `<button class="hintbtn" id="hb" type="button">💡 Кеңес керек пе?</button>`}
