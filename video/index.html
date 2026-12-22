@@ -136,25 +136,26 @@ function showError(){
   app.innerHTML=`<section class="card center"><p style="margin:0">Байланыс жоқ.</p><button class="btn primary" type="button">Қайталау</button></section>`;
   app.querySelector("button").onclick=()=>location.reload();
 }
-/* Сабақтардың атауын бәрі көреді; видео, тест және талдау – тек курсты сатып алғандарға (тексеру дерекқорда) */
+/* Сабақтардың атауын бәрі көреді; ашық (free) сабақ бәріне толық ашылады, қалғаны – тек курсты сатып алғандарға (тексеру дерекқорда) */
 async function enter(user){
   USER=user;
   window.aitilAccountAuto?.(document.getElementById("acct"),{lang:"kk",sb,login:"#login"});
   OPEN=!!user&&!!await ask(sb.rpc("has_course"));
-  LESSONS=OPEN?await ask(sb.from("course_lessons").select("n,title,youtube_id,published").order("n")):await ask(sb.rpc("course_outline"));
+  const [mine,all]=await Promise.all([ask(sb.from("course_lessons").select("n,title,youtube_id,published").order("n")),OPEN?null:ask(sb.rpc("course_outline"))]);
+  LESSONS=OPEN?mine:all.map(l=>mine.find(m=>m.n===l.n)||{...l,locked:true});
   await route();
 }
 async function route(){
   const me=++nav, n=+(location.hash.match(/^#(\d+)$/)||[])[1], L=LESSONS.find(x=>x.n===n);
   if(location.hash==="#login"&&!USER){showLogin();return;}
   NEXT=L?location.hash:"";
-  try{ if(L) await (OPEN?showLesson(L,me):showLocked(L)); else await showList(me); }catch(e){console.warn(e);if(me===nav)showError();}
+  try{ if(L) await (L.locked?showLocked(L):showLesson(L,me)); else await showList(me); }catch(e){console.warn(e);if(me===nav)showError();}
 }
 async function showList(me){
-  const rows=!OPEN?[]:await ask(sb.from("course_attempts").select("lesson_n,score,total").eq("user_id",USER.id).order("id"));
+  const rows=!USER?[]:await ask(sb.from("course_attempts").select("lesson_n,score,total").eq("user_id",USER.id).order("id"));
   if(me!==nav)return;
   const last={};for(const r of rows)last[r.lesson_n]=r;
-  app.innerHTML=`<p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1><ol class="path">${LESSONS.map(l=>`<li><a href="#${l.n}"><span class="num" aria-hidden="true">${l.n}</span><span>${l.n}-сабақ. ${esc(l.title)}</span>${!OPEN?LOCK:l.published?last[l.n]?`<span class="chip">${last[l.n].score}/${last[l.n].total}</span>`:"":`<span class="chip wait">Оқушыға жабық</span>`}</a></li>`).join("")}</ol>${OPEN?"":`<div class="buy">${buy}</div>`}`;
+  app.innerHTML=`<p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1><ol class="path">${LESSONS.map(l=>`<li><a href="#${l.n}"><span class="num" aria-hidden="true">${l.n}</span><span>${l.n}-сабақ. ${esc(l.title)}</span>${l.locked?LOCK:l.published?last[l.n]?`<span class="chip">${last[l.n].score}/${last[l.n].total}</span>`:OPEN?"":`<span class="chip">Ашық</span>`:`<span class="chip wait">Оқушыға жабық</span>`}</a></li>`).join("")}</ol>${OPEN?"":`<div class="buy">${buy}</div>`}`;
   document.title=COURSE+" — видеокурс | aitil";scrollTo(0,0);
 }
 async function showLesson(L,me){
@@ -166,7 +167,7 @@ async function showLesson(L,me){
   renderTest(L,items,res);
 }
 function renderTest(L,items,res){
-  const box=document.getElementById("test"),qs=items.filter(i=>i.kind==="question"),key=`course-draft:${USER.id}:${L.n}`;
+  const box=document.getElementById("test"),qs=items.filter(i=>i.kind==="question"),key=`course-draft:${USER?.id||"guest"}:${L.n}`;
   let draft={};if(!res)try{draft=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){}
   const by={};for(const r of res?.items||[])by[r.pos]=r;
   /* html – мұғалімнің өз мәтіні, дерекқорға енгізгенде тек b, i, u, p, div, br тегтері қалдырылған */
@@ -178,7 +179,7 @@ function renderTest(L,items,res){
       const c=r?k===r.correct?"good":k===r.choice?"bad":"":"";
       return `<label class="opt ${c}"><input type="radio" name="q${i.pos}" value="${k}" ${r?`disabled ${k===r.choice?"checked":""}`:draft[i.pos]===k?"checked":""}><span>${esc(o)}</span>${c==="good"?"<b>✓ Дұрыс</b>":c==="bad"?"<b>✗ Қате</b>":""}</label>`;}).join("")}
       ${r?feedback(r):""}</fieldset>`;}).join("")
-   +(res?"":`<p class="err" role="alert"></p><button class="btn primary wide" type="submit">Тапсыру</button>`)+`</form>`;
+   +(res?"":`<p class="err" role="alert"></p><button class="btn primary wide" type="submit">Тапсыру</button>`)+`</form>`+(res&&!OPEN?buy:"");
   const form=box.querySelector("form");
   if(res){document.getElementById("again").onclick=()=>{renderTest(L,items,null);document.querySelector("h2.test").scrollIntoView();};return;}
   form.addEventListener("change",e=>{const fs=e.target.closest("fieldset");fs.classList.remove("miss");draft[fs.dataset.pos]=+e.target.value;try{localStorage.setItem(key,JSON.stringify(draft));}catch(x){}});
