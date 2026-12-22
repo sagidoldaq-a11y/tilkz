@@ -34,7 +34,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
 :focus-visible{outline:3px solid #FFC93C;outline-offset:3px;border-radius:8px}
 [hidden]{display:none!important}
-.top{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;display:flex;align-items:center}
+.top{max-width:720px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top,0px)) 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:24px 20px 60px}
@@ -61,7 +61,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 </style>
 </head>
 <body>
-<header class="top"><a class="logo" href="../"><span>ai</span>til</a></header>
+<header class="top"><a class="logo" href="../"><span>ai</span>til</a><span class="acc" id="acct"></span></header>
 <main>
   <p class="eyebrow">Курс для русских классов</p>
   <h1 lang="kk">Қазақша. Старт</h1>
@@ -186,6 +186,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   <p class="teacher">Автор курса: Казбек Сагидолда, учитель казахского языка. Вопросы: <a href="https://wa.me/77082141226" target="_blank" rel="noopener">WhatsApp</a> (+7 708 214 12 26)</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <script>
 /* Орындалған үй тапсырмалары: алдымен осы құрылғыдағы оқушының өз белгісі, содан кейін сервердегі нәтиже
    (басқа құрылғыда орындалған тапсырма да осында көрінеді). Белгі әр оқушыға бөлек: kz0-progress:<user_id>. */
@@ -193,13 +194,14 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   const SB_CFG=/*__SUPABASE__*/null, N=[0,1,2,3,4,5];
   const show=(n,txt)=>{ const d=document.getElementById("done"+n), s=document.getElementById("score"+n); if(!d||!s) return; d.hidden=false; s.textContent=txt; };
   const localOf=uid=>{ try{ return JSON.parse(localStorage.getItem("kz0-progress:"+uid)||"{}")||{}; }catch(e){ return {}; } };
+  let sb=null; try{ if(SB_CFG&&window.supabase) sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}}); }catch(e){}
+  window.aitilAccountAuto?.(document.getElementById("acct"),{lang:"ru",cfg:SB_CFG,sb,login:"../nzm-bil/"});
   let uid=null; try{ const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null"); uid=(a&&a.user&&a.user.id)||null; }catch(e){}
   if(!uid) return;                                   // кірмеген қонақ: белгі көрсетілмейді
   let local=localOf(uid);
   N.forEach(n=>{ if((local["hw"+n]||0)>0) show(n,"лучший результат: "+local["hw"+n]); });
-  if(!SB_CFG||!window.supabase) return;
+  if(!sb) return;
   try{
-    const sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
     const {data:{session}}=await sb.auth.getSession(); if(!session) return;
     if(session.user.id!==uid){ local=localOf(session.user.id); }
     const {data,error}=await sb.from("attempts").select("bank_id,first_correct,total")

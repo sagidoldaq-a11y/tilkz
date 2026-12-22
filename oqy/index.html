@@ -233,6 +233,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   <p class="teacher">Тренажер авторы: Қазбек Сағидолда, қазақ тілі мен әдебиеті мұғалімі. Сұрақтар: <a href="https://wa.me/77082141226" target="_blank" rel="noopener">WhatsApp</a> (+7 708 214 12 26)</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <script>
 const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app";
 const $=s=>document.querySelector(s);
@@ -244,8 +245,7 @@ function closeLogin(){$("#loginBox").hidden=true;if(location.hash==="#login")his
 async function showUser(user){
   let p=null;try{const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle();p=r.data;}catch(e){}
   const name=p?p.first_name:"";
-  $("#acct").innerHTML=`<span>${name?name.replace(/[&<>"']/g,""):"Кірдің"}</span><button class="btn sm" type="button" id="outBtn">Шығу</button>`;
-  $("#outBtn").addEventListener("click",async()=>{try{await sb.auth.signOut();}catch(e){}location.reload();});
+  window.aitilAccount?.($("#acct"),{user,name,lang:"kk",sb});
   const hi=$("#hello");hi.hidden=false;hi.textContent=(name?"Сәлем, "+name+"! ":"")+"Нәтижелерің мұғаліміңе жіберіледі.";
   try{const r=await sb.from("answers").select("item_id,tries").eq("user_id",user.id).like("item_id","oqy%-hot");
     const best={};for(const a of r.data||[]){const n=+a.item_id.match(/^oqy(\d+)/)[1],v=parseInt(a.tries[0]);if(v&&(!best[n]||v>best[n]))best[n]=v;}

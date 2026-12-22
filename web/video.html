@@ -45,6 +45,7 @@ body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-sy
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bad:#F58A80;--bad-soft:#3D1F1F}}
 :root[data-theme="dark"]{--bad:#F58A80;--bad-soft:#3D1F1F}
 .err{color:var(--bad)}
+.login form,.login label{min-width:0}.login input{width:100%;min-width:0}
 .logo{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
 .logo span{color:var(--accent)}
 main{max-width:720px;margin:0 auto;padding:24px 20px 60px}
@@ -92,6 +93,7 @@ legend{padding:0;font-size:18px;line-height:1.45;font-weight:600;margin-bottom:1
 <header class="top"><a class="logo" href="../"><span>ai</span>til</a><span class="acct" id="acct"></span></header>
 <main id="app" aria-live="polite"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <script>
 /* Сабақтың мазмұны осы бетте жоқ: ол тек рұқсаты бар оқушыға дерекқордан келеді (supabase/008_video_course.sql) */
 const SB_CFG=/*__SUPABASE__*/null, LOGIN_DOMAIN="oqushy.tilkz.app";
@@ -130,8 +132,7 @@ function showError(){
 }
 async function enter(user){
   USER=user;
-  document.getElementById("acct").innerHTML=`<button class="btn sm" type="button">Шығу</button>`;
-  document.querySelector("#acct button").onclick=async()=>{try{await sb.auth.signOut();}catch(e){}location.reload();};
+  window.aitilAccountAuto?.(document.getElementById("acct"),{lang:"kk",sb});
   if(!await ask(sb.rpc("has_course"))){showLocked();return;}
   LESSONS=await ask(sb.from("course_lessons").select("n,title,youtube_id,published").order("n"));
   addEventListener("hashchange",route);await route();

@@ -6,7 +6,9 @@ here = pathlib.Path(__file__).parent
 root = here.parent
 
 # 1) Визитка
-shutil.copyfile(here / "home.html", root / "index.html")
+#    (басты бет төменде жазылады: оған Supabase баптауы керек)
+#    account.js – барлық беттегі «Кіру / есім / Шығу»
+shutil.copyfile(here / "account.js", root / "account.js")
 
 # 2) Тест беті
 bank = json.loads((root / "content" / "bank_v1.json").read_text(encoding="utf-8"))
@@ -50,10 +52,12 @@ head = ('<!doctype html><html lang="kk" translate="no"><head><meta charset="utf-
         '<meta property="og:description" content="Оқу сауаттылығы бойынша онлайн жаттықтырғыш. Автор: Қазбек Сағидолда">'
         '<meta property="og:image" content="https://aitil.kz/img/og.jpg">'
         '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>'
+        '<script src="../account.js"></script>'
         '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
         '</head><body>')
 out = root / "nzm-bil"
 out.mkdir(exist_ok=True)
+(root / "index.html").write_text((here / "home.html").read_text(encoding="utf-8").replace("/*__SUPABASE__*/null", json.dumps(SUPABASE)), encoding="utf-8")
 (out / "index.html").write_text(head + body + "</body></html>", encoding="utf-8")
 # 2а) Сынақ беті: орыс сыныптарына арналған тек 1-нұсқа (сатып алмас бұрын көріп шығуға).
 #     Бетке басқа нұсқалар мүлде енгізілмейді; тіл ауыстырылса да сол бір нұсқа көрінеді. Тіркелу жоқ.
@@ -75,7 +79,7 @@ demo = demo.replace("</style>", ".brand a.home{font-family:var(--f-ui);font-weig
                                  ".brand a.home .ai{color:var(--accent);font:inherit;letter-spacing:inherit}\n"
                                  "@media (max-width:880px){.brand a.home{font-size:19px}}\n@media (orientation:landscape) and (max-height:520px){.brand a.home{font-size:18px}}\n</style>", 1)
 demo = demo.replace("<title>aitil</title>", "<title>НЗМ, БИЛ. Қазақ тілі – aitil</title>", 1)
-demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{if(!localStorage.getItem("tilkz-probnyi")){localStorage.setItem("tilkz-lang","ru");localStorage.setItem("tilkz-probnyi","1")}}catch(e){}</script>', 1)
+demo_head = head.replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../account.js"></script>', '').replace('<html lang="kk"', '<html lang="ru"').replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta name="robots" content="noindex"><script>try{if(!localStorage.getItem("tilkz-probnyi")){localStorage.setItem("tilkz-lang","ru");localStorage.setItem("tilkz-probnyi","1")}}catch(e){}</script>', 1)
 (out / "probnyi").mkdir(exist_ok=True)
 (out / "probnyi" / "index.html").write_text(demo_head + demo + "</body></html>", encoding="utf-8")
 # 2в) Тегін диагностикалық тест (Facebook жарнамасы → WhatsApp): тіркелусіз, 10 сұрақ, content/diag_v3.json

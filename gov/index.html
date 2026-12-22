@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;500;600;700;800&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <style>
 /* Курс бетінің (nzm-bil) түстері мен қаріптері */
 :root{
@@ -148,11 +149,9 @@ audio{width:100%}
 .af input{font:inherit;font-weight:400;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:12px;min-height:48px;caret-color:auto}
 .af .hint{font-weight:400;font-size:13.5px;color:var(--muted)}
 .af .err{color:var(--bad);font-size:14.5px;margin:0;min-height:1em}
-.userbtn{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--muted);max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:560px){
   body{font-size:16.5px} h1{font-size:26px} h2{font-size:21px} .prompt{font-size:20px}
   .tabs button{font-size:12.5px;padding:7px 4px} .flip .kk{font-size:27px} .flip .ru{font-size:23px}
-  .userbtn{max-width:40vw}
 }
 
 /* 2-сабақ: блиц, сұрақ түрлері, құлыпталған сабақ, дереккөздер */
@@ -165,12 +164,13 @@ audio{width:100%}
 .sources b{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
 .sources a{color:var(--accent);text-decoration:none}
 .sources a:hover{text-decoration:underline}
+@media (max-width:380px){.top .seg button{padding-inline:7px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="../" title="aitil"><span class="ai">ai</span>til</a>
-  <button type="button" class="userbtn" id="user" hidden></button>
+  <span class="acc" id="user" hidden></span>
   <button type="button" class="icon" id="themeBtn" aria-label="Тақырып">☾</button>
   <div class="seg" role="group" aria-label="Interface language"><button type="button" data-lang="kk">ҚАЗ</button><button type="button" data-lang="ru">РУС</button></div>
 </div></header>
@@ -281,7 +281,7 @@ function render(){
   setLesson(S.lesson);
   document.documentElement.lang=S.lang;
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===S.lang));
-  const ub=document.getElementById("user"); ub.hidden=!USER; ub.textContent = USER ? "👤 "+USER.name : "";
+  const ub=document.getElementById("user"); window.aitilAccount?.(ub,{user:USER,name:USER&&USER.name.split(" ")[0],lang:S.lang,sb});
   app.innerHTML = (sb && !USER) ? authHTML() : S.view==="lesson" ? lessonHTML() : homeHTML();
   window.scrollTo({top:0});
 }
@@ -625,18 +625,6 @@ app.addEventListener("submit", async e=>{
     authBusy=false; await enterAs(data.user);
   }catch(err){ console.warn(err); fail(t.e.net); }
 });
-/* Аккаунт мәзірі: бетті бұғаттайтын confirm() орнына шағын мәзір */
-document.getElementById("user").addEventListener("click", e=>{
-  e.stopPropagation(); let m=document.getElementById("userMenu"); if(m){ m.remove(); return; }
-  const r=e.currentTarget.getBoundingClientRect();
-  m=document.createElement("div"); m.id="userMenu"; m.setAttribute("role","menu");
-  m.style.cssText="position:fixed;z-index:40;background:var(--panel);border-radius:14px;box-shadow:0 12px 32px -12px rgba(22,35,58,.35);padding:6px;top:"+(r.bottom+8)+"px;right:"+Math.max(8,innerWidth-r.right)+"px";
-  m.innerHTML=`<button type="button" class="btn" role="menuitem" id="signOut">${T().out}</button>`;
-  document.body.appendChild(m);
-  const so=m.querySelector("#signOut"); so.onclick=async()=>{ try{ await sb.auth.signOut(); }catch(err){} location.reload(); }; so.focus();
-});
-document.addEventListener("click",e=>{ const m=document.getElementById("userMenu"); if(m && !m.contains(e.target)) m.remove(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const m=document.getElementById("userMenu"); if(m) m.remove(); } });
 async function enterAs(u){
   const {data:p}=await sb.from("students").select("first_name,last_name").eq("user_id",u.id).maybeSingle();
   const md=u.user_metadata||{};

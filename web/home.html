@@ -233,7 +233,7 @@ footer{background:var(--deep);color:#FFFFFF}
       <button type="button" data-lang="kk" aria-pressed="true">ҚАЗ</button>
       <button type="button" data-lang="ru" aria-pressed="false">РУС</button>
     </div>
-    <a class="btn sm" href="nzm-bil/" data-t="start">Бастау</a>
+    <span class="acc" id="acct"></span>
   </div>
 </header>
 
@@ -395,9 +395,10 @@ footer{background:var(--deep);color:#FFFFFF}
   <div class="wrap legal">© 2026 <span data-t="name">Қазбек Сағидолда</span> · <a href="privacy/" data-t="policy">Құпиялық саясаты</a></div>
 </footer>
 
+<script src="account.js"></script>
 <script>
 const T={
- kk:{nTrainer:"Тренажер",nCourse:"Видео-курс",nTeacher:"Мұғалім",nFaq:"Сұрақтар",start:"Бастау",
+ kk:{nTrainer:"Тренажер",nCourse:"Видео-курс",nTeacher:"Мұғалім",nFaq:"Сұрақтар",
   kicker:"НЗМ, БИЛ. Қазақ тілі",h1:"Шынайы емтиханға ұқсас тесттер",lead:"Оқу сауаттылығының онлайн-тренажері. Әр жауаптың дәлелі мәтіннен көрсетіледі.",cta:"Тренажерді бастау",cta2:"Видео-курс",
   pr1:"нұсқа",pr2:"сұрақ",pr3:"оқушы дайындалды",
   dTry:"Қазір байқап көр",dSkill:"Астарлы ойды түсіндіру",dHint:"Жауапты таңда.",dNo:"Дұрыс емес. Мәтінге қайта қара: атақ қашан келді?",dYes:"Дұрыс. Атақ соғыстан алпыс жыл өткен соң келді. Дәлелі мәтінде белгіленді.",dGo:"Толық тестке өту",
@@ -412,7 +413,7 @@ const T={
   ft:"Сұрағыңыз бар ма?",fs:"Мұғалімнің өзі жауап береді.",wa:"WhatsApp-қа жазу",policy:"Құпиялық саясаты",
   waText:"Сәлеметсіз бе! aitil.kz бойынша сұрағым бар.",waKid:"Сәлеметсіз бе! Оқушыға арналған сабақтардың бағасы мен кестесін білгім келеді.",waAdult:"Сәлеметсіз бе! Ересектерге арналған сабақтардың бағасы мен кестесін білгім келеді.",waCo:"Сәлеметсіз бе! Компанияға арналған оқыту туралы білгім келеді.",
   title:"Қазақ тілі курсы онлайн — НЗМ, БИЛ дайындық | Қазбек Сағидолда"},
- ru:{nTrainer:"Тренажёр",nCourse:"Видеокурс",nTeacher:"Учитель",nFaq:"Вопросы",start:"Начать",
+ ru:{nTrainer:"Тренажёр",nCourse:"Видеокурс",nTeacher:"Учитель",nFaq:"Вопросы",
   kicker:"НИШ, БИЛ. Казахский язык",h1:"Готовься к экзамену как на экзамене",lead:"Онлайн-тренажёр читательской грамотности. Каждый ответ подтверждён текстом.",cta:"Начать тренажёр",cta2:"Видеокурс",
   pr1:"вариантов",pr2:"вопросов",pr3:"учеников подготовлено",
   dTry:"Попробуй прямо сейчас",dSkill:"Понимание подтекста",dHint:"Выбери ответ.",dNo:"Неверно. Посмотри в текст ещё раз: когда пришло звание?",dYes:"Верно. Звание пришло через шестьдесят лет после войны. Доказательство выделено в тексте.",dGo:"Перейти к полному тесту",
@@ -442,7 +443,7 @@ function render(){
   document.querySelectorAll("[data-wa]").forEach(a=>{a.href=WA+encodeURIComponent(L[a.dataset.wa]);});
   document.querySelectorAll("[data-only]").forEach(el=>{el.hidden=el.dataset.only!==lang;});
 }
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]"); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem("tilkz-lang",lang);}catch(e){} render();});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("[data-lang]"); if(!b) return; lang=b.dataset.lang; try{localStorage.setItem("tilkz-lang",lang);}catch(e){} acct?.lang(lang); render();});
 // Мысал сұрақ: қате жауаптан кейін қайта таңдауға болады, дұрыс жауапта дәлел мәтіннен белгіленеді
 demo.addEventListener("click",e=>{
   const o=e.target.closest(".opt"); if(!o) return;
@@ -454,6 +455,7 @@ demo.addEventListener("click",e=>{
 });
 const top_=document.getElementById("top");
 addEventListener("scroll",()=>top_.classList.toggle("stuck",scrollY>8),{passive:true});
+const acct=window.aitilAccountAuto?.(document.getElementById("acct"),{lang,cfg:/*__SUPABASE__*/null,login:"nzm-bil/"});
 render();
 </script>
 </body>

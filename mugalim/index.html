@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=Noto+Sans:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <style>
 :root{
   --paper:#F4F6F9; --panel:#FFFFFF; --ink:#18212E; --muted:#596476; --line:#DCE1E8;
@@ -148,7 +149,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <header class="top"><div class="wrap">
   <div class="brand"><a href="../"><span class="ai">ai</span>til</a><span>Мұғалім кабинеті</span></div>
   <a class="btn sm" id="stuBtn" href="../nzm-bil/" hidden title="Тестті оқушы көзімен тапсырып көру">Оқушы ретінде тексеру</a>
-  <button class="btn sm" id="outBtn" type="button" hidden>Шығу</button>
+  <span class="acc" id="acct" hidden></span>
   <button type="button" class="themebtn" id="themeBtn"></button>
 </div></header>
 <main class="wrap" id="app"></main>
@@ -225,11 +226,10 @@ app.addEventListener("submit",async e=>{
   if(error) return fail("Пошта не құпиясөз қате.");
   start(d.user);
 });
-document.getElementById("outBtn").onclick=async()=>{ await sb.auth.signOut(); location.reload(); };
 
 async function start(user){
   const {data:t}=await sb.from("teachers").select("user_id").eq("user_id",user.id).maybeSingle();
-  document.getElementById("outBtn").hidden=false;
+  window.aitilAccount?.(document.getElementById("acct"),{user,teacher:!!t,name:user.email,lang:"kk",sb});
   if(!t){ app.innerHTML=`<div class="auth panel"><h2>Бұл бет тек мұғалімдерге арналған</h2><p class="sub">Сіз оқушы ретінде кірдіңіз. Тест тапсыру үшін курс бетіне өтіңіз.</p><a class="btn primary" href="../nzm-bil/">Курс бетіне өту</a></div>`; return; }
   ME=user; document.getElementById("stuBtn").hidden=false; await loadClasses(); route();
 }
