@@ -79,7 +79,7 @@ legend{padding:0;font-size:18px;line-height:1.45;font-weight:600;margin-bottom:1
 .done .opt.bad{border-color:var(--bad);background:var(--bad-soft)}
 .opt b{margin-left:auto;font-size:14px;white-space:nowrap}.opt.good b{color:var(--ok)}.opt.bad b{color:var(--bad)}
 .fb{background:var(--gold-soft);border-radius:16px;padding:16px 18px;font-size:16px;line-height:1.55;margin-top:12px;overflow-wrap:anywhere}
-.fb div:first-child{white-space:pre-line}.fb .video{margin-top:12px}
+.fb.ok{background:var(--ok-soft)}.fb div:first-child{white-space:pre-line}.fb .video{margin-top:12px}
 .miss legend{color:var(--bad)}
 .score{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .score strong{font-size:34px;letter-spacing:-.02em}
@@ -187,8 +187,9 @@ function renderTest(L,items,res){
   });
 }
 function feedback(r){
-  const t=r.feedback||(r.choice===r.correct?r.praise:null);
-  return t?`<div class="fb"><div>${esc(t)}</div>${r.youtube_id?embed(r.youtube_id,t):""}</div>`:"";
+  /* Google Forms-тағыдай: дұрыс жауапқа – мақтау сөз, қате жауапқа – талдау (бейнетүсіндірмесімен) */
+  if(r.choice===r.correct) return r.praise?`<div class="fb ok"><div>${esc(r.praise)}</div></div>`:"";
+  return r.feedback?`<div class="fb"><div>${esc(r.feedback)}</div>${r.youtube_id?embed(r.youtube_id,r.feedback):""}</div>`:"";
 }
 (async()=>{
   if(!SB_CFG||!window.supabase){showError();return;}
