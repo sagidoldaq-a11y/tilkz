@@ -61,6 +61,8 @@ h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 22px;text-
 .num{width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:20px}
 .chip{background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:4px 11px;font-size:14px;font-weight:800;white-space:nowrap}
 .chip.wait{background:var(--gold-soft);color:var(--ink)}
+.lock{color:var(--muted);flex:none}.center .lock{width:36px;height:36px;color:var(--accent)}
+.buy{position:sticky;bottom:0;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 26%)}
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-decoration:none;font-size:16px}
 .video{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0E1626}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -86,7 +88,7 @@ legend{padding:0;font-size:18px;line-height:1.45;font-weight:600;margin-bottom:1
 .center{text-align:center;display:grid;gap:16px;justify-items:center;padding:36px 22px}
 .center h1{margin:0;font-size:28px}
 .alt{margin:14px 0 0;text-align:center}.alt a{color:var(--accent);font-weight:700}
-@media (max-width:480px){h1{font-size:28px}main{padding-inline:16px}.path a{grid-template-columns:44px 1fr}.path .chip{grid-column:2;justify-self:start}.num{width:44px;height:44px}}
+@media (max-width:480px){h1{font-size:28px}main{padding-inline:16px}.path a{grid-template-columns:44px 1fr}.path a:has(.lock){grid-template-columns:44px 1fr auto}.path .chip{grid-column:2;justify-self:start}.num{width:44px;height:44px}}
 </style>
 </head>
 <body>
@@ -102,12 +104,12 @@ const app=document.getElementById("app"), COURSE="НЗМ, БИЛ. Қазақ т�
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
 const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const ph=normPhone(v);if(ph)v=ph;}return v+"@"+LOGIN_DOMAIN;};
-let sb=null, USER=null, LESSONS=[], nav=0;
+let sb=null, USER=null, OPEN=false, LESSONS=[], nav=0, NEXT="";   // OPEN – курс осы адамға ашық па; NEXT – кіргеннен кейін ашылатын сабақ
 const embed=(id,title)=>`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(id)}?rel=0" title="${esc(title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 const ask=async q=>{const {data,error}=await q;if(error)throw error;return data;};
 
 function showLogin(){
-  app.innerHTML=`<p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1>
+  app.innerHTML=`<a class="back" href="#">← Сабақтар</a><h1>${COURSE}</h1>
   <section class="card login"><form id="lf" novalidate>
     <label>WhatsApp нөмірі не логин<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
     <label>Құпиясөз<input name="password" type="password" autocomplete="current-password" required></label>
@@ -119,33 +121,40 @@ function showLogin(){
     btn.disabled=true;err.textContent="";
     try{const {data,error}=await sb.auth.signInWithPassword({email:loginEmail(f.get("login")),password:f.get("password")});
       if(error){err.textContent=error.status===400?"Логин не құпиясөз қате.":"Байланыс жоқ. Қайталап көріңіз.";return;}
-      await enter(data.user);
+      history.replaceState(null,"",location.pathname+NEXT);await enter(data.user);
     }catch(x){err.textContent="Байланыс жоқ. Қайталап көріңіз.";}finally{btn.disabled=false;}
   });
 }
-function showLocked(){
-  app.innerHTML=`<section class="card center"><p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1><p style="margin:0">Курс сізге әлі ашылмаған.</p><a class="btn primary" href="${WA}" target="_blank" rel="noopener">WhatsApp-қа жазу</a></section>`;
+const buy=`<a class="btn primary wide" href="${WA}" target="_blank" rel="noopener">Курсты сатып алу</a>`;
+function showLocked(L){
+  app.innerHTML=`<a class="back" href="#">← Сабақтар</a><h1>${L.n}-сабақ. ${esc(L.title)}</h1>
+   <section class="card center">${LOCK}<p style="margin:0">Бұл сабақ курсты сатып алғандарға ашық.</p>${buy}${USER?"":`<a class="btn wide" href="#login">Сатып алғанмын, кіру</a>`}</section>`;
+  document.title=L.n+"-сабақ. "+L.title+" | aitil";scrollTo(0,0);
 }
+const LOCK='<svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Жабық"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function showError(){
   app.innerHTML=`<section class="card center"><p style="margin:0">Байланыс жоқ.</p><button class="btn primary" type="button">Қайталау</button></section>`;
   app.querySelector("button").onclick=()=>location.reload();
 }
+/* Сабақтардың атауын бәрі көреді; видео, тест және талдау – тек курсты сатып алғандарға (тексеру дерекқорда) */
 async function enter(user){
   USER=user;
-  window.aitilAccountAuto?.(document.getElementById("acct"),{lang:"kk",sb});
-  if(!await ask(sb.rpc("has_course"))){showLocked();return;}
-  LESSONS=await ask(sb.from("course_lessons").select("n,title,youtube_id,published").order("n"));
-  addEventListener("hashchange",route);await route();
+  window.aitilAccountAuto?.(document.getElementById("acct"),{lang:"kk",sb,login:"#login"});
+  OPEN=!!user&&!!await ask(sb.rpc("has_course"));
+  LESSONS=OPEN?await ask(sb.from("course_lessons").select("n,title,youtube_id,published").order("n")):await ask(sb.rpc("course_outline"));
+  await route();
 }
 async function route(){
   const me=++nav, n=+(location.hash.match(/^#(\d+)$/)||[])[1], L=LESSONS.find(x=>x.n===n);
-  try{ if(L) await showLesson(L,me); else await showList(me); }catch(e){console.warn(e);if(me===nav)showError();}
+  if(location.hash==="#login"&&!USER){showLogin();return;}
+  NEXT=L?location.hash:"";
+  try{ if(L) await (OPEN?showLesson(L,me):showLocked(L)); else await showList(me); }catch(e){console.warn(e);if(me===nav)showError();}
 }
 async function showList(me){
-  const rows=await ask(sb.from("course_attempts").select("lesson_n,score,total").eq("user_id",USER.id).order("id"));
+  const rows=!OPEN?[]:await ask(sb.from("course_attempts").select("lesson_n,score,total").eq("user_id",USER.id).order("id"));
   if(me!==nav)return;
   const last={};for(const r of rows)last[r.lesson_n]=r;
-  app.innerHTML=`<p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1><ol class="path">${LESSONS.map(l=>`<li><a href="#${l.n}"><span class="num" aria-hidden="true">${l.n}</span><span>${l.n}-сабақ. ${esc(l.title)}</span>${l.published?last[l.n]?`<span class="chip">${last[l.n].score}/${last[l.n].total}</span>`:"":`<span class="chip wait">Оқушыға жабық</span>`}</a></li>`).join("")}</ol>`;
+  app.innerHTML=`<p class="eyebrow">Видеокурс</p><h1>${COURSE}</h1><ol class="path">${LESSONS.map(l=>`<li><a href="#${l.n}"><span class="num" aria-hidden="true">${l.n}</span><span>${l.n}-сабақ. ${esc(l.title)}</span>${!OPEN?LOCK:l.published?last[l.n]?`<span class="chip">${last[l.n].score}/${last[l.n].total}</span>`:"":`<span class="chip wait">Оқушыға жабық</span>`}</a></li>`).join("")}</ol>${OPEN?"":`<div class="buy">${buy}</div>`}`;
   document.title=COURSE+" — видеокурс | aitil";scrollTo(0,0);
 }
 async function showLesson(L,me){
@@ -194,7 +203,7 @@ function feedback(r){
 (async()=>{
   if(!SB_CFG||!window.supabase){showError();return;}
   sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
-  try{const {data:{session}}=await sb.auth.getSession();if(session)await enter(session.user);else showLogin();}catch(e){console.warn(e);showError();}
+  try{const {data:{session}}=await sb.auth.getSession();await enter(session?session.user:null);addEventListener("hashchange",route);}catch(e){console.warn(e);showError();}
 })();
 </script>
 </body>
