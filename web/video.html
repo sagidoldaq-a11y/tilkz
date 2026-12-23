@@ -89,6 +89,13 @@ legend{padding:0;font-size:18px;line-height:1.45;font-weight:600;margin-bottom:1
 .center h1{margin:0;font-size:28px}
 .alt{margin:14px 0 0;text-align:center}.alt a{color:var(--accent);font-weight:700}
 @media (max-width:480px){h1{font-size:28px}main{padding-inline:16px}.path a{grid-template-columns:44px 1fr}.path a:has(.lock){grid-template-columns:44px 1fr auto}.path .chip{grid-column:2;justify-self:start}.num{width:44px;height:44px}}
+
+/* Кең экран: сабақтар тізімі беттің бүкіл енін алады (тізім жоқ беттер – сабақ, тест – бұрынғыдай ортада) */
+@media (min-width:900px){
+  body:has(main .path) .top, main:has(.path){max-width:none;width:90%;padding-inline:0}
+  main .path{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));align-items:stretch}
+  main .path > li{display:flex} main .path > li > *{flex:1}
+}
 </style>
 </head>
 <body>

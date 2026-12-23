@@ -165,6 +165,14 @@ audio{width:100%}
 .sources a{color:var(--accent);text-decoration:none}
 .sources a:hover{text-decoration:underline}
 @media (max-width:380px){.top .seg button{padding-inline:7px}}
+
+/* Кең экран: басты бет (сабақтар тізімі) беттің бүкіл енін алады; сабақ ішіндегі бет бұрынғыдай ортада */
+@media (min-width:900px){
+  .top .wrap, main.wrap:has(.module){max-width:none;width:90%;padding-inline:0}
+  .module{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;align-items:stretch}
+  .module > .mnum, .module > h2{grid-column:1/-1;margin-bottom:0}
+  .module > .lesson{margin:0}
+}
 </style>
 </head>
 <body>

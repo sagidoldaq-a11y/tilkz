@@ -58,6 +58,12 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 .teacher{margin-top:28px;font-size:15px;color:var(--muted);line-height:1.5}
 .teacher a{color:var(--accent);font-weight:600}
 @media (max-width:480px){.lesson{grid-template-columns:1fr}.num{width:44px;height:44px;font-size:18px;border-radius:12px}h1{font-size:30px}}
+
+/* Кең экран: сабақтар тізімі беттің бүкіл енін алады (тізім жоқ беттер – сабақ, тест – бұрынғыдай ортада) */
+@media (min-width:900px){
+  body:has(main .path) .top, main:has(.path){max-width:none;width:90%;padding-inline:0}
+  main .path{grid-template-columns:repeat(auto-fill,minmax(420px,1fr));align-items:stretch}
+}
 </style>
 </head>
 <body>
