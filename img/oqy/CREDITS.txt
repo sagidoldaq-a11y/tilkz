@@ -157,7 +157,7 @@ hand.webp     https://www.pexels.com/photo/6289779/
 alone.webp    https://www.pexels.com/photo/10556560/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/14-sticker.svg
 
-15-сабақ «Шырша неге қыста жасыл?» (img/oqy/15/)
+15-сабақ «Шырша неге қыста да жасыл?» (img/oqy/15/)
 needle.webp   https://www.pexels.com/photo/10535921/
 wax.webp      https://www.pexels.com/photo/38657794/
 shelter.webp  https://www.pexels.com/photo/36284359/
