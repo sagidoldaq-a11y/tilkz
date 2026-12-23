@@ -156,3 +156,14 @@ fall.webp     https://www.pexels.com/photo/14749821/
 hand.webp     https://www.pexels.com/photo/6289779/
 alone.webp    https://www.pexels.com/photo/10556560/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/14-sticker.svg
+
+15-сабақ «Шырша неге қыста жасыл?» (img/oqy/15/)
+needle.webp   https://www.pexels.com/photo/10535921/
+wax.webp      https://www.pexels.com/photo/38657794/
+shelter.webp  https://www.pexels.com/photo/36284359/
+cone.webp     https://www.pexels.com/photo/37389671/
+forest.webp   https://www.pexels.com/photo/41667490/
+s1.webp       https://www.pexels.com/photo/14907255/
+s2.webp       https://www.pexels.com/photo/585986/
+s3.webp       https://www.pexels.com/photo/19245585/
+sticker.webp  https://www.pexels.com/photo/35036735/
