@@ -399,7 +399,7 @@ function renderStudent(){
   app.innerHTML=`<div class="crumbs"><button data-nav="classes">Сыныптарым</button> / <button data-nav="class">${esc(cur.name)}</button></div>
    <span class="eyebrow">Оқушы</span><h1>${esc(s.last_name)} ${esc(s.first_name)}</h1>
    <p class="sub">${s.grade}-сынып · ${whereOf(s,true)} · логин: <b>${esc(s.login)}</b> · тіркелген күні ${fmtDate(s.created_at)}</p>
-   <div class="row" style="margin:-6px 0 14px"><button class="btn sm" data-act="pw">🔑 Құпиясөзді ауыстыру</button><button class="btn sm" id="courseBtn" type="button" hidden></button><button class="btn ghost sm" data-act="del" style="color:var(--bad)">Оқушыны өшіру</button></div>
+   <div class="row" style="margin:-6px 0 14px"><button class="btn sm" data-act="pw">🔑 Құпиясөзді ауыстыру</button><button class="btn sm" id="courseBtn" type="button" hidden></button><button class="btn sm" id="trainerBtn" type="button" hidden></button><button class="btn ghost sm" data-act="del" style="color:var(--bad)">Оқушыны өшіру</button></div>
    <div id="stuTools"></div>
    <div class="kpis"><div class="kpi"><b>${k.n}</b><span>жауап берген сұрақ</span></div><div class="kpi"><b>${k.p??"—"}${k.p!=null?"%":""}</b><span>бірінші реттен дұрыс</span></div>
      <div class="kpi"><b>${k.fin}</b><span>аяқталған нұсқа</span></div><div class="kpi"><b>${mist.length}</b><span>қателер банкінде</span></div></div>
@@ -416,7 +416,7 @@ function renderStudent(){
       return `<div class="qi"><div class="h"><b>${esc(bankLabel(r.bank_id))} · ${it.number}-${it.bank.track==="oqy"?"тапсырма":"сұрақ"}</b><span>${esc(SKILLS[it.skill]||it.skill)} · ${it.level}-деңгей</span>${stat(r)}</div>
         <div class="stem">${esc(it.stem)}</div><div class="ans">${it.metric?`<span class="k">Нәтиже: ${esc(r.tries.join("; "))}</span>`:r.tries.map(l=>`<span class="w">✗ Таңдағаны: ${esc(it.options[l]||l)}</span>`).join("")+`<span class="k">✓ Дұрыс жауап: ${esc(it.options[it.key])}</span>`}</div></div>`; }).join("")}</div>`
    :`<div class="panel empty">Қате жоқ.</div>`}`;
-  courseTool(s);
+  courseTool(s); trainerTool(s);
 }
 
 /* ---------- Тегін тест статистикасы (aitil.kz/nzm-bil/tegin-test/) ---------- */
@@ -504,6 +504,19 @@ async function courseTool(s){
     btn.disabled=true; const {error:e}=await sb.rpc("teacher_set_course",{p_student:s.user_id,p_on:!on}); btn.disabled=false;
     if(e){ toast("Сақталмады. Қайталап көріңіз."); return; }
     on=!on; paint(); toast(on?"Видеокурс ашылды":"Видеокурс жабылды");
+  };
+}
+/* Тренажер: сатып алған оқушыға ашу не жабу */
+async function trainerTool(s){
+  const btn=document.getElementById("trainerBtn");
+  const {data:acc,error}=await sb.from("trainer_access").select("user_id").eq("user_id",s.user_id).maybeSingle();
+  if(error||!btn.isConnected) return;
+  let on=!!acc; const paint=()=>{ btn.textContent=on?"✎ Тренажер ашық · жабу":"✎ Тренажерді ашу"; btn.hidden=false; }; paint();
+  btn.onclick=async()=>{
+    if(on && !confirm(`${s.first_name} ${s.last_name}: тренажер жабылсын ба?`)) return;
+    btn.disabled=true; const {error:e}=await sb.rpc("teacher_set_trainer",{p_student:s.user_id,p_on:!on}); btn.disabled=false;
+    if(e){ toast("Сақталмады. Қайталап көріңіз."); return; }
+    on=!on; paint(); toast(on?"Тренажер ашылды":"Тренажер жабылды");
   };
 }
 async function deleteStudent(){

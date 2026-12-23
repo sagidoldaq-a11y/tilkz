@@ -19,7 +19,7 @@ body = tpl.replace("/*__BANK__*/null", "null")
 bank2 = json.loads((root / "content" / "bank_l2_v1.json").read_text(encoding="utf-8"))
 body = body.replace("/*__BANK_L2__*/null", "null")
 bank5 = json.loads((root / "content" / "bank_l1_v3.json").read_text(encoding="utf-8"))
-body = body.replace("/*__BANK_L1_V3__*/null", json.dumps(bank5, ensure_ascii=False).replace("</", "<\\/"))
+body = body.replace("/*__BANK_L1_V3__*/null", "null")   # banks.json
 bank4 = json.loads((root / "content" / "bank_l1_v2.json").read_text(encoding="utf-8"))
 body = body.replace("/*__BANK_L1_V2__*/null", "null")
 bank3 = json.loads((root / "content" / "bank_l2_v2.json").read_text(encoding="utf-8"))
@@ -29,8 +29,18 @@ extra = {}
 for slot, fn in EXTRA:   # 4-нұсқадан бастап: файл бар болса ғана қосылады
     f = (root / "content") / fn
     extra[slot] = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
-    body = body.replace(f"/*__BANK_{slot}__*/null", json.dumps(extra[slot], ensure_ascii=False).replace("</", "<\\/") if extra[slot] else "null")
+    body = body.replace(f"/*__BANK_{slot}__*/null", "null")   # banks.json
 assert "/*__BANK" not in body
+# Тренажер рұқсаты: бетте тек 1-нұсқа (bank3) тұрады, бәрі nzm-bil/banks.json файлында.
+# Файлды бет тек сатып алған оқушыға жүктейді (supabase/011_trainer_access.sql). Реті үлгідегі слоттардың ретімен бірдей.
+import hashlib
+_n = lambda s: int(s.split("_V")[1])
+_l1 = [bank5] + [extra[s] for s in sorted((s for s in extra if s.startswith("L1_")), key=_n) if extra[s]]
+_l2 = [bank3] + [extra[s] for s in sorted((s for s in extra if s.startswith("L2_")), key=_n) if extra[s]]
+banks_json = json.dumps({"kk": _l1, "ru": _l2}, ensure_ascii=False, separators=(",", ":"))
+LOCKED = {"kk": len(_l1) + len(_l2) - 1, "ru": len(_l2) - 1, "v": hashlib.sha256(banks_json.encode()).hexdigest()[:10]}
+assert body.count("/*__LOCKED__*/null") == 1
+body = body.replace("/*__LOCKED__*/null", json.dumps(LOCKED))
 # Тіркелу мен нәтижелерді сақтау (Supabase). Ашық (publishable) кілт – сайттың кодында тұруға арналған;
 # деректерді деректер қорындағы RLS ережелері қорғайды (supabase/001_init.sql).
 SUPABASE = {"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}
@@ -57,6 +67,7 @@ head = ('<!doctype html><html lang="kk" translate="no"><head><meta charset="utf-
         '</head><body>')
 out = root / "nzm-bil"
 out.mkdir(exist_ok=True)
+(out / "banks.json").write_text(banks_json, encoding="utf-8")
 (root / "index.html").write_text((here / "home.html").read_text(encoding="utf-8").replace("/*__SUPABASE__*/null", json.dumps(SUPABASE)), encoding="utf-8")
 (out / "index.html").write_text(head + body + "</body></html>", encoding="utf-8")
 # 2а) Сынақ беті: орыс сыныптарына арналған тек 1-нұсқа (сатып алмас бұрын көріп шығуға).

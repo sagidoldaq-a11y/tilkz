@@ -465,8 +465,13 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 const BANKS = { kk: [/*__BANK__*/null, /*__BANK_L1_V2__*/null, /*__BANK_L1_V3__*/null, /*__BANK_L1_V4__*/null, /*__BANK_L1_V5__*/null, /*__BANK_L1_V6__*/null, /*__BANK_L1_V7__*/null, /*__BANK_L1_V8__*/null, /*__BANK_L1_V9__*/null, /*__BANK_L1_V10__*/null, /*__BANK_L1_V11__*/null, /*__BANK_L1_V12__*/null].filter(Boolean), ru: [/*__BANK_L2__*/null, /*__BANK_L2_V2__*/null, /*__BANK_L2_V3__*/null, /*__BANK_L2_V4__*/null, /*__BANK_L2_V5__*/null, /*__BANK_L2_V6__*/null, /*__BANK_L2_V7__*/null, /*__BANK_L2_V8__*/null, /*__BANK_L2_V9__*/null, /*__BANK_L2_V10__*/null, /*__BANK_L2_V11__*/null].filter(Boolean) };
 /* Қазақ сыныбына орыс сыныбының нұсқалары да беріледі: алдымен орыс сыныбының нұсқалары, одан кейін қазақ сыныбының нұсқалары.
    Орыс сыныбының тізімі өзгермейді. Бұрынғы (тек қазақ нұсқалары болған) реттік нөмір KK_OWN бойынша оқылады. */
-const KK_OWN = BANKS.kk.slice();
+let KK_OWN = BANKS.kk.slice();
 BANKS.kk = [...BANKS.ru, ...BANKS.kk];
+/* Тренажер рұқсаты: сайттағы бетте тек 1-нұсқа тұрады (build_public.py). Қалғаны banks.json файлынан тек
+   has_trainer() рұқсат берген оқушыға не мұғалімге жүктеледі (supabase/011_trainer_access.sql).
+   LOCKED: {kk, ru – жабық нұсқалар саны, v – файл нұсқасы}; null болса, бәрі бетте тұр. */
+const LOCKED = /*__LOCKED__*/null;
+let trainer = LOCKED ? "no" : "yes";   // no – жабық, yes – ашық, err – байланыс жоқ
 let BANK = BANKS.kk[0];
 const bankOf = (l, v) => { const a = BANKS[l] || BANKS.kk; return a[v] || a[0]; };
 /* Таңдалған нұсқа bank_id бойынша сақталады (S.vid). Бұрынғы сақтауда тек реттік нөмір (S.vars) болған:
@@ -1446,9 +1451,21 @@ function landingHTML(){
   return `<div class="land-head"><span class="eyebrow">${ru?"Читательская грамотность":"Оқу сауаттылығы"}${ru?"":" · қазақ тілі"}${!ru?"":" · "+(l2?(ru?"казахский язык как второй":"қазақ тілі (екінші тіл)"):(ru?"казахский язык как первый":"қазақ тілі (бірінші тіл)"))}</span>
       <h1>НЗМ, БИЛ. Қазақ тілі</h1>
       <p>${ru?"Выбери вариант. После каждого ответа — объяснение и доказательство из текста. В конце — отчёт по навыкам.":"Нұсқаны таңда. Әр жауаптан кейін түсініктеме мен мәтіннен дәлел. Соңында дағдылар бойынша есеп."}</p></div>
-    <div class="variants">${(BANKS[S.lang]||BANKS.kk).map(variantCard).join("")}</div>`;
+    <div class="variants">${(BANKS[S.lang]||BANKS.kk).map(variantCard).join("")}${lockCard()}</div>`;
+}
+const BUY_WA="https://wa.me/77082141226?text="+encodeURIComponent("Сәлеметсіз бе! «НЗМ, БИЛ. Қазақ тілі» тренажерін сатып алғым келеді.");
+function lockCard(){
+  if(trainer==="yes") return "";
+  const ru=S.lang==="ru", n=LOCKED[ru?"ru":"kk"];
+  if(trainer==="err") return `<article class="variant"><h2>${ru?"Нет связи":"Байланыс жоқ"}</h2>
+      <p class="vmeta">${ru?"Остальные варианты не загрузились.":"Қалған нұсқалар жүктелмеді."}</p>
+      <div class="actions"><button class="btn primary" type="button" data-retry="1">${ru?"Повторить":"Қайталау"}</button></div></article>`;
+  return `<article class="variant"><h2>${ru?`Ещё ${n} ${ruPlural(n,"вариант","варианта","вариантов")}`:`Тағы ${n} нұсқа`}</h2>
+      <p class="vmeta">${ru?"Открыты для тех, кто купил тренажёр.":"Тренажерді сатып алғандарға ашық."}</p>
+      <div class="actions"><a class="btn primary" href="${BUY_WA}" target="_blank" rel="noopener">${ru?"Купить тренажёр":"Тренажерді сатып алу"}</a></div></article>`;
 }
 document.getElementById("landing").addEventListener("click",e=>{
+  const rt=e.target.closest("[data-retry]"); if(rt){ rt.disabled=true; enterAs(USER); return; }
   const b=e.target.closest("[data-land]"); if(!b) return;
   const vi=+b.dataset.v||0, nb=bankOf(S.lang, vi);
   if(nb!==BANK){ setVar(S.lang,vi); BANK=nb; marks=[]; markKw=[]; tmpHl=[]; activeQ=null; scrollQ=null; hideBar(); save(); }
@@ -1720,10 +1737,22 @@ async function restoreFromServer(){
     save();
   }catch(e){ console.warn(e); }
 }
+/* Сатып алған оқушыға қалған нұсқаларды жүктеу */
+async function loadTrainer(){
+  if(!LOCKED || trainer==="yes") return;
+  try{
+    const {data,error}=await sb.rpc("has_trainer"); if(error) throw error;
+    if(!data){ trainer="no"; return; }
+    const r=await fetch("banks.json?v="+LOCKED.v); if(!r.ok) throw new Error(r.status);
+    const d=await r.json();
+    BANKS.ru=d.ru; KK_OWN=d.kk; BANKS.kk=[...d.ru, ...d.kk]; trainer="yes";
+  }catch(e){ console.warn(e); trainer="err"; }
+}
 async function enterAs(user){
   const {data}=await sb.from("students").select("first_name,last_name,grade,login").eq("user_id",user.id).maybeSingle();
   USER=user; PROFILE=data||null;
   if(!PROFILE){ const t=await sb.from("teachers").select("user_id").eq("user_id",user.id).maybeSingle(); IS_TEACHER=!!t.data; }
+  if(PROFILE||IS_TEACHER) await loadTrainer();
   const lang=S.lang, theme=null; KEY="oqylym-v1-state:"+user.id; S=load(); S.lang=lang;
   BANK=bankOf(S.lang,varIdx(S.lang)); view="landing"; showingResults=false; marks=[]; markKw=[]; activeQ=null; scrollQ=null;
   await restoreFromServer();
