@@ -145,3 +145,14 @@ s3.webp       https://www.pexels.com/photo/38122957/
 s4.webp       https://www.pexels.com/photo/8457870/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/13-sticker.svg
 pred.webp     суретті сайт иесі берді (2026-12-18)
+
+14-сабақ «Әжеме хат» (img/oqy/14/)
+skates.webp   https://www.pexels.com/photo/6850566/
+glide.webp    https://www.pexels.com/photo/6539455/
+snow.webp     https://www.pexels.com/photo/19493012/
+miss.webp     https://www.pexels.com/photo/39219586/
+medeu.webp    https://www.pexels.com/photo/15197000/
+fall.webp     https://www.pexels.com/photo/14749821/
+hand.webp     https://www.pexels.com/photo/6289779/
+alone.webp    https://www.pexels.com/photo/10556560/
+sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/14-sticker.svg

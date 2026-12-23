@@ -212,8 +212,17 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         <div class="acts"><a class="btn primary" href="13/" id="go13">Сабақты бастау</a></div>
       </div>
     </li>
-    <li class="lesson soon" aria-disabled="true">
+    <li class="lesson">
       <div class="num" aria-hidden="true">14</div>
+      <div>
+        <h2>Әжеме хат<span class="done" id="done14" hidden></span></h2>
+        <p>Хат, 104 сөз. Әлия Медеуде алғаш коньки тепкенін әжесіне жазады. Сөз мағынасын мәтіннен табу, хаттың бір бөлігін мазмұндау.</p>
+        <div class="tags"><span>мақсат: 63 сөз/мин</span><span>8 қадам</span><span>15 минут</span></div>
+        <div class="acts"><a class="btn primary" href="14/" id="go14">Сабақты бастау</a></div>
+      </div>
+    </li>
+    <li class="lesson soon" aria-disabled="true">
+      <div class="num" aria-hidden="true">15</div>
       <div>
         <h2>Келесі сабақтар</h2>
         <p>Мәтіндер біртіндеп ұзарып, сұрақтар күрделене береді.</p>
@@ -224,6 +233,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   <p class="teacher">Тренажер авторы: Қазбек Сағидолда, қазақ тілі мен әдебиеті мұғалімі. Сұрақтар: <a href="https://wa.me/77082141226" target="_blank" rel="noopener">WhatsApp</a> (+7 708 214 12 26)</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="../account.js"></script>
 <script>
 const SB_CFG=/*__SUPABASE__*/null, LOGIN_DOMAIN="oqushy.tilkz.app";
 const $=s=>document.querySelector(s);
@@ -235,8 +245,7 @@ function closeLogin(){$("#loginBox").hidden=true;if(location.hash==="#login")his
 async function showUser(user){
   let p=null;try{const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle();p=r.data;}catch(e){}
   const name=p?p.first_name:"";
-  $("#acct").innerHTML=`<span>${name?name.replace(/[&<>"']/g,""):"Кірдің"}</span><button class="btn sm" type="button" id="outBtn">Шығу</button>`;
-  $("#outBtn").addEventListener("click",async()=>{try{await sb.auth.signOut();}catch(e){}location.reload();});
+  window.aitilAccount?.($("#acct"),{user,name,lang:"kk",sb});
   const hi=$("#hello");hi.hidden=false;hi.textContent=(name?"Сәлем, "+name+"! ":"")+"Нәтижелерің мұғаліміңе жіберіледі.";
   try{const r=await sb.from("answers").select("item_id,tries").eq("user_id",user.id).like("item_id","oqy%-hot");
     const best={};for(const a of r.data||[]){const n=+a.item_id.match(/^oqy(\d+)/)[1],v=parseInt(a.tries[0]);if(v&&(!best[n]||v>best[n]))best[n]=v;}
@@ -263,7 +272,7 @@ $("#loginForm").addEventListener("submit",async e=>{
 })();
 /* осы құрылғыдағы рекорд: кірген оқушының өз жазбасы, кірмесе – қонақтың жазбасы (oqy-lN:<user_id> / oqy-lN:guest) */
 let OQ_UID="guest";try{const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null");if(a&&a.user&&a.user.id)OQ_UID=a.user.id;}catch(e){}
-for(const n of [1,2,3,4,5,6,7,8,9,10,11,12,13]){try{
+for(const n of [1,2,3,4,5,6,7,8,9,10,11,12,13,14]){try{
   const s=JSON.parse(localStorage.getItem("oqy-l"+n+":"+OQ_UID)||"null");
   if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}
 }catch(e){}}

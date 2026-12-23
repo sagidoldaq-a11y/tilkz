@@ -856,13 +856,13 @@ function authScreen(){
       <button class="btn primary block" type="submit">Войти</button></form>`}
   </div>`;
   app.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{authMode=b.dataset.am; render();});
-  app.querySelectorAll("input[type=tel],input[name=login]").forEach(el=>el.addEventListener("input",()=>fmtPhone(el)));
+  app.querySelectorAll("input[type=tel],input[name=login]").forEach(el=>el.addEventListener("input",e=>fmtPhone(el,/^delete/.test(e.inputType||""))));
   app.querySelector("form").addEventListener("submit",onAuthSubmit);
 }
-function fmtPhone(el){
+function fmtPhone(el,del){
   const v=el.value; if(/[a-zA-Z]/.test(v)){el.value=v.replace(/^\+7\s*/,""); return;}
   let d=v.replace(/^\+7\s*/,"").replace(/\D/g,""); if(d.length>10)d=d.slice(d.length-10);
-  el.value=!d?"+7 ":"+7 "+d.slice(0,3)+(d.length>3?" "+d.slice(3,6):"")+(d.length>6?" "+d.slice(6,8):"")+(d.length>8?" "+d.slice(8,10):"");
+  el.value=!d?(!v||(del&&!v.startsWith("+7 "))?"":"+7 "):"+7 "+d.slice(0,3)+(d.length>3?" "+d.slice(3,6):"")+(d.length>6?" "+d.slice(6,8):"")+(d.length>8?" "+d.slice(8,10):"");
 }
 async function onAuthSubmit(e){
   e.preventDefault(); if(authBusy||!sb) return;

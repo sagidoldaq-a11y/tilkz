@@ -1,4 +1,4 @@
-<!doctype html><html lang="kk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="НЗМ, БИЛ емтихандарына дайындық: қазақ тілі, оқу сауаттылығы. Мәтін, тест, түсініктеме, дағдылар бойынша есеп."><meta property="og:title" content="НЗМ, БИЛ. Қазақ тілі – aitil"><meta property="og:description" content="Оқу сауаттылығы бойынша онлайн жаттықтырғыш. Автор: Қазбек Сағидолда"><meta property="og:image" content="https://aitil.kz/img/og.jpg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>НЗМ, БИЛ. Қазақ тілі – aitil</title>
+<!doctype html><html lang="kk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="НЗМ, БИЛ емтихандарына дайындық: қазақ тілі, оқу сауаттылығы. Мәтін, тест, түсініктеме, дағдылар бойынша есеп."><meta property="og:title" content="НЗМ, БИЛ. Қазақ тілі – aitil"><meta property="og:description" content="Оқу сауаттылығы бойынша онлайн жаттықтырғыш. Автор: Қазбек Сағидолда"><meta property="og:image" content="https://aitil.kz/img/og.jpg"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="../account.js"></script><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>НЗМ, БИЛ. Қазақ тілі – aitil</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>(function(){try{var th=localStorage.getItem("tilkz-theme");if(th)document.documentElement.dataset.theme=th;}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -293,8 +293,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .r-big,.kpi b{font-family:var(--f-ui)}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--ink)}
-.userbtn{max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.usermenu{position:fixed;z-index:40;background:var(--panel);border-radius:14px;box-shadow:0 12px 32px -12px rgba(22,35,58,.35);padding:6px}
 
 .splitter{display:none}
 /* Барлық экранда: бір мәтін – бір сұрақ (сұрақтар арасында нүктелі навигация мен «Келесі сұрақ» батырмасы) */
@@ -395,8 +393,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 .af .ok{color:var(--ok);font-size:14px;margin:0}
 .af .btn{justify-self:start;padding:10px 22px}
 .af .codein{text-transform:uppercase;letter-spacing:3px;font-weight:700}
-.userbtn{max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:520px){ .af .row2{grid-template-columns:1fr} .auth h1{font-size:25px} .userbtn{max-width:34vw;padding:6px 9px;font-size:13px} }
+@media (max-width:520px){ .af .row2{grid-template-columns:1fr} .auth h1{font-size:25px} }
 /* Үлкен экран: мазмұн экранның 90%-ын алады, қаріптер ірірек */
 @media (min-width:1400px){
   .wrap{max-width:none;width:90%;padding-left:0;padding-right:0}
@@ -426,6 +423,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
 .srcnote{margin:22px 0 0;text-indent:0;font:13px/1.45 var(--f-ui);color:var(--muted);text-align:left}
 .srcnote a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 .card.nudge{outline:3px solid var(--accent);outline-offset:2px;transition:outline-color .3s}
+@media (max-width:520px){.top .themebtn,#cabBtn{flex:none}#cabBtn:not([hidden]){padding-inline:8px}#cabBtn:not([hidden])~.acc .acc-n span{display:none}.top .seg button{padding-inline:8px}}
 .brand a.home{font-family:var(--f-ui);font-weight:800;font-size:22px;letter-spacing:-.3px;text-decoration:none;color:var(--ink)}
 .brand a.home .ai{color:var(--accent);font:inherit;letter-spacing:inherit}
 @media (max-width:880px){.brand a.home{font-size:19px}}
@@ -438,7 +436,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;color:var(--in
     <span class="score" id="score"></span>
     <button class="btn" id="resultsBtn" type="button"></button>
     <a class="btn" id="cabBtn" href="../mugalim/" hidden>Кабинет</a>
-    <button type="button" class="btn userbtn" id="userBtn" hidden></button>
+    <span class="acc" id="acct" hidden></span>
     <button type="button" class="themebtn" id="themeBtn" aria-label="Тақырып / Тема"></button>
     <div class="seg" role="group" aria-label="Interface language">
       <button type="button" id="langKk" aria-pressed="true">ҚАЗ</button>
@@ -1474,9 +1472,9 @@ function renderAll(){
   const L=t();
   const gate = authOn() && (!USER || needLink());
   document.getElementById("auth").hidden=!gate;
-  const ub=document.getElementById("userBtn"); ub.hidden=!USER;
   document.getElementById("cabBtn").hidden=!IS_TEACHER;
-  if(USER){ const nm=PROFILE?`${PROFILE.first_name} ${PROFILE.last_name}`:(IS_TEACHER?(S.lang==="ru"?"Учитель":"Мұғалім"):(USER.email||"")); ub.textContent=nm; ub.title=nm; ub.setAttribute("aria-haspopup","menu"); }
+  if(USER){ const nm=PROFILE?PROFILE.first_name:(IS_TEACHER?(S.lang==="ru"?"Учитель":"Мұғалім"):(USER.email||"")); window.aitilAccount?.(document.getElementById("acct"),{user:USER,name:nm,lang:S.lang,sb}); }
+  else document.getElementById("acct").hidden=true;
   if(gate){
     paintTheme(); document.documentElement.lang = S.lang==="ru"?"ru":"kk";
     document.getElementById("tagline").textContent=L.tagline;
@@ -1617,20 +1615,19 @@ function renderAuth(){
    <p class="hint" style="text-align:center;margin-top:14px"><a href="../privacy/" target="_blank" rel="noopener">${esc(A.policy)}</a></p>`;
 }
 const GICON='<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-/* Телефон өрісі: "+7 " префиксі тұрақты, қолданушы қалған цифрларды жазады (775 444 5566 → +7 775 444 55 66).
+/* Телефон өрісі: "+7 " бастапқыда тұрады, өшіруге де болады (логин жазатындар үшін); қолданушы қалған цифрларды жазады (775 444 5566 → +7 775 444 55 66).
    Латын әріпі енгізілсе, бұл логин – префикс алынады. */
-function fmtPhoneInput(el){
+function fmtPhoneInput(el, del){
   const v = el.value;
   /* Логин әріппен жазылса (латын не кирилл), «+7» қай жерде тұрса да өшеді (курсор «+7»-нің алдында тұрса да) */
   if(HAS_LETTER.test(v)){ const nv = stripPlus7(v); if(nv!==v) el.value = nv; return; }
   const rest = v.replace(/^\+7\s*/, "");
   let d = rest.replace(/\D/g, "");
   if(d.length>10) d = d.slice(d.length-10);
-  if(!d){ el.value = "+7 "; return; }
+  if(!d){ el.value = !v || (del && !v.startsWith("+7 ")) ? "" : "+7 "; return; }
   el.value = "+7 " + d.slice(0,3) + (d.length>3 ? " "+d.slice(3,6) : "") + (d.length>6 ? " "+d.slice(6,8) : "") + (d.length>8 ? " "+d.slice(8,10) : "");
 }
-document.addEventListener("focusin", e=>{ if(e.target.matches && e.target.matches('input[name=phone],input[name=parent_phone],input[name=login]') && !e.target.value) e.target.value = "+7 "; });
-document.addEventListener("input", e=>{ if(e.target.matches && e.target.matches('input[name=phone],input[name=parent_phone],input[name=login]')) fmtPhoneInput(e.target); });
+document.addEventListener("input", e=>{ if(e.target.matches && e.target.matches('input[name=phone],input[name=parent_phone],input[name=login]')) fmtPhoneInput(e.target, /^delete/.test(e.inputType||"")); });
 let GOOGLE_ON=false;
 async function checkProviders(){ try{ const r=await fetch(SB_CFG.url+"/auth/v1/settings",{headers:{apikey:SB_CFG.key}}); const d=await r.json(); GOOGLE_ON=!!(d.external&&d.external.google); }catch(e){ GOOGLE_ON=false; } }
 document.getElementById("auth").addEventListener("click",async e=>{
@@ -1736,19 +1733,6 @@ async function enterAs(user){
   await restoreFromServer();
   save(); renderAll(); window.scrollTo({top:0}); flushSync();
 }
-/* Аккаунт мәзірі: бетті бұғаттайтын confirm() орнына шағын мәзір */
-document.getElementById("userBtn").addEventListener("click",e=>{
-  e.stopPropagation(); let m=document.getElementById("userMenu");
-  if(m){ m.remove(); return; }
-  const ru=S.lang==="ru", r=e.currentTarget.getBoundingClientRect();
-  m=document.createElement("div"); m.id="userMenu"; m.className="usermenu"; m.setAttribute("role","menu");
-  m.style.top=(r.bottom+8)+"px"; m.style.right=Math.max(8,innerWidth-r.right)+"px";
-  m.innerHTML=`<button type="button" class="btn" role="menuitem" id="signOut">${ru?"Выйти из аккаунта":"Аккаунттан шығу"}</button>`;
-  document.body.appendChild(m);
-  const so=m.querySelector("#signOut"); so.onclick=async()=>{ try{ await sb.auth.signOut(); }catch(err){} location.reload(); }; so.focus();
-});
-document.addEventListener("click",e=>{ const m=document.getElementById("userMenu"); if(m && !m.contains(e.target)) m.remove(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const m=document.getElementById("userMenu"); if(m) m.remove(); } });
 /* Тест әрекеті мен жауаптар серверге жазылады (қателер банкі мен мұғалімнің есебі осыдан құрылады) */
 const attemptReq={};
 function ensureAttempt(bank){

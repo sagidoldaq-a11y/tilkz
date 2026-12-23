@@ -21,7 +21,8 @@ Deno.serve(async (req) => {
   const ans: Record<string, string> = {};
   for (const q of DIAG_Q) {
     const v = b?.ans?.[String(q.n)];
-    if (typeof v !== "string" || !/^[ABCD]$/.test(v)) return json({ ok: false, error: "ans" }, 400);
+    if (v === undefined || v === null || v === "") { ans[String(q.n)] = ""; continue; }   // 20 минут бітіп, жауапсыз қалған сұрақ
+    if (typeof v !== "string" || !Object.hasOwn(q.options, v)) return json({ ok: false, error: "ans" }, 400);
     ans[String(q.n)] = v;
   }
   const name = String(b?.name ?? "").trim().slice(0, 40);
