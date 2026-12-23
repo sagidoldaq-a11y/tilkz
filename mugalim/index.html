@@ -399,7 +399,7 @@ function renderStudent(){
   app.innerHTML=`<div class="crumbs"><button data-nav="classes">Сыныптарым</button> / <button data-nav="class">${esc(cur.name)}</button></div>
    <span class="eyebrow">Оқушы</span><h1>${esc(s.last_name)} ${esc(s.first_name)}</h1>
    <p class="sub">${s.grade}-сынып · ${whereOf(s,true)} · логин: <b>${esc(s.login)}</b> · тіркелген күні ${fmtDate(s.created_at)}</p>
-   <div class="row" style="margin:-6px 0 14px"><button class="btn sm" data-act="pw">🔑 Құпиясөзді ауыстыру</button><button class="btn sm" id="courseBtn" type="button" hidden></button><button class="btn sm" id="trainerBtn" type="button" hidden></button><button class="btn ghost sm" data-act="del" style="color:var(--bad)">Оқушыны өшіру</button></div>
+   <div class="row" style="margin:-6px 0 14px"><button class="btn sm" data-act="pw">🔑 Құпиясөзді ауыстыру</button><button class="btn sm" id="courseBtn" type="button" hidden></button><select class="btn sm" id="trainerSel" aria-label="Тренажер рұқсаты" hidden><option value="no">✎ Тренажер: жабық</option><option value="ru">✎ Тренажер: тек орыс сыныбы</option><option value="all">✎ Тренажер: толық ашық</option></select><button class="btn ghost sm" data-act="del" style="color:var(--bad)">Оқушыны өшіру</button></div>
    <div id="stuTools"></div>
    <div class="kpis"><div class="kpi"><b>${k.n}</b><span>жауап берген сұрақ</span></div><div class="kpi"><b>${k.p??"—"}${k.p!=null?"%":""}</b><span>бірінші реттен дұрыс</span></div>
      <div class="kpi"><b>${k.fin}</b><span>аяқталған нұсқа</span></div><div class="kpi"><b>${mist.length}</b><span>қателер банкінде</span></div></div>
@@ -506,17 +506,16 @@ async function courseTool(s){
     on=!on; paint(); toast(on?"Видеокурс ашылды":"Видеокурс жабылды");
   };
 }
-/* Тренажер: сатып алған оқушыға ашу не жабу */
+/* Тренажер рұқсаты: жабық, тек орыс сыныбының бөлімі не толық */
 async function trainerTool(s){
-  const btn=document.getElementById("trainerBtn");
-  const {data:acc,error}=await sb.from("trainer_access").select("user_id").eq("user_id",s.user_id).maybeSingle();
-  if(error||!btn.isConnected) return;
-  let on=!!acc; const paint=()=>{ btn.textContent=on?"✎ Тренажер ашық · жабу":"✎ Тренажерді ашу"; btn.hidden=false; }; paint();
-  btn.onclick=async()=>{
-    if(on && !confirm(`${s.first_name} ${s.last_name}: тренажер жабылсын ба?`)) return;
-    btn.disabled=true; const {error:e}=await sb.rpc("teacher_set_trainer",{p_student:s.user_id,p_on:!on}); btn.disabled=false;
-    if(e){ toast("Сақталмады. Қайталап көріңіз."); return; }
-    on=!on; paint(); toast(on?"Тренажер ашылды":"Тренажер жабылды");
+  const el=document.getElementById("trainerSel");
+  const {data:acc,error}=await sb.from("trainer_access").select("scope").eq("user_id",s.user_id).maybeSingle();
+  if(error||!el.isConnected) return;
+  let cur=acc?acc.scope:"no"; el.value=cur; el.hidden=false;
+  el.onchange=async()=>{
+    el.disabled=true; const {error:e}=await sb.rpc("teacher_set_trainer_scope",{p_student:s.user_id,p_scope:el.value}); el.disabled=false;
+    if(e){ el.value=cur; toast("Сақталмады. Қайталап көріңіз."); return; }
+    cur=el.value; toast({no:"Тренажер жабылды",ru:"Орыс сыныбының тренажері ашылды",all:"Тренажер толық ашылды"}[cur]);
   };
 }
 async function deleteStudent(){

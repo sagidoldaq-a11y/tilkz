@@ -472,10 +472,10 @@ const BANKS = { kk: [null, null, null, null, null, null, null, null, null, null,
 let KK_OWN = BANKS.kk.slice();
 BANKS.kk = [...BANKS.ru, ...BANKS.kk];
 /* Тренажер рұқсаты: сайттағы бетте тек 1-нұсқа тұрады (build_public.py). Қалғаны banks.json файлынан тек
-   has_trainer() рұқсат берген оқушыға не мұғалімге жүктеледі (supabase/011_trainer_access.sql).
+   trainer_scope() рұқсат берген оқушыға не мұғалімге жүктеледі (supabase/011, 012).
    LOCKED: {kk, ru – жабық нұсқалар саны, v – файл нұсқасы}; null болса, бәрі бетте тұр. */
 const LOCKED = /*__LOCKED__*/null;
-let trainer = LOCKED ? "no" : "yes";   // no – жабық, yes – ашық, err – байланыс жоқ
+let trainer = LOCKED ? "no" : "yes";   // no – жабық, yes – ашық, ru – тек орыс бөлімі ашық, err – байланыс жоқ
 BANKS.kk = BANKS.ru; let BANK = BANKS.kk[0];
 const bankOf = (l, v) => { const a = BANKS[l] || BANKS.kk; return a[v] || a[0]; };
 /* Таңдалған нұсқа bank_id бойынша сақталады (S.vid). Бұрынғы сақтауда тек реттік нөмір (S.vars) болған:
@@ -1459,7 +1459,7 @@ function landingHTML(){
 }
 const BUY_WA="https://wa.me/77082141226?text="+encodeURIComponent("Сәлеметсіз бе! «НЗМ, БИЛ. Қазақ тілі» тренажерін сатып алғым келеді.");
 function lockCard(){
-  if(trainer==="yes") return "";
+  if(trainer==="yes" || (trainer==="ru" && S.lang==="ru")) return "";
   const ru=S.lang==="ru", n=LOCKED[ru?"ru":"kk"];
   if(trainer==="err") return `<article class="variant"><h2>${ru?"Нет связи":"Байланыс жоқ"}</h2>
       <p class="vmeta">${ru?"Остальные варианты не загрузились.":"Қалған нұсқалар жүктелмеді."}</p>
@@ -1745,11 +1745,13 @@ async function restoreFromServer(){
 async function loadTrainer(){
   if(!LOCKED || trainer==="yes") return;
   try{
-    const {data,error}=await sb.rpc("has_trainer"); if(error) throw error;
-    if(!data){ trainer="no"; return; }
+    const {data,error}=await sb.rpc("trainer_scope"); if(error) throw error;
+    if(data!=="all" && data!=="ru"){ trainer="no"; return; }
     const r=await fetch("banks.json?v="+LOCKED.v); if(!r.ok) throw new Error(r.status);
     const d=await r.json();
-    BANKS.ru=d.ru; KK_OWN=d.kk; BANKS.kk=[...d.ru, ...d.kk]; trainer="yes";
+    BANKS.ru=d.ru;
+    if(data==="ru"){ KK_OWN=[]; BANKS.kk=[d.ru[0]]; trainer="ru"; return; }
+    KK_OWN=d.kk; BANKS.kk=[...d.ru, ...d.kk]; trainer="yes";
   }catch(e){ console.warn(e); trainer="err"; }
 }
 async function enterAs(user){
