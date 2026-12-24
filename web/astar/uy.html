@@ -24,7 +24,7 @@
 (function(){"use strict";
 /*__JS__*/
 /* Ереже: әр сұрақ – 10 ұпай. Дұрыс болса – оқушыға, қате болса – Шатасбайға. Соңында реванш: қате кеткен сұраққа дұрыс жауап берсе, 5 ұпайын қайтарып алады. */
-const L=/*__LESSON__*/null, H=L.hw, R=H.rounds, ALL=R.flatMap((r,ri)=>r.items.map(it=>({r,ri,it}))), TOTAL=ALL.length, P=10, BACK=5, LET="ABCD";
+const L=/*__LESSON__*/null, _g=GLOSS=L.gloss||{}, H=L.hw, R=H.rounds, ALL=R.flatMap((r,ri)=>r.items.map(it=>({r,ri,it}))), TOTAL=ALL.length, P=10, BACK=5, LET="ABCD";
 const app=$("#app"), next=$("#next"), rec=recorder(L.hw_bank_id);
 const WIN=["Эх, не удалось тебя запутать!","Жаль, подвох раскрыт!","Ой, мои нитки распутываются!","На этот раз ты сильнее."], LOSE=["Хе-хе, очки мои!","Запутал я тебя!","Спасибо, твои очки мне пригодятся.","Моя ловушка сработала!"];
 let S; const KEY=()=>`${L.hw_bank_id}:${USER?USER.id:"guest"}`, fresh=()=>({ph:"start",i:0,my:0,his:0,first:0,miss:[],ri:0,a:null,best:null}), save=()=>store.set(KEY(),S);
@@ -35,12 +35,12 @@ function board(mood){ $("#duel").hidden=S.ph==="start"||S.ph==="end"; $("#nm").t
 const cur=()=>S.ph==="rev"?ALL[S.miss[S.ri]]:ALL[S.i];
 function qHTML({r,it},a){ const d=a!=null, c=i=>d?(i===it.a?"right":i===a?"wrong":""):"";
   const two=r.type==="same"||r.type==="odd", lab=!two;
-  return `${r.text?`<div class="card text" style="margin-bottom:18px">${r.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div>`:""}${it.pair?`<div class="pair">${it.pair.map(p=>`<p>${esc(p)}</p>`).join("")}</div>`:""}${it.s?`<p class="sent">${esc(it.s)}</p>`:""}${it.q?`<p class="q">${esc(it.q).replace("____",`<span class="gap">${d?esc(it.o[it.a]):"?"}</span>`)}</p>`:""}
-  <div class="opts ${two?"two":""}">${it.o.map((o,i)=>`<button class="opt ${c(i)}" type="button" data-i="${i}" ${d?"disabled":""}>${lab?`<b>${LET[i]}</b>`:""}<span>${esc(o)}</span></button>`).join("")}</div>`; }
+  return `${r.text?`<div class="card text" style="margin-bottom:18px">${r.text.map(t=>`<p>${kk(t)}</p>`).join("")}</div>`:""}${it.pair?`<div class="pair">${it.pair.map(p=>`<p>${kk(p)}</p>`).join("")}</div>`:""}${it.s?`<p class="sent">${kk(it.s)}</p>`:""}${it.q?`<p class="q">${kk(it.q).replace("____",`<span class="gap">${d?kk(it.o[it.a]):"?"}</span>`)}</p>`:""}
+  <div class="opts ${two?"two":""}">${it.o.map((o,i)=>`<button class="opt ${c(i)}" type="button" data-i="${i}" aria-disabled="${d}">${lab?`<b>${LET[i]}</b>`:""}<span>${kk(o)}</span></button>`).join("")}</div>`; }
 const V={
  start(){ next.textContent="Начать соревнование";
   return `<div class="center"><div class="bigk">${knot("sly",9)}</div><h1>Соревнование с Шатасбаем</h1></div><p class="lead">Я – Шатасбай. Обожаю путать смысл слов. Ошибёшься – твои очки мои!</p>
-  <ul class="goals"><li>${TOTAL} вопросов, каждый по ${P} очков</li><li>Верный ответ – очки остаются у тебя</li><li>Ошибка – очки уходят Шатасбаю</li></ul>
+  <ul class="goals"><li>${TOTAL} вопросов, каждый по ${P} очков</li><li>Верный ответ – очки остаются у тебя</li><li>Ошибка – очки уходят Шатасбаю</li><li>Не знаешь слово? Наведи на него курсор, а на телефоне удерживай палец</li></ul>
   ${USER?`<p class="saved ok">${NAME?esc(NAME)+", у":"У"}читель увидит твой результат.</p>`:`<p class="saved">Без входа в аккаунт учитель не увидит результат. <button class="link" type="button" data-login>Войти</button></p>`}`; },
  intro(){ const {r,ri}=ALL[S.i]; next.textContent="Начать"; return `<p class="muted">Раунд ${ri+1} из ${R.length}</p><h1>${esc(r.title)}</h1><p class="lead">${esc(r.intro)}</p>`; },
  task(){ return task(`${esc(cur().r.title)} · ${S.i+1} / ${TOTAL}`); },
@@ -51,7 +51,7 @@ const V={
   <p class="lead">${w?(S.first===TOTAL?"Ни одного очка Шатасбаю! Он полностью распутан.":"Нитки Шатасбая распутываются. Посмотри свои ошибки ещё раз."):"Посмотри свои ошибки и сыграй ещё раз. Теперь ты знаешь его ловушки."}</p>
   <p class="saved" id="saved">${USER?"Сохраняем результат…":`Результат сохранён только на этом устройстве.`}</p>
   <div class="card"><b>Устное задание</b><p style="margin:4px 0 0">${esc(H.after)}</p></div>
-  ${S.miss.length?`<h2 style="margin-top:26px">Повтори эти вопросы</h2><div class="stack">${S.miss.map(k=>{const it=ALL[k].it;return `<div class="card">${it.pair?it.pair.map(esc).join("<br>"):esc(it.s||it.q).replace("____","…")}<p style="margin:6px 0 0"><b>${esc(it.o[it.a])}</b></p><p class="muted" style="margin:0">${esc(it.e)}</p></div>`}).join("")}</div>`:""}`; }
+  ${S.miss.length?`<h2 style="margin-top:26px">Повтори эти вопросы</h2><div class="stack">${S.miss.map(k=>{const it=ALL[k].it;return `<div class="card">${it.pair?it.pair.map(kk).join("<br>"):kk(it.s||it.q).replace("____","…")}<p style="margin:6px 0 0"><b>${kk(it.o[it.a])}</b></p><p class="muted" style="margin:0">${esc(it.e)}</p></div>`}).join("")}</div>`:""}`; }
 };
 function task(head){ const c=cur(), d=S.a!=null, ok=d&&S.a===c.it.a, rv=S.ph==="rev"; next.hidden=!d; next.textContent="Дальше";
   return `<p class="muted">${head}</p>${qHTML(c,S.a)}${d?`<div class="fb ${ok?"ok":"no"}" role="status"><h3>${ok?(rv?`${BACK} очков вернулись к тебе!`:`Верно! ${P} очков у тебя`):(rv?"Очки остались у Шатасбая":`${P} очков ушли Шатасбаю`)}</h3><p>${esc(c.it.e)}</p></div><div class="foe"><div>${knot(ok?"sad":"joy",loops())}</div><p>${esc(S.say||"")}</p></div>`:""}`; }

@@ -79,3 +79,32 @@ function recorder(bank){
   };
   addEventListener("online",()=>api.flush()); return api;
 }
+
+/* ---------- сөздің осы сөйлемдегі аудармасы ----------
+   GLOSS: «тіркес немесе сөз» → орысша мағынасы (content/astar-N.json, gloss). Ең ұзын тіркес бірінші сәйкеседі, сондықтан
+   «құлағына ілмеді» бір бүтін болып аударылады. Тінтуір: жақындатқанда. Саусақ: мәтінде басқанда, батырма ішінде ұстап тұрғанда. */
+let GLOSS={};
+function kk(s){
+  s=String(s); const T=[...s.matchAll(/[\p{L}\p{N}-]+/gu)].map(m=>({t:m[0].toLowerCase(),a:m.index,b:m.index+m[0].length})); let out="", pos=0;
+  for(let i=0;i<T.length;){ let n=Math.min(7,T.length-i), hit="";
+    for(;n>0;n--){ let ok=true; for(let k=i;k<i+n-1;k++) if(s.slice(T[k].b,T[k+1].a)!==" "){ok=false;break;} if(!ok) continue;
+      hit=GLOSS[T.slice(i,i+n).map(x=>x.t).join(" ")]||""; if(hit) break; }
+    if(!hit){ i++; continue; }
+    out+=esc(s.slice(pos,T[i].a))+`<span class="w" data-ru="${esc(hit)}">${esc(s.slice(T[i].a,T[i+n-1].b))}</span>`; pos=T[i+n-1].b; i+=n; }
+  return out+esc(s.slice(pos));
+}
+(()=>{ const tip=document.createElement("div"); tip.id="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.append(tip);
+  let on=null, hold=null, eat=false;
+  const hide=()=>{ on&&on.classList.remove("on"); on=null; tip.hidden=true; };
+  const show=(w,x,y)=>{ hide(); on=w; w.classList.add("on"); tip.textContent=w.dataset.ru; tip.hidden=false;
+    const R=[...w.getClientRects()], r=R.find(q=>x>=q.left-2&&x<=q.right+2&&y>=q.top-2&&y<=q.bottom+2)||R[0], t=tip.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(innerWidth-t.width-8,r.left+r.width/2-t.width/2))+"px"; tip.style.top=(r.top-t.height-8<8?r.bottom+8:r.top-t.height-8)+"px"; };
+  const W=e=>e.target.closest&&e.target.closest(".w");
+  document.addEventListener("pointerover",e=>{ if(e.pointerType!=="mouse") return; const w=W(e); if(!w) hide(); else if(w!==on) show(w,e.clientX,e.clientY); });
+  document.documentElement.addEventListener("pointerleave",hide);
+  document.addEventListener("pointerdown",e=>{ eat=false; clearTimeout(hold); if(e.pointerType==="mouse") return; const w=W(e); hide(); if(w&&w.closest("button")) hold=setTimeout(()=>{eat=true;show(w,e.clientX,e.clientY);},380); });
+  for(const n of ["pointerup","pointercancel"]) document.addEventListener(n,()=>clearTimeout(hold));
+  document.addEventListener("contextmenu",e=>{ if(W(e)&&e.target.closest("button")) e.preventDefault(); });
+  document.addEventListener("click",e=>{ if(eat){ eat=false; e.preventDefault(); e.stopPropagation(); return; } const w=W(e); if(w&&!w.closest("button,summary")) show(w,e.clientX,e.clientY); else hide(); },true);
+  addEventListener("scroll",hide,true);
+})();

@@ -23,7 +23,7 @@
 <script>
 (function(){"use strict";
 /*__JS__*/
-const L=/*__LESSON__*/null, ST=L.steps, T=L.test, app=$("#app"), next=$("#next"), prev=$("#prev"), rec=recorder(L.bank_id);
+const L=/*__LESSON__*/null, _g=GLOSS=L.gloss||{}, ST=L.steps, T=L.test, app=$("#app"), next=$("#next"), prev=$("#prev"), rec=recorder(L.bank_id);
 const TYPES={"С":"незнакомое слово","А":"буквальное понимание","Г":"ошибка в грамматике","Т":"нет опоры на текст"};
 const LET="ABCD", iTest=ST.findIndex(s=>s.type==="test");
 let teacher=false, S=null;
@@ -31,34 +31,34 @@ const KEY=()=>`${L.bank_id}:${USER?USER.id:"guest"}`;
 const fresh=()=>({i:0,q:0,ans:[],sent:false,x:{}});
 const save=()=>store.set(KEY(),S);
 const X=()=>S.x[S.i]||(S.x[S.i]={});
-const texts=(mark)=>`<h3>${esc(L.text.title)}</h3>`+L.text.body.map(p=>{let h=esc(p);if(mark)h=h.replace(esc(mark),m=>`<mark>${m}</mark>`);return `<p>${h}</p>`}).join("");
+const texts=()=>`<h3>${kk(L.text.title)}</h3>`+L.text.body.map(p=>`<p>${kk(p)}</p>`).join("");
 const fb=(ok,t,e)=>`<div class="fb ${ok?"ok":"no"}" role="status"><h3>${t}</h3><p>${esc(e)}</p></div>`;
-const optHTML=(o,cls,lab=true)=>o.map((x,i)=>`<button class="opt ${cls(i)}" type="button" data-i="${i}">${lab?`<b>${LET[i]}</b>`:""}<span>${esc(x)}</span></button>`).join("");
+const optHTML=(o,cls,lab=true)=>o.map((x,i)=>`<button class="opt ${cls(i)}" type="button" data-i="${i}">${lab?`<b>${LET[i]}</b>`:""}<span>${kk(x)}</span></button>`).join("");
 
 const V={
  cover(s){ next.textContent="Начать";
-  return `<p class="muted">Сөз астары · Урок ${L.n}</p><h1 lang="kk">${esc(L.title)}</h1><p class="q">${esc(L.ru)}</p><p class="lead">${esc(s.lead)}</p><ul class="goals">${s.goals.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`; },
+  return `<p class="muted">Сөз астары · Урок ${L.n}</p><h1 lang="kk">${kk(L.title)}</h1><p class="q">${esc(L.ru)}</p><p class="lead">${esc(s.lead)}</p><ul class="goals">${s.goals.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`; },
  trap(s){ const x=X(), d=x.a!=null;
   if(!d) next.disabled=true;
-  return `<h2>${s.name}</h2><p class="say">${esc(s.sentence)}</p><p class="q">${esc(s.q)}</p><div class="opts two" data-k="trap">${optHTML(s.o,i=>d?(i===s.a?"right":i===x.a?"wrong":""):"",false)}</div>${d?fb(x.a===s.a,x.a===s.a?"Верно!":"Это была ловушка",s.why)+`<p class="rule">${esc(s.rule)}</p>`:""}`; },
+  return `<h2>${s.name}</h2><p class="say">${kk(s.sentence)}</p><p class="q">${kk(s.q)}</p><div class="opts two" data-k="trap">${optHTML(s.o,i=>d?(i===s.a?"right":i===x.a?"wrong":""):"",false)}</div>${d?fb(x.a===s.a,x.a===s.a?"Верно!":"Это была ловушка",s.why)+`<p class="rule">${esc(s.rule)}</p>`:""}`; },
  read(s){ next.textContent="Перейти к вопросам"; return `<h2>${s.name}</h2><p class="lead">${esc(s.tip)}</p><div class="card text">${texts()}</div>`; },
  test(){ const q=T[S.q], a=S.ans[S.q]; app.className="wide"; next.disabled=a==null; next.textContent=S.q<T.length-1?"Следующий вопрос":"Посмотреть результат";
-  return `<div class="split"><details class="card text" ${(S.open??innerWidth>=900)?"open":""}><summary>Текст</summary>${texts()}</details><div><p class="muted">Вопрос ${S.q+1} из ${T.length}</p><p class="q">${esc(q.q)}</p><div class="opts" data-k="test">${optHTML(q.o,i=>i===a?"sel":"")}</div></div></div>`; },
+  return `<div class="split"><details class="card text" ${(S.open??innerWidth>=900)?"open":""}><summary>Текст</summary>${texts()}</details><div><p class="muted">Вопрос ${S.q+1} из ${T.length}</p><p class="q">${kk(q.q)}</p><div class="opts" data-k="test">${optHTML(q.o,i=>i===a?"sel":"")}</div></div></div>`; },
  review(s){ const ok=T.filter((q,i)=>S.ans[i]===q.a).length, c={"С":0,"А":0,"Г":0,"Т":0}; T.forEach((q,i)=>{const t=q.t[S.ans[i]];if(t)c[t]++;});
   const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
   const adv={"С":"Тебе стоит чаще повторять новые слова и синонимы.","А":"Не понимай выражения буквально. Сегодня потренируемся.","Г":"Внимательно смотри на отрицания и условие «если бы».","Т":"Прежде чем ответить, найди доказательство в тексте."}[top];
   return `<h2>Правильных ответов: ${ok} из ${T.length}</h2>`+(ok<T.length?`<p class="lead">${adv}</p><div class="tally">${Object.keys(c).map(k=>`<div class="${c[k]?"hit":""}"><b>${c[k]}</b>${TYPES[k]}</div>`).join("")}</div>`:`<p class="lead">Ни одной ловушки! Теперь проверь доказательства.</p>`)+
-  `<div class="stack">${T.map((q,i)=>{const good=S.ans[i]===q.a;return `<details class="rev" ${good?"":"open"}><summary><span class="sq">${i+1}. ${esc(q.q)}</span><span class="st ${good?"":"no"}">${good?"Верно":"Неверно"}</span></summary><div class="body">${good?"":`<p>Твой ответ: ${esc(q.o[S.ans[i]]||"нет")}</p>`}<p><b>Правильный ответ: ${esc(q.o[q.a])}</b></p><p class="ev">В тексте: <mark>${esc(q.ev)}</mark></p><p>${esc(q.e)}</p></div></details>`}).join("")}</div>${USER?"":`<p class="saved">Результат сохранён только на этом устройстве. Чтобы его увидел учитель, <button class="link" type="button" data-login>войди в аккаунт</button></p>`}`; },
+  `<div class="stack">${T.map((q,i)=>{const good=S.ans[i]===q.a;return `<details class="rev" ${good?"":"open"}><summary><span class="sq">${i+1}. ${kk(q.q)}</span><span class="st ${good?"":"no"}">${good?"Верно":"Неверно"}</span></summary><div class="body">${good?"":`<p>Твой ответ: ${kk(q.o[S.ans[i]]||"нет")}</p>`}<p><b>Правильный ответ: ${kk(q.o[q.a])}</b></p><p class="ev">В тексте: <mark>${kk(q.ev)}</mark></p><p>${esc(q.e)}</p></div></details>`}).join("")}</div>${USER?"":`<p class="saved">Результат сохранён только на этом устройстве. Чтобы его увидел учитель, <button class="link" type="button" data-login>войди в аккаунт</button></p>`}`; },
  ways(s){ app.className="wide"; const x=X(); x.o=x.o||[];
-  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="ways stack">${s.ways.map((w,i)=>`<section class="way"><h3>${i+1}. ${w.name}</h3><p class="a">${esc(w.from)}</p>${x.o[i]?`<p class="b">${esc(w.to)}</p><p class="how">${esc(w.how)}</p>`:`<button class="btn" type="button" data-way="${i}">Сказать иначе</button>`}</section>`).join("")}</div>`; },
+  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="ways stack">${s.ways.map((w,i)=>`<section class="way"><h3>${i+1}. ${w.name}</h3><p class="a">${kk(w.from)}</p>${x.o[i]?`<p class="b">${kk(w.to)}</p><p class="how">${esc(w.how)}</p>`:`<button class="btn" type="button" data-way="${i}">Сказать иначе</button>`}</section>`).join("")}</div>`; },
  pairs(s){ const x=X(); x.d=x.d||[]; const ord=[2,0,3,1];
-  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="match"><div class="mcol">${s.pairs.map((p,i)=>`<button class="m ${x.d.includes(i)?"done":x.s===i?"sel":""}" type="button" data-l="${i}" ${x.d.includes(i)?"disabled":""}>${esc(p[0])}${x.d.includes(i)?`<small>${esc(p[2])}</small>`:""}</button>`).join("")}</div><div class="mcol">${ord.map(i=>`<button class="m ${x.d.includes(i)?"done":x.b===i?"bad":""}" type="button" data-r="${i}" ${x.d.includes(i)?"disabled":""}>${esc(s.pairs[i][1])}</button>`).join("")}</div></div>${x.d.length===s.pairs.length?fb(true,"Всё найдено!","В этих парах слова разные, а смысл один."):x.b!=null?fb(false,"Это не пара","Сравни смысл двух предложений и выбери ещё раз."):""}`; },
+  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="match"><div class="mcol">${s.pairs.map((p,i)=>`<button class="m ${x.d.includes(i)?"done":x.s===i?"sel":""}" type="button" data-l="${i}" aria-disabled="${x.d.includes(i)}">${kk(p[0])}${x.d.includes(i)?`<small>${esc(p[2])}</small>`:""}</button>`).join("")}</div><div class="mcol">${ord.map(i=>`<button class="m ${x.d.includes(i)?"done":x.b===i?"bad":""}" type="button" data-r="${i}" aria-disabled="${x.d.includes(i)}">${kk(s.pairs[i][1])}</button>`).join("")}</div></div>${x.d.length===s.pairs.length?fb(true,"Всё найдено!","В этих парах слова разные, а смысл один."):x.b!=null?fb(false,"Это не пара","Сравни смысл двух предложений и выбери ещё раз."):""}`; },
  cards(s){ app.className="wide"; const x=X(); x.o=x.o||[];
-  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="flips">${s.cards.map((c,i)=>`<button class="flip ${x.o[i]?"open":""}" type="button" data-card="${i}" aria-expanded="${!!x.o[i]}"><strong>${esc(c[0])}</strong>${x.o[i]?`<em>${esc(c[3])}</em><span lang="kk">${esc(c[1])}</span><span>${esc(c[2])}</span>`:`<span>Открыть смысл</span>`}</button>`).join("")}</div>`; },
+  return `<h2>${s.name}</h2><p class="lead">${esc(s.lead)}</p><div class="flips">${s.cards.map((c,i)=>`<button class="flip ${x.o[i]?"open":""}" type="button" data-card="${i}" aria-expanded="${!!x.o[i]}"><strong>${esc(c[0])}</strong>${x.o[i]?`<em>${esc(c[3])}</em><span lang="kk">${kk(c[1])}</span><span>${kk(c[2])}</span>`:`<span>Открыть смысл</span>`}</button>`).join("")}</div>`; },
  quiz(s){ const x=X(); x.a=x.a||[]; x.q=x.q||0; const q=s.items[x.q], a=x.a[x.q], d=a!=null, last=x.q===s.items.length-1;
   next.disabled=!d; next.textContent=last?"Дальше":"Следующий вопрос";
-  const qh=esc(q.q).replace("____",`<span class="gap">${d?esc(q.o[q.a]):"?"}</span>`);
-  return `<h2>${s.name}</h2><p class="muted">${esc(s.lead)} ${x.q+1} / ${s.items.length}</p>${s.text?`<div class="card text" style="margin-bottom:18px">${s.text.map(t=>`<p>${esc(t)}</p>`).join("")}</div>`:""}<p class="q">${qh}</p><div class="opts" data-k="quiz">${optHTML(q.o,i=>d?(i===q.a?"right":i===a?"wrong":""):"")}</div>${d?fb(a===q.a,a===q.a?"Верно!":"Неверно",q.e):""}`; },
+  const qh=kk(q.q).replace("____",`<span class="gap">${d?kk(q.o[q.a]):"?"}</span>`);
+  return `<h2>${s.name}</h2><p class="muted">${esc(s.lead)} ${x.q+1} / ${s.items.length}</p>${s.text?`<div class="card text" style="margin-bottom:18px">${s.text.map(t=>`<p>${kk(t)}</p>`).join("")}</div>`:""}<p class="q">${qh}</p><div class="opts" data-k="quiz">${optHTML(q.o,i=>d?(i===q.a?"right":i===a?"wrong":""):"")}</div>${d?fb(a===q.a,a===q.a?"Верно!":"Неверно",q.e):""}`; },
  end(s){ next.hidden=true;
   return `<h2>Три правила урока</h2><ul class="goals">${s.rules.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><div class="cta"><div>${knot("sly")}</div><div><h3>Домашнее задание: соревнование с Шатасбаем</h3><p>Ошибёшься – твои очки достанутся ему.</p></div></div><p style="margin-top:16px"><a class="btn primary block" href="uy/">Начать соревнование</a></p><p class="center"><button class="link" type="button" data-again>Пройти урок ещё раз</button></p>`; }
 };
@@ -78,6 +78,7 @@ app.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) ret
   if(D.again!=null) return rec.reset().then(()=>{S=fresh();render(true);});
   if(D.i!=null){ const i=+D.i, k=b.parentElement.dataset.k; if(k==="test"){S.ans[S.q]=i;$$(".opt",b.parentElement).forEach((o,j)=>o.classList.toggle("sel",j===i));next.disabled=false;return save();} else if(k==="trap"){if(x.a!=null)return;x.a=i;} else {if(x.a[x.q]!=null)return;x.a[x.q]=i;} render(); $(".rule,.fb")&&$$(".fb,.rule").pop().scrollIntoView({block:"nearest"}); return; }
   if(D.way!=null){x.o[+D.way]=1;return render();} if(D.card!=null){x.o[+D.card]=!x.o[+D.card];return render();}
+  if(b.getAttribute("aria-disabled")==="true") return;
   if(D.l!=null){x.s=+D.l;x.b=null;return render();}
   if(D.r!=null){ if(x.s==null) return; if(+D.r===x.s){x.d.push(x.s);x.b=null;}else x.b=+D.r; x.s=null; return render(); }
 });
