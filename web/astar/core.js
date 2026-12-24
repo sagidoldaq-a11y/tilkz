@@ -31,30 +31,30 @@ async function connect(){
 function openAuth(mode,done){
   let dlg=$("#authDlg"); if(!dlg){dlg=document.createElement("dialog");dlg.id="authDlg";document.body.append(dlg);}
   const reg=mode==="reg";
-  dlg.innerHTML=`<h2>${reg?"Тіркелу":"Кіру"}</h2><p class="muted">Нәтижең мұғаліміңе көрінеді.</p>
-  <form class="af" novalidate>${reg?`<div class="row2"><label>Аты<input name="first_name" maxlength="60" autocomplete="given-name"></label><label>Тегі<input name="last_name" maxlength="60" autocomplete="family-name"></label></div>
-    <label>Сынып<select name="grade"><option value="" selected disabled>Сыныбыңды таңда</option>${[4,5,6,7,8,9,10,11].map(n=>`<option value="${n}">${n}-сынып</option>`).join("")}</select></label>
-    <label>WhatsApp нөмірің<input name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="+7 701 123 45 67"><small>Өз нөмірің болмаса, ата-анаңның нөмірін жаз. Осы нөмір – логинің.</small></label>
-    <label>Ата-анаңның WhatsApp нөмірі<input name="parent_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 701 123 45 67"></label>
-    <label>Құпиясөз ойлап тап<input name="password" type="password" autocomplete="new-password"><small>Кемінде 6 таңба. Ұмытпас үшін жазып қой.</small></label>
-    <small>Тіркелсең, сен және ата-анаң <a href="/privacy/" target="_blank" rel="noopener">құпиялық саясатымен</a> келісесіңдер.</small>`
-   :`<label>Логин немесе WhatsApp нөмірі<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Құпиясөз<input name="password" type="password" autocomplete="current-password"></label>`}
-    <p class="err" role="alert"></p><button class="btn primary block" type="submit">${reg?"Тіркелу":"Кіру"}</button>
-    <button class="link" type="button" data-sw>${reg?"Аккаунтым бар. Кіру":"Аккаунтым жоқ. Тіркелу"}</button><button class="link" type="button" data-x>Жабу</button></form>`;
+  dlg.innerHTML=`<h2>${reg?"Регистрация":"Вход"}</h2><p class="muted">Учитель увидит твой результат.</p>
+  <form class="af" novalidate>${reg?`<div class="row2"><label>Имя<input name="first_name" maxlength="60" autocomplete="given-name"></label><label>Фамилия<input name="last_name" maxlength="60" autocomplete="family-name"></label></div>
+    <label>Класс<select name="grade"><option value="" selected disabled>Выбери класс</option>${[4,5,6,7,8,9,10,11].map(n=>`<option value="${n}">${n} класс</option>`).join("")}</select></label>
+    <label>Твой номер WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="+7 701 123 45 67"><small>Нет своего номера? Укажи номер родителей. Этот номер – твой логин.</small></label>
+    <label>Номер WhatsApp родителей<input name="parent_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 701 123 45 67"></label>
+    <label>Придумай пароль<input name="password" type="password" autocomplete="new-password"><small>Не меньше 6 символов. Запиши его, чтобы не забыть.</small></label>
+    <small>Регистрируясь, ты и родители соглашаетесь с <a href="/privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a>.</small>`
+   :`<label>Логин или номер WhatsApp<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input name="password" type="password" autocomplete="current-password"></label>`}
+    <p class="err" role="alert"></p><button class="btn primary block" type="submit">${reg?"Зарегистрироваться":"Войти"}</button>
+    <button class="link" type="button" data-sw>${reg?"У меня есть аккаунт. Войти":"Нет аккаунта. Зарегистрироваться"}</button><button class="link" type="button" data-x>Закрыть</button></form>`;
   $("[data-sw]",dlg).onclick=()=>openAuth(reg?"login":"reg",done); $("[data-x]",dlg).onclick=()=>dlg.close();
   $("form",dlg).onsubmit=async e=>{
     e.preventDefault(); const f=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,String(v).trim()])), b=$("[type=submit]",dlg), lab=b.textContent;
-    const fail=m=>{$(".err",dlg).textContent=m;b.disabled=false;b.textContent=lab;}, NET="Байланыс жоқ. Интернетті тексеріп, қайталап көр.";
-    if(!sb) return fail(NET); $(".err",dlg).textContent=""; b.disabled=true; b.textContent="Күте тұр…";
+    const fail=m=>{$(".err",dlg).textContent=m;b.disabled=false;b.textContent=lab;}, NET="Нет связи. Проверь интернет и попробуй ещё раз.";
+    if(!sb) return fail(NET); $(".err",dlg).textContent=""; b.disabled=true; b.textContent="Подожди…";
     try{ let r;
-      if(!reg){ if(!f.login||!f.password) return fail("Логин мен құпиясөзді жаз.");
-        r=await sb.auth.signInWithPassword({email:loginEmail(f.login),password:f.password}); if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Логин не құпиясөз қате."); }
-      else{ if(!f.first_name||!f.last_name||!f.grade||!f.password) return fail("Барлық жолды толтыр.");
-        const ph=normPhone(f.phone),pp=normPhone(f.parent_phone); if(!ph) return fail("Өз нөміріңді тексер. Үлгісі: +7 701 123 45 67"); if(!pp) return fail("Ата-анаңның нөмірін тексер. Үлгісі: +7 701 123 45 67");
-        if(f.password.length<6) return fail("Құпиясөз кемінде 6 таңба болсын.");
-        const l=await sb.rpc("login_available",{p_login:ph}); if(l.error) return fail(NET); if(!l.data) return fail("Бұл нөмірмен аккаунт бар. «Кіру» дегенді бас.");
+      if(!reg){ if(!f.login||!f.password) return fail("Введи логин и пароль.");
+        r=await sb.auth.signInWithPassword({email:loginEmail(f.login),password:f.password}); if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Неверный логин или пароль."); }
+      else{ if(!f.first_name||!f.last_name||!f.grade||!f.password) return fail("Заполни все поля.");
+        const ph=normPhone(f.phone),pp=normPhone(f.parent_phone); if(!ph) return fail("Проверь свой номер. Пример: +7 701 123 45 67"); if(!pp) return fail("Проверь номер родителей. Пример: +7 701 123 45 67");
+        if(f.password.length<6) return fail("Пароль должен быть не короче 6 символов.");
+        const l=await sb.rpc("login_available",{p_login:ph}); if(l.error) return fail(NET); if(!l.data) return fail("С этим номером уже есть аккаунт. Нажми «Войти».");
         r=await sb.auth.signUp({email:loginEmail(ph),password:f.password,options:{data:{role:"student",mode:"open",phone:ph,parent_phone:pp,first_name:f.first_name,last_name:f.last_name,grade:f.grade,consent:"true"}}});
-        if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Тіркелу сәтсіз аяқталды. Деректерді тексеріп, қайталап көр."); if(!r.data.session) return fail("Тіркелу аяқталмады. Мұғаліміңе жаз."); }
+        if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Не получилось зарегистрироваться. Проверь данные и попробуй ещё раз."); if(!r.data.session) return fail("Регистрация не завершена. Напиши учителю."); }
       await whoami(r.data.user); dlg.close(); done();
     }catch(x){console.warn(x);fail(NET);}
   };
