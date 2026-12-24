@@ -162,7 +162,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 const SB_CFG = /*__SUPABASE__*/null;
 const BANKS = /*__BANKS__*/[];
 const LOGIN_DOMAIN = "oqushy.tilkz.app";
-const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт", O:"Оқы. Түсін. Мазмұнда. (оқу тренажері)"};
+const SKILL_GROUPS = {A:"Ақпаратты табу", B:"Мәтінді түсіну", C:"Негізгі ой мен құрылым", D:"Автор және жанр", K:"Қазақша. Старт", O:"Оқы. Түсін. Мазмұнда. (оқу тренажері)", S:"Сөз астары (мәтінді түсіну)"};
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* Оқушының мектебі (кодпен тіркелгендер) не WhatsApp нөмірлері (кодсыз тіркелгендер) */
@@ -335,7 +335,7 @@ function studentStats(uid){
   const finish=mine.reduce((m,a)=>a.finished_at&&(!m||a.finished_at>m)?a.finished_at:m,"");
   return {n:rows.length, first, p:pct(first,rows.length), fin, last, start, finish};
 }
-function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option><option value="oqy"${trackF==="oqy"?" selected":""}>Оқы. Түсін. Мазмұнда. (оқу тренажері)</option></select></label>`; }
+function trackSelect(){ return `<label>Бағыт: <select id="trackF"><option value="all"${trackF==="all"?" selected":""}>Барлығы</option><option value="first_language"${trackF==="first_language"?" selected":""}>Бірінші тіл (қазақ сыныптары)</option><option value="second_language"${trackF==="second_language"?" selected":""}>Екінші тіл (орыс сыныптары)</option><option value="kz0"${trackF==="kz0"?" selected":""}>Қазақша. Старт (үй тапсырмалары)</option><option value="oqy"${trackF==="oqy"?" selected":""}>Оқы. Түсін. Мазмұнда. (оқу тренажері)</option><option value="astar"${trackF==="astar"?" selected":""}>Сөз астары (мәтінді түсіну)</option></select></label>`; }
 
 function renderClass(){
   const c=cur, S=data.students;

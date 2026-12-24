@@ -148,6 +148,19 @@ def oqy_bank(L):
     return {"bank_id": f"oqy-{n}", "track": "oqy", "label": f"Оқы. Түсін. Мазмұнда. · {n}-сабақ «{L['title']}»", "skills": OQ_SKILLS, "items": items, "texts": []}
 oqy_lessons = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((here / "oqy-lessons").glob("*.json"), key=lambda x: int(x.stem))]
 banks_all = banks_all + [oqy_bank(L) for L in oqy_lessons]
+# «Сөз астары»: сабақтағы 8 сұрақ және үй тапсырмасы (Шатасбаймен жарыс) – екі бөлек «нұсқа» (content/astar-N.json)
+astar = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((root / "content").glob("astar-*.json"), key=lambda f: int(f.stem[6:]))]
+def astar_items(src):
+    out = []
+    for i, it in enumerate(src):
+        stem = " ".join(x for x in (" / ".join(it.get("pair", [])), it.get("s", ""), it.get("q", "")) if x) or it["id"]
+        out.append({"id": it["id"], "number": i + 1, "stem": stem, "options": dict(zip("ABCD", it["o"])), "key": "ABCD"[it["a"]], "skill": it["skill"], "level": 1})
+    return out
+for L in astar:
+    name = f"Сөз астары · {L['n']}-сабақ «{L['title']}»"
+    hw_items = [it for r in L["hw"]["rounds"] for it in r["items"]]
+    banks_all.append({"bank_id": L["bank_id"], "track": "astar", "label": name, "skills": L["skills"], "items": astar_items(L["test"]), "texts": []})
+    banks_all.append({"bank_id": L["hw_bank_id"], "track": "astar", "label": name + ", үй тапсырмасы", "skills": L["skills"], "items": astar_items(hw_items), "texts": []})
 tt = (here / "teacher.template.html").read_text(encoding="utf-8")
 assert tt.count("/*__BANKS__*/[]") == 1 and tt.count("/*__SUPABASE__*/null") == 1
 tt = tt.replace("/*__BANKS__*/[]", json.dumps(banks_all, ensure_ascii=False).replace("</", "<\\/"))
@@ -202,4 +215,19 @@ for f in sorted((here / "oqy-lessons").glob("*.json"), key=lambda x: int(x.stem)
 # 7) «НЗМ, БИЛ. Қазақ тілі» видеокурсы – бет қана; сабақтардың мазмұны жабық дерекқорда (supabase/008_video_course.sql)
 (root / "video").mkdir(exist_ok=True)
 (root / "video" / "index.html").write_text((here / "video.html").read_text(encoding="utf-8").replace("/*__SUPABASE__*/null", json.dumps(SUPABASE)), encoding="utf-8")
+# 8) «Сөз астары» – мәтінді түсіну курсы (НЗМ, БИЛ): web/astar/ үлгілері + content/astar-N.json
+_ad = here / "astar"
+(root / "astar").mkdir(exist_ok=True)
+(root / "astar" / "index.html").write_text((_ad / "index.html").read_text(encoding="utf-8").replace("/*__SUPABASE__*/null", json.dumps(SUPABASE)), encoding="utf-8")
+_css = (_ad / "style.css").read_text(encoding="utf-8")
+_js = (_ad / "core.js").read_text(encoding="utf-8").replace("/*__SUPABASE__*/null", json.dumps(SUPABASE))
+for L in astar:
+    for src, d in (("lesson.html", root / "astar" / str(L["n"])), ("uy.html", root / "astar" / str(L["n"]) / "uy")):
+        page = (_ad / src).read_text(encoding="utf-8")
+        assert page.count("/*__LESSON__*/null") == 1 and page.count("/*__CSS__*/") == 1 and page.count("/*__JS__*/") == 1
+        page = (page.replace("/*__CSS__*/", _css).replace("/*__JS__*/", _js)
+                    .replace("/*__LESSON__*/null", json.dumps(L, ensure_ascii=False).replace("</", "<\\/"))
+                    .replace("{{TITLE}}", html.escape(L["title"])).replace("{{DESC}}", html.escape(L["desc"])).replace("{{N}}", str(L["n"])))
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page, encoding="utf-8")
 print("ok", root / "index.html", out / "index.html", tout / "index.html", gout / "index.html")
