@@ -19,3 +19,6 @@ for f in sorted((pathlib.Path(__file__).parents[2] / "content").glob("astar-*.js
                 if all(s[T[k][2]:T[k + 1][1]] == " " for k in range(i, i + n - 1)) and " ".join(t[0] for t in T[i:i + n]) in G: i += n; break
             else: miss[T[i][0]] = s; i += 1
     print(f.name, "аудармасыз сөз:", len(miss)); [print("  ", k, "::", v) for k, v in miss.items()]
+    for q in L["test"] + [i for s in L["steps"] for i in s.get("items", [])] + [s for s in L["steps"] if s["type"] == "trap"] + [i for r in L["hw"]["rounds"] for i in r["items"]]:
+        for h in q.get("hide", []):
+            if h not in G or not any(h in s.lower() for s in S): print("   hide табылмады:", h)

@@ -62,7 +62,12 @@ const V={
  end(s){ next.hidden=true;
   return `<h2>Три правила урока</h2><ul class="goals">${s.rules.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><div class="cta"><div>${knot("sly")}</div><div><h3>Домашнее задание: соревнование с Шатасбаем</h3><p>Ошибёшься – твои очки достанутся ему.</p></div></div><p style="margin-top:16px"><a class="btn primary block" href="uy/">Начать соревнование</a></p><p class="center"><button class="link" type="button" data-again>Пройти урок ещё раз</button></p>`; }
 };
-function render(top){ const s=ST[S.i]; next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
+function locked(s){ const x=X(), H=a=>a.flatMap(q=>q.hide||[]);
+  if(s.type==="read"||s.type==="test") return S.sent?[]:H(T);
+  if(s.type==="trap") return x.a!=null?[]:s.hide||[];
+  if(s.type==="quiz") return H(s.items.filter((q,i)=>(x.a||[])[i]==null&&(s.text||i===(x.q||0))));
+  return []; }
+function render(top){ const s=ST[S.i]; HIDE=new Set(locked(s)); next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
   prev.hidden=S.i===0; const h=V[s.type](s);
   app.innerHTML=(teacher&&s.note?`<aside class="note"><b>Мұғалімге</b>${esc(s.note)}</aside>`:"")+h;
   $("#bar").style.width=Math.round(100*(S.i+(s.type==="test"?S.q/T.length:0))/(ST.length-1))+"%"; save(); if(top) scrollTo(0,0); }

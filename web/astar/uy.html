@@ -55,7 +55,10 @@ const V={
 };
 function task(head){ const c=cur(), d=S.a!=null, ok=d&&S.a===c.it.a, rv=S.ph==="rev"; next.hidden=!d; next.textContent="Дальше";
   return `<p class="muted">${head}</p>${qHTML(c,S.a)}${d?`<div class="fb ${ok?"ok":"no"}" role="status"><h3>${ok?(rv?`${BACK} очков вернулись к тебе!`:`Верно! ${P} очков у тебя`):(rv?"Очки остались у Шатасбая":`${P} очков ушли Шатасбаю`)}</h3><p>${esc(c.it.e)}</p></div><div class="foe"><div>${knot(ok?"sad":"joy",loops())}</div><p>${esc(S.say||"")}</p></div>`:""}`; }
-function render(top){ next.hidden=false; const h=V[S.ph](); app.innerHTML=h; const c=(S.ph==="task"||S.ph==="rev")&&S.a!=null; board(c?(S.a===cur().it.a?"sad":"joy"):"sly"); save(); if(top) scrollTo(0,0);
+/* сұрақ жауапсыз тұрғанда тіркесі жабық; мәтіні ортақ кезеңде алдағы сұрақтардікі де жабық */
+function locked(){ if(S.ph!=="task"&&S.ph!=="rev") return []; const c=cur(), out=S.a==null?[...(c.it.hide||[])]:[];
+  if(S.ph==="task"&&c.r.text) ALL.slice(S.i+1).filter(z=>z.r===c.r).forEach(z=>out.push(...(z.it.hide||[]))); return out; }
+function render(top){ next.hidden=false; HIDE=new Set(locked()); const h=V[S.ph](); app.innerHTML=h; const c=(S.ph==="task"||S.ph==="rev")&&S.a!=null; board(c?(S.a===cur().it.a?"sad":"joy"):"sly"); save(); if(top) scrollTo(0,0);
   if(S.ph==="end"&&USER) rec.flush().then(ok=>{const el=$("#saved");if(el){el.className="saved"+(ok?" ok":"");el.textContent=ok?"Результат сохранён. Учитель его увидит.":"Результат сохранится, когда появится интернет.";}}); }
 function fly(btn,ok,n){ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; const a=btn.getBoundingClientRect(), b=$(ok?"#my":"#his").getBoundingClientRect(), f=document.createElement("span"); f.className="fly"; f.textContent="+"+n; f.style.cssText=`left:${a.left+a.width/2}px;top:${a.top}px;color:var(${ok?"--accent":"--yarn"});--dx:${b.left-a.left-a.width/2}px;--dy:${b.top-a.top}px`; document.body.append(f); setTimeout(()=>f.remove(),900); }
 app.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;

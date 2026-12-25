@@ -83,14 +83,15 @@ function recorder(bank){
 /* ---------- сөздің осы сөйлемдегі аудармасы ----------
    GLOSS: «тіркес немесе сөз» → орысша мағынасы (content/astar-N.json, gloss). Ең ұзын тіркес бірінші сәйкеседі, сондықтан
    «құлағына ілмеді» бір бүтін болып аударылады. Тінтуір: жақындатқанда. Саусақ: мәтінде басқанда, батырма ішінде ұстап тұрғанда. */
-let GLOSS={};
+/* HIDE – қазір сұралып тұрған тіркестер: аудармасы жауап бергеннен кейін ғана ашылады (hide өрісі) */
+let GLOSS={}, HIDE=new Set(); const LOCK="Это спрашивают в задании. Перевод откроется после ответа.";
 function kk(s){
   s=String(s); const T=[...s.matchAll(/[\p{L}\p{N}-]+/gu)].map(m=>({t:m[0].toLowerCase(),a:m.index,b:m.index+m[0].length})); let out="", pos=0;
-  for(let i=0;i<T.length;){ let n=Math.min(7,T.length-i), hit="";
+  for(let i=0;i<T.length;){ let n=Math.min(7,T.length-i), hit="", key="";
     for(;n>0;n--){ let ok=true; for(let k=i;k<i+n-1;k++) if(s.slice(T[k].b,T[k+1].a)!==" "){ok=false;break;} if(!ok) continue;
-      hit=GLOSS[T.slice(i,i+n).map(x=>x.t).join(" ")]||""; if(hit) break; }
+      key=T.slice(i,i+n).map(x=>x.t).join(" "); hit=GLOSS[key]||""; if(hit) break; }
     if(!hit){ i++; continue; }
-    out+=esc(s.slice(pos,T[i].a))+`<span class="w" data-ru="${esc(hit)}">${esc(s.slice(T[i].a,T[i+n-1].b))}</span>`; pos=T[i+n-1].b; i+=n; }
+    out+=esc(s.slice(pos,T[i].a))+`<span class="w" data-ru="${esc(HIDE.has(key)?LOCK:hit)}">${esc(s.slice(T[i].a,T[i+n-1].b))}</span>`; pos=T[i+n-1].b; i+=n; }
   return out+esc(s.slice(pos));
 }
 (()=>{ const tip=document.createElement("div"); tip.id="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.append(tip);
