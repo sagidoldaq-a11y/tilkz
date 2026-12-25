@@ -41,9 +41,9 @@ const V={
  trap(s){ const x=X(), d=x.a!=null;
   if(!d) next.disabled=true;
   return `<h2>${s.name}</h2><p class="say">${kk(s.sentence)}</p><p class="q">${kk(s.q)}</p><div class="opts two" data-k="trap">${optHTML(s.o,i=>d?(i===s.a?"right":i===x.a?"wrong":""):"",false)}</div>${d?fb(x.a===s.a,x.a===s.a?"Верно!":"Это была ловушка",s.why)+`<p class="rule">${esc(s.rule)}</p>`:""}`; },
- read(s){ next.textContent="Перейти к вопросам"; return `<h2>${s.name}</h2><p class="lead">${esc(s.tip)}</p><div class="card text">${texts()}</div>`; },
+ read(s){ next.textContent=S.sent?"Перейти к разбору":S.ans.some(a=>a!=null)?`Вернуться к вопросу ${resumeQ()+1}`:"Перейти к вопросам"; return `<h2>${s.name}</h2><p class="lead">${esc(s.tip)}</p><div class="card text">${texts()}</div>`; },
  test(){ const q=T[S.q], a=S.ans[S.q]; app.className="wide"; next.disabled=a==null; next.textContent=S.q<T.length-1?"Следующий вопрос":"Посмотреть результат";
-  return `<div class="split"><details class="card text" ${(S.open??innerWidth>=900)?"open":""}><summary>Текст</summary>${texts()}</details><div><p class="muted">Вопрос ${S.q+1} из ${T.length}</p><p class="q">${kk(q.q)}</p><div class="opts" data-k="test">${optHTML(q.o,i=>i===a?"sel":"")}</div></div></div>`; },
+  return `<div class="split"><details class="card text" ${(S.open??innerWidth>=900)?"open":""}><summary>Текст</summary>${texts()}<button class="btn block toq" type="button" data-toq>Вернуться к вопросу ${S.q+1}</button></details><div id="qbox"><p class="muted">Вопрос ${S.q+1} из ${T.length}</p><p class="q">${kk(q.q)}</p><div class="opts" data-k="test">${optHTML(q.o,i=>i===a?"sel":"")}</div></div></div>`; },
  review(s){ const ok=T.filter((q,i)=>S.ans[i]===q.a).length, c={"С":0,"А":0,"Г":0,"Т":0}; T.forEach((q,i)=>{const t=q.t[S.ans[i]];if(t)c[t]++;});
   const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
   const adv={"С":"Тебе стоит чаще повторять новые слова и синонимы.","А":"Не понимай выражения буквально. Сегодня потренируемся.","Г":"Внимательно смотри на отрицания и условие «если бы».","Т":"Прежде чем ответить, найди доказательство в тексте."}[top];
@@ -73,14 +73,17 @@ function render(top){ const s=ST[S.i]; $("#tch").hidden=!TEACHER; if(!TEACHER) t
   app.innerHTML=(teacher&&s.note?`<aside class="note"><b>Мұғалімге</b>${esc(s.note)}</aside>`:"")+h;
   $("#bar").style.width=Math.round(100*(S.i+(s.type==="test"?S.q/T.length:0))/(ST.length-1))+"%"; save(); if(top) scrollTo(0,0); }
 function submitTest(){ if(S.sent) return; S.sent=true; T.forEach((q,i)=>rec.add({item_id:q.id,skill:q.skill,tries:S.ans[i]===q.a?[]:[LET[S.ans[i]]],status:S.ans[i]===q.a?"ok":"revealed",first_correct:S.ans[i]===q.a})); rec.finish(T.filter((q,i)=>S.ans[i]===q.a).length,T.length); }
+/* мәтінге қайтып барған оқушы тоқтаған жерінен жалғастырады: жауап берілмеген алғашқы сұрақ, бәріне жауап берілсе – соңғысы */
+function resumeQ(){ for(let i=0;i<T.length;i++) if(S.ans[i]==null) return i; return T.length-1; }
 function go(){ if(next.disabled||next.hidden) return; const s=ST[S.i];
   if(s.type==="test"&&S.q<T.length-1){S.q++;return render(true);} if(s.type==="test") submitTest();
   if(s.type==="quiz"){const x=X(); if(x.q<s.items.length-1){x.q++;return render(true);}}
-  if(S.i<ST.length-1){S.i++;render(true);} }
+  if(S.i<ST.length-1){S.i++; if(ST[S.i].type==="test"){ if(S.sent) S.i++; else S.q=resumeQ(); } render(true);} }
 function back(){ const s=ST[S.i]; if(s.type==="test"&&S.q>0){S.q--;return render(true);} if(s.type==="quiz"&&X().q>0){X().q--;return render(true);} if(S.i>0){S.i--; if(S.sent&&ST[S.i].type==="test") S.i--; render(true);} }
 next.onclick=go; prev.onclick=back;
 app.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const s=ST[S.i], x=X(), D=b.dataset;
   if(D.login!=null) return openAuth("login",()=>{const o=S; o.sent=false; S=o; save(); submitTest(); render();});
+  if(D.toq!=null){ b.closest("details").open=false; S.open=false; save(); return scrollTo(0,0); }
   if(D.again!=null) return rec.reset().then(()=>{S=fresh();render(true);});
   if(D.i!=null){ const i=+D.i, k=b.parentElement.dataset.k; if(k==="test"){S.ans[S.q]=i;$$(".opt",b.parentElement).forEach((o,j)=>o.classList.toggle("sel",j===i));next.disabled=false;return save();} else if(k==="trap"){if(x.a!=null)return;x.a=i;} else {if(x.a[x.q]!=null)return;x.a[x.q]=i;} render(); $(".rule,.fb")&&$$(".fb,.rule").pop().scrollIntoView({block:"nearest"}); return; }
   if(D.way!=null){x.o[+D.way]=1;return render();} if(D.card!=null){x.o[+D.card]=!x.o[+D.card];return render();}

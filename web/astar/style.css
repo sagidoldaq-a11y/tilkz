@@ -55,6 +55,8 @@ p{margin:0 0 14px}
 .text p{margin:0 0 10px}.text p:last-child{margin:0}
 .text mark,.ev mark{background:var(--mark);color:inherit;border-radius:4px;padding:1px 2px}
 .split{display:grid;gap:18px}
+.toq{margin-top:12px}
+@media (min-width:900px){.toq{display:none}}
 details.text>summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
 details.text[open]>summary{margin-bottom:10px}
 @media (min-width:900px){.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}.split .text{position:sticky;top:84px;max-height:calc(100vh - 190px);overflow:auto}}
