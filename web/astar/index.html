@@ -134,7 +134,7 @@ async function showUser(user){
   const name=p?p.first_name:"";
   window.aitilAccount?.($("#acct"),{user,name,lang:"ru",sb});
   const hi=$("#hello");hi.hidden=false;hi.textContent=(name?"Привет, "+name+"! ":"")+"Учитель видит твои результаты.";
-  try{const r=await sb.from("attempts").select("bank_id,first_correct,total").eq("user_id",user.id).like("bank_id","astar-%-hw").not("finished_at","is",null);
+  try{const r=await sb.from("attempts").select("bank_id,first_correct,total").eq("user_id",user.id).like("bank_id","astar-%-hw%").not("finished_at","is",null);
     const best={};for(const x of r.data||[]){const n=+x.bank_id.split("-")[1];if(!best[n]||x.first_correct>best[n][0])best[n]=[x.first_correct,x.total];}
     for(const n in best)mark(n,best[n][0]+" / "+best[n][1]);}catch(e){}
 }
@@ -158,7 +158,7 @@ $("#loginForm").addEventListener("submit",async e=>{
   if(location.hash==="#login")openLogin();
 })();
 /* кірмеген оқушының нәтижесі осы құрылғыдан оқылады */
-for(const d of document.querySelectorAll(".done")){const n=d.id.slice(4);try{const s=JSON.parse(localStorage.getItem("astar-"+n+"-hw:guest")||"null");if(s&&s.best!=null&&!localStorage.getItem("tilkz-auth"))mark(n,s.best+" очков");}catch(e){}}
+for(const d of document.querySelectorAll(".done")){const n=d.id.slice(4);try{const s=JSON.parse(localStorage.getItem("astar-"+n+"-hw2:guest")||localStorage.getItem("astar-"+n+"-hw:guest")||"null");if(s&&s.best!=null&&!localStorage.getItem("tilkz-auth"))mark(n,s.best+" очков");}catch(e){}}
 </script>
 </body>
 </html>

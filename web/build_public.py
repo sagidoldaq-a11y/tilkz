@@ -161,6 +161,10 @@ for L in astar:
     hw_items = [it for r in L["hw"]["rounds"] for it in r["items"]]
     banks_all.append({"bank_id": L["bank_id"], "track": "astar", "label": name, "skills": L["skills"], "items": astar_items(L["test"]), "texts": []})
     banks_all.append({"bank_id": L["hw_bank_id"], "track": "astar", "label": name + ", үй тапсырмасы", "skills": L["skills"], "items": astar_items(hw_items), "texts": []})
+# үй тапсырмасының бұрынғы нұсқалары: оқушының ескі нәтижесі кабинетте өз сұрағымен көрінуі үшін
+for f in sorted((root / "content" / "astar-arhiv").glob("*.json")):
+    A = json.loads(f.read_text(encoding="utf-8"))
+    banks_all.append({"bank_id": A["bank_id"], "track": "astar", "label": f"Сөз астары · {A['n']}-сабақ «{A['title']}», үй тапсырмасы (алғашқы нұсқа)", "skills": A["skills"], "items": astar_items(A["items"]), "texts": []})
 tt = (here / "teacher.template.html").read_text(encoding="utf-8")
 assert tt.count("/*__BANKS__*/[]") == 1 and tt.count("/*__SUPABASE__*/null") == 1
 tt = tt.replace("/*__BANKS__*/[]", json.dumps(banks_all, ensure_ascii=False).replace("</", "<\\/"))
