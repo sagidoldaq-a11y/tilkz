@@ -154,7 +154,7 @@ dialog::backdrop{background:rgba(14,22,38,.55)}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="back" href="../">← Курс</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><button class="tch" id="tch" type="button" aria-pressed="false">Учителю</button></div></header>
+<header class="top"><div class="in"><a class="back" href="../">← Курс</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><button class="tch" id="tch" type="button" aria-pressed="false" hidden>Учителю</button></div></header>
 <main id="app"></main>
 <footer class="foot"><div class="in"><button class="btn" id="prev" type="button">Назад</button><button class="btn primary" id="next" type="button">Начать</button></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -166,7 +166,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let sb=null, USER=null, NAME="";
+let sb=null, USER=null, NAME="", TEACHER=false;
 
 /* Шатасбай: ұпайы көбейген сайын шумағы қалыңдайды */
 function knot(mood="sly",loops=9){
@@ -182,7 +182,8 @@ function knot(mood="sly",loops=9){
 const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
 const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const p=normPhone(v);if(p)v=p;}return v+"@"+LOGIN_DOMAIN;};
 async function whoami(user){
-  USER=user; NAME="";
+  USER=user; NAME=""; TEACHER=false;
+  try{const r=await sb.from("teachers").select("user_id").eq("user_id",user.id).maybeSingle();TEACHER=!!r.data;}catch(e){}
   try{const r=await sb.from("students").select("first_name").eq("user_id",user.id).maybeSingle();NAME=(r.data&&r.data.first_name)||"";}catch(e){}
 }
 async function connect(){
@@ -316,7 +317,8 @@ function locked(s){ const x=X(), H=a=>a.flatMap(q=>q.hide||[]);
   if(s.type==="trap") return x.a!=null?[]:s.hide||[];
   if(s.type==="quiz") return H(s.items.filter((q,i)=>(x.a||[])[i]==null&&(s.text||i===(x.q||0))));
   return []; }
-function render(top){ const s=ST[S.i]; HIDE=new Set(locked(s)); next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
+/* мұғалімге арналған кеңес тек мұғалім аккаунтында ашылады: оқушыға да, кірмегенге де көрінбейді */
+function render(top){ const s=ST[S.i]; $("#tch").hidden=!TEACHER; if(!TEACHER) teacher=false; HIDE=new Set(locked(s)); next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
   prev.hidden=S.i===0; const h=V[s.type](s);
   app.innerHTML=(teacher&&s.note?`<aside class="note"><b>Мұғалімге</b>${esc(s.note)}</aside>`:"")+h;
   $("#bar").style.width=Math.round(100*(S.i+(s.type==="test"?S.q/T.length:0))/(ST.length-1))+"%"; save(); if(top) scrollTo(0,0); }

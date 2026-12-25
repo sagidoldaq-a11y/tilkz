@@ -16,7 +16,7 @@
 <style>/*__CSS__*/</style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="back" href="../">← Курс</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><button class="tch" id="tch" type="button" aria-pressed="false">Учителю</button></div></header>
+<header class="top"><div class="in"><a class="back" href="../">← Курс</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><button class="tch" id="tch" type="button" aria-pressed="false" hidden>Учителю</button></div></header>
 <main id="app"></main>
 <footer class="foot"><div class="in"><button class="btn" id="prev" type="button">Назад</button><button class="btn primary" id="next" type="button">Начать</button></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -67,7 +67,8 @@ function locked(s){ const x=X(), H=a=>a.flatMap(q=>q.hide||[]);
   if(s.type==="trap") return x.a!=null?[]:s.hide||[];
   if(s.type==="quiz") return H(s.items.filter((q,i)=>(x.a||[])[i]==null&&(s.text||i===(x.q||0))));
   return []; }
-function render(top){ const s=ST[S.i]; HIDE=new Set(locked(s)); next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
+/* мұғалімге арналған кеңес тек мұғалім аккаунтында ашылады: оқушыға да, кірмегенге де көрінбейді */
+function render(top){ const s=ST[S.i]; $("#tch").hidden=!TEACHER; if(!TEACHER) teacher=false; HIDE=new Set(locked(s)); next.hidden=false; next.disabled=false; next.textContent="Дальше"; app.className="";
   prev.hidden=S.i===0; const h=V[s.type](s);
   app.innerHTML=(teacher&&s.note?`<aside class="note"><b>Мұғалімге</b>${esc(s.note)}</aside>`:"")+h;
   $("#bar").style.width=Math.round(100*(S.i+(s.type==="test"?S.q/T.length:0))/(ST.length-1))+"%"; save(); if(top) scrollTo(0,0); }

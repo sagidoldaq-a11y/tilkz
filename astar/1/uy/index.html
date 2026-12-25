@@ -166,7 +166,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let sb=null, USER=null, NAME="";
+let sb=null, USER=null, NAME="", TEACHER=false;
 
 /* Шатасбай: ұпайы көбейген сайын шумағы қалыңдайды */
 function knot(mood="sly",loops=9){
@@ -182,7 +182,8 @@ function knot(mood="sly",loops=9){
 const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
 const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const p=normPhone(v);if(p)v=p;}return v+"@"+LOGIN_DOMAIN;};
 async function whoami(user){
-  USER=user; NAME="";
+  USER=user; NAME=""; TEACHER=false;
+  try{const r=await sb.from("teachers").select("user_id").eq("user_id",user.id).maybeSingle();TEACHER=!!r.data;}catch(e){}
   try{const r=await sb.from("students").select("first_name").eq("user_id",user.id).maybeSingle();NAME=(r.data&&r.data.first_name)||"";}catch(e){}
 }
 async function connect(){
