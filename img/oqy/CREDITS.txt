@@ -167,3 +167,14 @@ s1.webp       https://www.pexels.com/photo/14907255/
 s2.webp       https://www.pexels.com/photo/585986/
 s3.webp       https://www.pexels.com/photo/19245585/
 sticker.webp  https://www.pexels.com/photo/35036735/
+
+16-сабақ «Тиін мен торғай» (img/oqy/16/)
+hard.webp     https://www.pexels.com/photo/37365822/
+hollow.webp   https://www.pexels.com/photo/35527735/
+store.webp    https://www.pexels.com/photo/7676100/
+thin.webp     https://www.pexels.com/photo/30271971/
+pred.webp     https://www.pexels.com/photo/35211201/
+s1.webp       https://www.pexels.com/photo/35563359/
+s2.webp       https://www.pexels.com/photo/35527732/
+s3.webp       https://www.pexels.com/photo/19493024/
+sticker.webp  https://www.pexels.com/photo/7984580/
