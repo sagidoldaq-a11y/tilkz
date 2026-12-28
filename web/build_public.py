@@ -159,7 +159,7 @@ def astar_items(src):
 for L in astar:
     name = f"Сөз астары · {L['n']}-сабақ «{L['title']}»"
     hw_items = [it for r in L["hw"]["rounds"] for it in r["items"]]
-    banks_all.append({"bank_id": L["bank_id"], "track": "astar", "label": name, "skills": L["skills"], "items": astar_items(L["test"]), "texts": []})
+    banks_all.append({"bank_id": L["bank_id"], "track": "astar", "label": name, "skills": L["skills"], "items": astar_items(L.get("test") or [q for s in L["steps"] if s["type"] == "ask" for q in s["items"]]), "texts": []})
     banks_all.append({"bank_id": L["hw_bank_id"], "track": "astar", "label": name + ", үй тапсырмасы", "skills": L["skills"], "items": astar_items(hw_items), "texts": []})
 # үй тапсырмасының бұрынғы нұсқалары: оқушының ескі нәтижесі кабинетте өз сұрағымен көрінуі үшін
 for f in sorted((root / "content" / "astar-arhiv").glob("*.json")):

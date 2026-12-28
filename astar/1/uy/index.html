@@ -58,7 +58,7 @@ p{margin:0 0 14px}
 .opt.right{border-color:var(--ok);background:var(--ok-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .opt[aria-disabled="true"],.m[aria-disabled="true"]{cursor:default}
-.fb,.rule,.foe{scroll-margin-bottom:110px}
+.fb,.rule,.foe,[data-dn]{scroll-margin-bottom:110px}
 .fb{border-radius:16px;padding:16px 18px;margin-top:16px}
 .fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}
 .fb h3{margin:0 0 4px;font-size:20px}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
@@ -136,6 +136,21 @@ details.text[open]>summary{margin-bottom:10px}
 @keyframes fly{20%{transform:translate(-50%,-10px) scale(1.25);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:.1}}
 .saved{font-weight:600;font-size:16px;color:var(--muted);margin:14px 0}
 .saved.ok{color:var(--ok)}
+/* сөз жаттығулары */
+.text.big{font-size:21px;line-height:1.75}
+.prog.dr{flex:none;margin:4px 0 10px}
+.hole{display:inline-block;min-width:74px;border-bottom:3px solid var(--line);text-align:center;font-weight:700;padding:0 6px;line-height:1.35}
+.hole.now{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:8px 8px 0 0}
+.hole.in{min-width:0;border-color:var(--ok);color:var(--ok)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.chip{min-height:50px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:19px;font-weight:600}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft)}
+.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:78px;border-radius:16px;border:2px dashed var(--line);padding:12px}
+.line.ok{border:2px solid var(--ok);background:var(--ok-soft)}.line.no{border:2px solid var(--bad);background:var(--bad-soft)}
+.line .pre{font-size:19px;font-weight:700;padding:0 4px}
+.wl{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.wl li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px}.wl b{display:block;font-size:19px}
+.text hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 /* сөздің аудармасы */
 .w{border-radius:5px;transition:background .12s}
 .w.on{background:var(--mark);box-shadow:0 0 0 2px var(--mark)}
