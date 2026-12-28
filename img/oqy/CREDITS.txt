@@ -117,7 +117,7 @@ fly.webp      өзіміз салған сурет (aitil), web/oqy-art/11-fly.s
 snake.webp    https://www.pexels.com/photo/35908435/
 bite.webp     https://www.pexels.com/photo/12972048/
 perch.webp    https://www.pexels.com/photo/38855419/
-tail.webp     https://www.pexels.com/photo/37781899/
+body.webp     https://www.pexels.com/photo/37781899/
 sticker.webp  өзіміз салған сурет (aitil), web/oqy-art/11-sticker.svg
 
 12-сабақ «Ақбөкен» (img/oqy/12/) — Wikimedia Commons
@@ -178,3 +178,14 @@ s1.webp       https://www.pexels.com/photo/35563359/
 s2.webp       https://www.pexels.com/photo/35527732/
 s3.webp       https://www.pexels.com/photo/19493024/
 sticker.webp  https://www.pexels.com/photo/7984580/
+
+17-сабақ «Мысық пен ілбіс» (img/oqy/17/)
+sharp.webp    https://www.pexels.com/photo/30545721/
+prey.webp     https://www.pexels.com/photo/32434015/
+wide.webp     https://www.pexels.com/photo/6949511/
+balance.webp  https://www.pexels.com/photo/8858637/
+home.webp     https://www.pexels.com/photo/30239303/
+rocks.webp    https://www.pexels.com/photo/40175321/
+body.webp     https://www.pexels.com/photo/4033662/
+sticker.webp  https://www.pexels.com/photo/3660441/
+pred.webp     30239303 + 3660441 (екі фото қатар қойылған)
