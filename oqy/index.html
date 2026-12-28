@@ -66,6 +66,23 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:16px;text-decoration:none;color:var(--ink)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .done{display:inline-flex;align-items:center;gap:6px;background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;margin-left:6px;vertical-align:middle}
+.free{display:inline-flex;background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:3px 10px;font-size:14px;font-weight:800}
+.buyrow{grid-column:1/-1}
+.buyrow:has([hidden].buy){display:none}
+.buy{max-width:680px;margin:6px 0;display:grid;gap:14px;border:2px solid var(--accent);scroll-margin-top:16px}
+.buy h2{margin:0;font-size:24px;line-height:1.2}
+.buy .price{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0}
+.buy ul{margin:0;padding-left:20px;line-height:1.6;color:var(--ink-2)}
+.buy form{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.buy form>.wide{grid-column:1/-1}
+.buy label{display:grid;gap:6px;font-weight:700;font-size:15px;align-content:start}
+.buy input:not([type=checkbox]),.buy select{font:inherit;font-size:17px;width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px}
+.buy label.ck{display:flex;gap:10px;align-items:flex-start;font-weight:600}
+.buy label.ck input{width:22px;height:22px;flex:none;margin:0}
+.buy a{color:var(--accent)}
+.buy .btn.primary{color:var(--accent-ink);justify-content:center}
+.buy p{margin:0;line-height:1.5}
+@media (max-width:480px){.buy form{grid-template-columns:1fr}}
 .lesson.soon{opacity:.6}
 .lesson.soon .num{background:var(--bg);color:var(--muted)}
 .note{margin-top:22px;background:var(--gold-soft);border-radius:18px;padding:16px 18px;font-size:16px;line-height:1.5;color:var(--ink)}
@@ -86,7 +103,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 <main>
   <section class="card login" id="loginBox" hidden aria-labelledby="loginH">
     <h2 id="loginH">Оқушы ретінде кіру</h2>
-    <p class="hint">Логин мен құпиясөзді мұғалімің береді. Кірсең, нәтижелерің мұғаліміңе жіберіледі.</p>
+    <p class="hint">Мұғалім берген логин не тіркелгенде жазылған телефон нөмірі. Кірсең, нәтижелерің мұғаліміңе жіберіледі.</p>
     <form id="loginForm" novalidate>
       <label>Логин<input id="lgLogin" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
       <label>Құпиясөз<input id="lgPw" name="password" type="password" autocomplete="current-password" required></label>
@@ -98,7 +115,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
   <p class="eyebrow">2–5-сынып оқушыларына</p>
   <h1>Оқы. Түсін. Мазмұнда.</h1>
   <p class="lead">Оқу жылдамдығын, мәтінді түсінуді және мазмұндауды бірге дамытатын тренажер. Күніне бір мәтін, 15 минут.</p>
-  <ul class="facts"><li>12 деңгей</li><li>120 мәтін</li><li>Ойын түрінде</li><li>Ата-анаға есеп</li></ul>
+  <ul class="facts"><li>12 деңгей</li><li>120 сабақ</li><li>Ойын түрінде</li><li>Ата-анаға есеп</li></ul>
   <p class="level">1-деңгей · 2-сынып басы</p>
   <ol class="path">
     <li class="lesson">
@@ -127,6 +144,25 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
         <div class="tags"><span>мақсат: 40 сөз/мин</span><span>8 қадам</span><span>15 минут</span></div>
         <div class="acts"><a class="btn primary" href="3/" id="go3">Сабақты бастау</a></div>
       </div>
+    </li>
+    <li class="buyrow">
+  <section class="card buy" id="buy" hidden aria-labelledby="buyH">
+    <h2 id="buyH">Барлық сабақты ашу</h2>
+    <p class="price">5000 тг</p>
+    <ul><li>Барлығы 120 сабақ болады</li><li>Қазір <span id="ready"></span> сабақ дайын, қалғаны біртіндеп қосылады</li><li>Төлем өткен соң сабақтар өздігінен ашылады</li></ul>
+    <form id="buyForm" novalidate hidden>
+      <label>Баланың аты<input name="first_name" maxlength="60" autocomplete="off"></label>
+      <label>Тегі<input name="last_name" maxlength="60" autocomplete="off"></label>
+      <label>Сыныбы<select name="grade"><option value="">Таңдаңыз</option><option value="2">2-сынып</option><option value="3">3-сынып</option><option value="4">4-сынып</option><option value="5">5-сынып</option></select></label>
+      <label>Ата-ананың WhatsApp нөмірі<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 701 123 45 67"></label>
+      <label class="wide">Құпиясөз ойлап табыңыз<input name="password" type="password" autocomplete="new-password" placeholder="Кемінде 6 таңба"></label>
+      <label class="ck wide"><input name="consent" type="checkbox"><span>Баланың ата-анасымын (заңды өкілімін), <a href="../privacy/" target="_blank" rel="noopener">деректерінің өңделуіне</a> келісемін.</span></label>
+      <p class="wide">Кейін осы нөмір және құпиясөз арқылы кіресіз. Аккаунтыңыз бар болса: <a href="#login" id="buyLogin">кіру</a></p>
+    </form>
+    <p class="err" id="buyErr" role="alert"></p>
+    <p id="buyMsg" role="status" hidden></p>
+    <button class="btn primary" type="button" id="buyGo">Төлемге өту</button>
+  </section>
     </li>
     <li class="lesson">
       <div class="num" aria-hidden="true">4</div>
@@ -268,7 +304,7 @@ h1{font-size:36px;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px;text-w
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="../account.js"></script>
 <script>
-const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app";
+const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app", WA="77082141226";
 const $=s=>document.querySelector(s);
 const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
 const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const ph=normPhone(v);if(ph)v=ph;}return v+"@"+LOGIN_DOMAIN;};
@@ -279,12 +315,85 @@ async function showUser(user){
   let p=null;try{const r=await sb.from("students").select("first_name,last_name").eq("user_id",user.id).maybeSingle();p=r.data;}catch(e){}
   const name=p?p.first_name:"";
   window.aitilAccount?.($("#acct"),{user,name,lang:"kk",sb});
+  access(user);
   const hi=$("#hello");hi.hidden=false;hi.textContent=(name?"Сәлем, "+name+"! ":"")+"Нәтижелерің мұғаліміңе жіберіледі.";
   try{const r=await sb.from("answers").select("item_id,tries").eq("user_id",user.id).like("item_id","oqy%-hot");
     const best={};for(const a of r.data||[]){const n=+a.item_id.match(/^oqy(\d+)/)[1],v=parseInt(a.tries[0]);if(v&&(!best[n]||v>best[n]))best[n]=v;}
     for(const n in best)mark(+n,best[n]);}catch(e){}
 }
-function mark(n,v){const d=document.getElementById("done"+n),g=document.getElementById("go"+n);if(!d)return;d.hidden=false;d.textContent="✓ рекорд: "+v+" сөз/мин";if(g)g.textContent="Қайта өту";}
+/* ---- Сатылым: 1–3-сабақ ашық, қалғаны oqy_access арқылы (supabase/013, functions/oqy-pay) ---- */
+const FREE=3, LEGACY=oqyLegacy(), PAID_BACK=new URLSearchParams(location.search).has("tolem");
+let ME=null,OPEN=LEGACY;
+/* Сатылым басталғанға дейін осы құрылғыда логинсіз оқыған балаға бәрі ашық қалады: бұрынғы рекорды бар-жоғы бір-ақ рет тексеріледі */
+function oqyLegacy(){try{if(!localStorage.getItem("oqy-seen")){for(let i=0;i<localStorage.length;i++)if(/^oqy-l\d+(:guest)?$/.test(localStorage.key(i))){localStorage.setItem("oqy-legacy","1");break;}localStorage.setItem("oqy-seen","1");}return localStorage.getItem("oqy-legacy")==="1";}catch(e){return false;}}
+const LESSONS=[...document.querySelectorAll(".path .lesson:not(.soon)")];
+$("#ready").textContent=LESSONS.length;
+function paintAccess(){
+  LESSONS.forEach((li,i)=>{const n=i+1,g=$("#go"+n),shut=!OPEN&&n>FREE;let t=li.querySelector(".free");
+    if(!OPEN&&n<=FREE&&!t){t=document.createElement("span");t.className="free";t.textContent="Тегін";li.querySelector(".tags").prepend(t);}
+    if(OPEN&&t)t.remove();
+    if(shut){g.href="#buy";g.textContent="🔒 Ашу";g.classList.remove("primary");}
+    else if(g.getAttribute("href")==="#buy"){g.href=n+"/";g.textContent=$("#done"+n).hidden?"Сабақты бастау":"Қайта өту";g.classList.add("primary");}});
+  $("#buy").hidden=OPEN;$("#buyForm").hidden=!!ME;
+}
+function opened(uid,msg){OPEN=true;try{localStorage.setItem("oqy-open:"+uid,"1");}catch(e){}paintAccess();
+  if(msg){const h=$("#hello");h.hidden=false;h.textContent="✓ Төлем қабылданды. Барлық сабақ ашылды!";h.scrollIntoView({block:"center"});history.replaceState(null,"",location.pathname);}}
+async function access(user){
+  ME=user;
+  try{const {data,error}=await sb.rpc("has_oqy");if(error)throw error;
+    if(data){opened(user.id,PAID_BACK);return;}
+    try{localStorage.removeItem("oqy-open:"+user.id);}catch(e){}
+  }catch(e){try{if(localStorage.getItem("oqy-open:"+user.id)){OPEN=true;}}catch(x){}}
+  paintAccess();
+  if(!OPEN)waitPay(PAID_BACK?45:1);
+}
+async function pay(action){const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(SB_CFG.url+"/functions/v1/oqy-pay",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_CFG.key,Authorization:"Bearer "+(session?session.access_token:"")},body:JSON.stringify({action})});
+  return r.json();}
+/* Төлемнен оралғанда күйін тексереміз (45 рет, 4 секунд сайын); жай кіргенде – бір рет */
+let waiting=false;
+async function waitPay(times){
+  if(waiting)return;waiting=true;const m=$("#buyMsg");
+  if(times>1){m.hidden=false;m.textContent="Төлемді тексеріп жатырмыз. Бетті жаппаңыз…";}
+  try{for(let i=0;i<times;i++){
+    try{const r=await pay("check");if(r.status==="open"){opened(ME.id,true);return;}}catch(e){}
+    if(i<times-1)await new Promise(f=>setTimeout(f,4000));
+  }
+  if(times>1)m.textContent="Төлем әлі көрінбеді. Төлеген болсаңыз, бетті бірер минуттан кейін жаңартыңыз не WhatsApp-қа жазыңыз: +7 708 214 12 26.";
+  }finally{waiting=false;}
+}
+async function signUp(){
+  const f=Object.fromEntries(new FormData($("#buyForm"))),ph=normPhone(f.phone);
+  if(!f.first_name.trim()||!f.last_name.trim()||!f.grade)throw "Баланың аты-жөні мен сыныбын толтырыңыз.";
+  if(!ph)throw "Нөмір қате. Мысалы: +7 701 123 45 67";
+  if(f.password.length<6)throw "Құпиясөз кемінде 6 таңба болуы керек.";
+  if(!f.consent)throw "Келісім туралы белгіні қойыңыз.";
+  const {data,error}=await sb.auth.signUp({email:loginEmail(ph),password:f.password,options:{data:{role:"student",mode:"open",phone:ph,parent_phone:ph,first_name:f.first_name.trim(),last_name:f.last_name.trim(),grade:f.grade,consent:"true"}}});
+  if(error)throw /registered|exists/i.test(error.message)?"Бұл нөмірмен аккаунт бар. «Кіру» арқылы кіріңіз.":/fetch|network/i.test(error.message)?"Байланыс жоқ. Қайталап көріңіз.":"Тіркелу кезінде қате шықты. Қайталап көріңіз.";
+  if(!data.session)throw "Тіркелу аяқталмады. WhatsApp-қа жазыңыз: +7 708 214 12 26.";
+  ME=data.user;$("#buyForm").hidden=true;
+  window.aitilAccount?.($("#acct"),{user:ME,name:f.first_name.trim(),lang:"kk",sb});
+}
+$("#buyForm").addEventListener("submit",e=>{e.preventDefault();$("#buyGo").click();});
+$("#buyLogin").addEventListener("click",e=>{e.preventDefault();openLogin();$("#loginBox").scrollIntoView({block:"center"});});
+$("#buyGo").addEventListener("click",async()=>{
+  const b=$("#buyGo"),err=$("#buyErr");err.textContent="";
+  if(!sb){err.textContent="Байланыс жоқ. Бетті жаңартып көріңіз.";return;}
+  b.disabled=true;b.textContent="Күте тұрыңыз…";
+  try{
+    if(!ME)await signUp();
+    const r=await pay("start");
+    if(r.status==="open"){opened(ME.id,false);return;}
+    if(r.status==="pay"&&/^https:\/\//.test(r.url)){location.href=r.url;return;}
+    if(r.status==="manual"){const p=await sb.from("students").select("login,first_name").eq("user_id",ME.id).maybeSingle();
+      const m=$("#buyMsg"),a=document.createElement("a");a.target="_blank";a.rel="noopener";a.textContent="WhatsApp-қа жазу";
+      a.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Сәлеметсіз бе! «Оқы. Түсін. Мазмұнда.» тренажерін сатып алғым келеді. Логин: "+(p.data?p.data.login:""));
+      m.textContent="Аккаунт дайын. Төлем сілтемесін WhatsApp арқылы жібереміз: ";m.append(a);m.hidden=false;return;}
+    throw "Төлем бетін ашу мүмкін болмады. Қайталап көріңіз.";
+  }catch(x){err.textContent=typeof x==="string"?x:"Байланыс жоқ. Қайталап көріңіз.";}
+  finally{b.disabled=false;b.textContent="Төлемге өту";}
+});
+function mark(n,v){const d=document.getElementById("done"+n),g=document.getElementById("go"+n);if(!d)return;d.hidden=false;d.textContent="✓ рекорд: "+v+" сөз/мин";if(g&&g.getAttribute("href")!=="#buy")g.textContent="Қайта өту";}
 $("#loginBtn").addEventListener("click",openLogin);
 $("#lgCancel").addEventListener("click",closeLogin);
 $("#loginForm").addEventListener("submit",async e=>{
@@ -305,9 +414,11 @@ $("#loginForm").addEventListener("submit",async e=>{
 })();
 /* осы құрылғыдағы рекорд: кірген оқушының өз жазбасы, кірмесе – қонақтың жазбасы (oqy-lN:<user_id> / oqy-lN:guest) */
 let OQ_UID="guest";try{const a=JSON.parse(localStorage.getItem("tilkz-auth")||"null");if(a&&a.user&&a.user.id)OQ_UID=a.user.id;}catch(e){}
-for(const n of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]){try{
+paintAccess();
+if(location.hash==="#buy"&&!OPEN)$("#buy").scrollIntoView();
+for(let n=1;n<=LESSONS.length;n++){try{
   const s=JSON.parse(localStorage.getItem("oqy-l"+n+":"+OQ_UID)||"null");
-  if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";document.getElementById("go"+n).textContent="Қайта өту";}
+  if(s&&s.hot){const d=document.getElementById("done"+n);d.hidden=false;d.textContent="✓ рекорд: "+s.hot+" сөз/мин";const g=document.getElementById("go"+n);if(g.getAttribute("href")!=="#buy")g.textContent="Қайта өту";}
 }catch(e){}}
 </script>
 </body>

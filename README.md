@@ -29,6 +29,10 @@
 | `web/build_public.py` | `index.html` және `nzm-bil/index.html` беттерін құрастырады |
 | `docs/` | Мұғалімге арналған тексеру құжаттары |
 
+## «Оқы. Түсін. Мазмұнда.» сатылымы
+
+1–3-сабақ тегін, қалғаны `oqy_access` кестесінде жолы бар оқушыға ашық (`supabase/013_oqy_access.sql`). Төлемді `supabase/functions/oqy-pay` тексереді: Eleven Pay сілтемесі (5000 тг), вебхук `…/functions/v1/oqy-pay`, құпия кілт – Supabase secret `ELEVENPAY_API_KEY`. Кілт қойылмаса, бет сатып алушыны WhatsApp-қа жібереді. Мұғалім кабинетінде қолмен ашуға болады.
+
 ## Жаңарту
 
 ```bash
