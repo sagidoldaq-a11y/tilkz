@@ -163,9 +163,9 @@ wax.webp      https://www.pexels.com/photo/38657794/
 shelter.webp  https://www.pexels.com/photo/36284359/
 cone.webp     https://www.pexels.com/photo/37389671/
 forest.webp   https://www.pexels.com/photo/41667490/
-s1.webp       https://www.pexels.com/photo/14907255/
-s2.webp       https://www.pexels.com/photo/585986/
-s3.webp       https://www.pexels.com/photo/19245585/
+bare.webp     https://www.pexels.com/photo/36223170/
+green.webp    https://www.pexels.com/photo/33686003/
+snowy.webp    https://www.pexels.com/photo/11696891/
 sticker.webp  https://www.pexels.com/photo/35036735/
 
 16-сабақ «Тиін мен торғай» (img/oqy/16/)
