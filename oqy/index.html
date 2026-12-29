@@ -309,6 +309,15 @@ const $=s=>document.querySelector(s);
 const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
 const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const ph=normPhone(v);if(ph)v=ph;}return v+"@"+LOGIN_DOMAIN;};
 let sb=null;
+/* Санауыш: бет ашылды / сабақ басталды / сабақ бітті. Тіркелмегендер де есептеледі, жеке дерек жазылмайды (supabase/014) */
+const track=(()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',mk=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>A[x%32]).join('');
+ let v='';try{v=localStorage.getItem('tilkz-vid')||'';if(!/^[A-Za-z0-9]{12,32}$/.test(v)){v=mk();localStorage.setItem('tilkz-vid',v)}}catch(e){v=mk()}
+ const from=()=>{const r=document.referrer,u=navigator.userAgent;let h='';try{h=r?new URL(r).hostname:''}catch(e){}
+  if(/threads\.(net|com)$/.test(h)||/Barcelona/.test(u))return 'threads';if(/instagram\.com$/.test(h)||/Instagram/.test(u))return 'instagram';if(/whatsapp|wa\.me/i.test(h)||/WhatsApp/.test(u))return 'whatsapp';if(/google\.|yandex\.|bing\./.test(h))return 'search';return !h?'direct':h===location.hostname?'site':'other'};
+ let src='';try{src=sessionStorage.getItem('oqy-src')||'';if(!src){src=from();sessionStorage.setItem('oqy-src',src)}}catch(e){src=src||from()}
+ return (ev,n)=>{if(!SB_CFG)return;let on=false;try{on=!!localStorage.getItem('tilkz-auth')}catch(e){}
+  try{fetch(SB_CFG.url+'/rest/v1/rpc/oqy_track',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:SB_CFG.key},body:JSON.stringify({p_visitor:v,p_event:ev,p_lesson:n,p_src:src,p_signed:on})}).catch(()=>{})}catch(e){}}})();
+track('view',0);
 function openLogin(){$("#loginBox").hidden=false;$("#lgLogin").focus();}
 function closeLogin(){$("#loginBox").hidden=true;if(location.hash==="#login")history.replaceState(null,"",location.pathname);}
 async function showUser(user){
