@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google" content="notranslate">
+<title>Соревнование с Шатасбаем — домашнее задание, урок 3 | Сөз астары | aitil</title>
+<meta name="description" content="Домашнее задание к уроку 3: за верный ответ очки остаются у тебя, за ошибку уходят Шатасбаю.">
+<link rel="canonical" href="https://aitil.kz/astar/3/uy/">
+<meta property="og:title" content="Соревнование с Шатасбаем — урок 3">
+<meta property="og:image" content="https://aitil.kz/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("tilkz-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>/* «Сөз астары»: бір экранда бір ой. Белгісі – жіп шумағы (Шатасбай): шатасқан сөз біртіндеп тарқатылады */
+:root{color-scheme:light;--bg:#F5F6F8;--surface:#FFFFFF;--ink:#16233A;--ink-2:#3D4859;--muted:#5B6577;--line:#E3E7ED;--accent:#1F56A8;--accent-ink:#FFFFFF;--accent-soft:#EAF1FB;--ok:#0F7A55;--ok-soft:#E6F4EE;--bad:#B3261E;--bad-soft:#FBEAE8;--yarn:#C2410C;--yarn-soft:#FDEEE4;--mark:#FFE9A8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;--line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;--ok:#4CC593;--ok-soft:#173A2E;--bad:#F2877F;--bad-soft:#3A1F1E;--yarn:#F5925A;--yarn-soft:#3A2418;--mark:#5B4B10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0E1626;--surface:#162135;--ink:#EEF2F8;--ink-2:#C5CEDC;--muted:#9AA6B8;--line:#26324A;--accent:#5B92E5;--accent-ink:#0E1626;--accent-soft:#1D2D4A;--ok:#4CC593;--ok-soft:#173A2E;--bad:#F2877F;--bad-soft:#3A1F1E;--yarn:#F5925A;--yarn-soft:#3A2418;--mark:#5B4B10}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #FFC93C;outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.top .in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.back{text-decoration:none;color:var(--muted);font-weight:600;font-size:16px;padding:10px 0;white-space:nowrap}
+.prog{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.tch{border:1.5px solid var(--line);background:none;border-radius:12px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;white-space:nowrap}
+.tch[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+main{max-width:760px;margin:0 auto;padding:16px 20px 130px}
+main.wide{max-width:1040px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.02em;margin:6px 0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,4vw,32px);line-height:1.18;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+.lead{font-size:20px;color:var(--ink-2);max-width:58ch}
+.muted{color:var(--muted);font-size:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stack{display:grid;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:18px;text-decoration:none;color:var(--ink);text-align:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;color:var(--accent);font-weight:700;min-height:44px;padding:0}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px))}
+.foot .in{max-width:760px;margin:0 auto;display:flex;gap:10px}
+.foot .primary{flex:1}
+.note{background:var(--accent-soft);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.45;margin:0 0 18px}
+.note b{display:block;color:var(--accent)}
+.say{font-size:clamp(26px,5vw,40px);font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:22px 0;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:14px;align-items:center;min-height:60px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:18px;font-weight:600;padding:12px 16px;text-align:left;line-height:1.35}
+.opt b{flex:none;color:var(--muted);font-weight:700}
+.opts.two .opt{justify-content:center;text-align:center;min-height:72px;font-size:20px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt[aria-disabled="true"],.m[aria-disabled="true"]{cursor:default}
+.fb,.rule,.foe,[data-dn]{scroll-margin-bottom:110px}
+.fb{border-radius:16px;padding:16px 18px;margin-top:16px}
+.fb.ok{background:var(--ok-soft)}.fb.no{background:var(--bad-soft)}
+.fb h3{margin:0 0 4px;font-size:20px}.fb.ok h3{color:var(--ok)}.fb.no h3{color:var(--bad)}
+.fb p{margin:0}
+.rule{font-weight:700;font-size:20px;margin:18px 0 0}
+.text{font-size:19px;line-height:1.7}
+.text h3{margin:0 0 8px;font-size:22px}
+.text p{margin:0 0 10px}.text p:last-child{margin:0}
+.text mark,.ev mark{background:var(--mark);color:inherit;border-radius:4px;padding:1px 2px}
+.split{display:grid;gap:18px}
+.toq{margin-top:12px}
+@media (min-width:900px){.toq{display:none}}
+details.text>summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+details.text[open]>summary{margin-bottom:10px}
+@media (min-width:900px){.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}.split .text{position:sticky;top:84px;max-height:calc(100vh - 190px);overflow:auto}}
+.q{font-size:22px;font-weight:700;line-height:1.35;margin:4px 0 16px}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 22px}
+.tally div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.3;color:var(--ink-2)}
+.tally b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tally .hit{background:var(--yarn-soft);border-color:transparent}.tally .hit b{color:var(--yarn)}
+@media (max-width:620px){.tally{grid-template-columns:1fr 1fr}}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 18px}
+.rev summary{display:flex;gap:12px;align-items:center;min-height:60px;padding:10px 0;cursor:pointer;font-weight:600;list-style:none}
+.rev summary::-webkit-details-marker{display:none}
+.rev .st{flex:none;font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.rev .st.no{background:var(--bad-soft);color:var(--bad)}
+.rev .sq{flex:1;min-width:0}
+.rev .body{padding:0 0 16px;font-size:17px}
+.rev .body p{margin:0 0 8px}
+.ev{color:var(--ink-2)}
+.way{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.way h3{margin:0 0 6px;font-size:17px;color:var(--accent)}
+.way .a{font-size:21px;font-weight:700;margin:0 0 10px;line-height:1.3}
+.way .b{font-size:21px;font-weight:700;margin:0 0 6px;line-height:1.3;color:var(--ok)}
+.way .how{margin:0;font-size:16px;color:var(--ink-2)}
+@media (min-width:900px){.ways{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcol{display:grid;gap:10px;grid-auto-rows:1fr}
+.m{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:600;text-align:left;line-height:1.3;min-height:84px}
+.m small{display:block;font-weight:600;color:var(--ok);margin-top:4px;font-size:14px}
+.m.sel{border-color:var(--accent);background:var(--accent-soft)}.m.done{border-color:var(--ok);background:var(--ok-soft)}.m.bad{border-color:var(--bad);background:var(--bad-soft)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flip{border:1.5px solid var(--line);background:var(--surface);border-radius:18px;padding:18px;text-align:left;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.flip strong{font-size:23px;line-height:1.2}
+.flip em{font-style:normal;font-size:19px;font-weight:700;color:var(--ok);line-height:1.3}
+.flip span{font-size:16px;color:var(--ink-2);line-height:1.4}
+.flip.open{border-color:var(--ok)}
+.goals{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px;font-size:20px;font-weight:600}
+.goals li{display:flex;gap:12px}.goals li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:9px}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid var(--accent);color:var(--accent);padding:0 6px;text-align:center}
+.knot{display:block;width:100%;height:100%;overflow:visible}
+.cta{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;background:var(--yarn-soft);border-radius:22px;padding:20px;margin-top:24px}
+.cta h3{margin:0 0 4px;font-size:22px}.cta p{margin:0}
+@media (max-width:480px){.cta{grid-template-columns:84px 1fr;gap:14px;padding:16px}.top .in{padding:10px 16px;gap:10px}main{padding-inline:16px}.match{gap:8px}.m{font-size:16px;padding:10px}}
+/* жарыс */
+.duel{max-width:760px;margin:0 auto;padding:4px 20px 8px}
+.duel .names{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}
+.duel .names b{font-size:26px;font-variant-numeric:tabular-nums;margin:0 6px}
+.duel .me{color:var(--accent)}.duel .he{color:var(--yarn)}
+.rope{position:relative;height:52px;margin:0 26px}
+.rope .l,.rope .r{position:absolute;top:24px;height:5px;border-radius:9px;transition:width .6s cubic-bezier(.3,1.3,.5,1)}
+.rope .l{left:-26px;background:var(--accent)}.rope .r{right:-26px;background:var(--yarn)}
+.rope .k{position:absolute;top:0;width:52px;height:52px;margin-left:-26px;transition:left .6s cubic-bezier(.3,1.3,.5,1)}
+.foe{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-top:14px}
+.foe p{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:17px;font-weight:600}
+.bigk{width:min(230px,56vw);margin:0 auto 10px}
+.center{text-align:center}
+.pair{display:grid;gap:10px;margin:14px 0 18px}
+.pair p{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:21px;font-weight:700;line-height:1.35}
+.sent{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:22px;font-weight:700;line-height:1.35;margin:8px 0 14px}
+.final{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0 20px}
+.final div{font-weight:700;font-size:17px}.final b{display:block;font-size:56px;line-height:1.05;font-variant-numeric:tabular-nums}
+.final .me{color:var(--accent)}.final .he{color:var(--yarn)}
+.fly{position:fixed;z-index:9;font-weight:800;font-size:30px;pointer-events:none;animation:fly .9s ease-in forwards}
+@keyframes fly{20%{transform:translate(-50%,-10px) scale(1.25);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.6);opacity:.1}}
+.saved{font-weight:600;font-size:16px;color:var(--muted);margin:14px 0}
+.saved.ok{color:var(--ok)}
+/* сөз жаттығулары */
+.text.big{font-size:21px;line-height:1.75}
+.prog.dr{flex:none;margin:4px 0 10px}
+.hole{display:inline-block;min-width:74px;border-bottom:3px solid var(--line);text-align:center;font-weight:700;padding:0 6px;line-height:1.35}
+.hole.now{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:8px 8px 0 0}
+.hole.in{min-width:0;border-color:var(--ok);color:var(--ok)}
+.bank{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.chip{min-height:50px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font-size:19px;font-weight:600}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft)}
+.line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:78px;border-radius:16px;border:2px dashed var(--line);padding:12px}
+.line.ok{border:2px solid var(--ok);background:var(--ok-soft)}.line.no{border:2px solid var(--bad);background:var(--bad-soft)}
+.line .chip.bad{border-width:2.5px;color:var(--bad);background:var(--surface)}
+.line .pre{font-size:19px;font-weight:700;padding:0 4px}
+.wl{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.wl li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:17px}.wl b{display:block;font-size:19px}
+.text hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+/* сөздің аудармасы */
+.w{border-radius:5px;transition:background .12s}
+.w.on{background:var(--mark);box-shadow:0 0 0 2px var(--mark)}
+button .w{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.text .w,.q .w,.say .w,.sent .w,.pair .w{cursor:help}
+#tip{position:fixed;z-index:20;max-width:min(300px,calc(100vw - 16px));background:var(--ink);color:var(--bg);border-radius:10px;padding:7px 12px;font-size:17px;font-weight:600;line-height:1.3;pointer-events:none}
+/* аккаунт */
+dialog{border:0;border-radius:22px;padding:24px;width:min(460px,calc(100vw - 32px));background:var(--surface);color:var(--ink);max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(14,22,38,.55)}
+.af{display:grid;gap:12px}
+.af label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.af input,.af select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;background:var(--bg);color:var(--ink)}
+.af .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.af small{font-weight:400;color:var(--muted);font-size:14px;line-height:1.4}.af small a{color:var(--accent)}
+.err{color:var(--bad);font-weight:600;font-size:16px;margin:0}.err:empty{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="back" href="../">← Урок</a><div class="prog" aria-hidden="true"><i id="bar"></i></div></div>
+<div class="duel" id="duel" hidden><div class="names"><span class="me"><span id="nm">Ты</span><b id="my">0</b></span><span class="he"><b id="his">0</b>Шатасбай</span></div><div class="rope" aria-hidden="true"><span class="l" id="rl"></span><span class="r" id="rr"></span><span class="k" id="rk"></span></div></div></header>
+<main id="app"></main>
+<footer class="foot"><div class="in"><button class="btn primary" id="next" type="button">Начать соревнование</button></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){"use strict";
+/* «Сөз астары» курсының ортақ бөлігі: аккаунт, нәтижені сақтау, Шатасбай (жіп шумағы) */
+const SB_CFG={"url": "https://yqfepngubehrupkitklr.supabase.co", "key": "sb_publishable_R_DvPrvev24GFHUtyGwhRw_r5CopZYH"}, LOGIN_DOMAIN="oqushy.tilkz.app";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let sb=null, USER=null, NAME="", TEACHER=false;
+
+/* Шатасбай: ұпайы көбейген сайын шумағы қалыңдайды */
+function knot(mood="sly",loops=9){
+  let d=""; const N=loops*46;
+  for(let i=0;i<=N;i++){ const t=i/N*Math.PI*2*loops, a=t*1.0+Math.sin(t*.37)*.9, r=36*(.62+.38*Math.abs(Math.sin(t*.61+.6))), x=50+r*Math.cos(a), y=50+r*.94*Math.sin(a*1.13+.4); d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1); }
+  const eye=(x,o)=>`<circle cx="${x}" cy="46" r="10" fill="#fff" stroke="#16233A" stroke-width="1.5"/><circle cx="${x+o}" cy="${mood==="sad"?49:46}" r="4.4" fill="#16233A"/>`;
+  const brow=mood==="sad"?`<path d="M26 37l15-5M74 37l-15-5"/>`:mood==="sly"?`<path d="M27 31l15 5M73 31l-15 5"/>`:`<path d="M27 31q7-5 14 0M59 31q7-5 14 0"/>`;
+  const mouth=mood==="sad"?`<path d="M42 69q8-7 16 0"/>`:mood==="joy"?`<path d="M38 62q12 16 24 0z" fill="#fff"/>`:`<path d="M41 65q9 7 18-2"/>`;
+  return `<svg class="knot" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="var(--yarn)" opacity=".22"/><path d="${d}" fill="none" stroke="var(--yarn)" stroke-width="2.6" stroke-linejoin="round"/><path d="M78 74q8 14 20 10" fill="none" stroke="var(--yarn)" stroke-width="2.6" stroke-linecap="round"/><g fill="none" stroke="#16233A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${brow}</g>${eye(38,mood==="sly"?2:0)}${eye(62,mood==="sly"?2:0)}<g fill="none" stroke="#16233A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${mouth}</g></svg>`;
+}
+
+/* ---------- аккаунт ---------- */
+const normPhone=v=>{let d=(v||"").replace(/\D/g,"");if(d.length===11&&d[0]==="8")d="7"+d.slice(1);if(d.length===10)d="7"+d;return /^7\d{10}$/.test(d)?d:null;};
+const loginEmail=v=>{v=v.trim().toLowerCase();if(v.includes("@"))return v;if(!/[a-z]/.test(v)){const p=normPhone(v);if(p)v=p;}return v+"@"+LOGIN_DOMAIN;};
+async function whoami(user){
+  USER=user; NAME=""; TEACHER=false;
+  try{const r=await sb.from("teachers").select("user_id").eq("user_id",user.id).maybeSingle();TEACHER=!!r.data;}catch(e){}
+  try{const r=await sb.from("students").select("first_name").eq("user_id",user.id).maybeSingle();NAME=(r.data&&r.data.first_name)||"";}catch(e){}
+}
+async function connect(){
+  if(!(SB_CFG&&window.supabase)) return;
+  sb=window.supabase.createClient(SB_CFG.url,SB_CFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:"tilkz-auth"}});
+  try{const {data:{session}}=await sb.auth.getSession();if(session)await whoami(session.user);}catch(e){console.warn(e);}
+}
+function openAuth(mode,done){
+  let dlg=$("#authDlg"); if(!dlg){dlg=document.createElement("dialog");dlg.id="authDlg";document.body.append(dlg);}
+  const reg=mode==="reg";
+  dlg.innerHTML=`<h2>${reg?"Регистрация":"Вход"}</h2><p class="muted">Учитель увидит твой результат.</p>
+  <form class="af" novalidate>${reg?`<div class="row2"><label>Имя<input name="first_name" maxlength="60" autocomplete="given-name"></label><label>Фамилия<input name="last_name" maxlength="60" autocomplete="family-name"></label></div>
+    <label>Класс<select name="grade"><option value="" selected disabled>Выбери класс</option>${[4,5,6,7,8,9,10,11].map(n=>`<option value="${n}">${n} класс</option>`).join("")}</select></label>
+    <label>Твой номер WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="+7 701 123 45 67"><small>Нет своего номера? Укажи номер родителей. Этот номер – твой логин.</small></label>
+    <label>Номер WhatsApp родителей<input name="parent_phone" type="tel" inputmode="tel" autocomplete="off" placeholder="+7 701 123 45 67"></label>
+    <label>Придумай пароль<input name="password" type="password" autocomplete="new-password"><small>Не меньше 6 символов. Запиши его, чтобы не забыть.</small></label>
+    <small>Регистрируясь, ты и родители соглашаетесь с <a href="/privacy/" target="_blank" rel="noopener">политикой конфиденциальности</a>.</small>`
+   :`<label>Логин или номер WhatsApp<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Пароль<input name="password" type="password" autocomplete="current-password"></label>`}
+    <p class="err" role="alert"></p><button class="btn primary block" type="submit">${reg?"Зарегистрироваться":"Войти"}</button>
+    <button class="link" type="button" data-sw>${reg?"У меня есть аккаунт. Войти":"Нет аккаунта. Зарегистрироваться"}</button><button class="link" type="button" data-x>Закрыть</button></form>`;
+  $("[data-sw]",dlg).onclick=()=>openAuth(reg?"login":"reg",done); $("[data-x]",dlg).onclick=()=>dlg.close();
+  $("form",dlg).onsubmit=async e=>{
+    e.preventDefault(); const f=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,String(v).trim()])), b=$("[type=submit]",dlg), lab=b.textContent;
+    const fail=m=>{$(".err",dlg).textContent=m;b.disabled=false;b.textContent=lab;}, NET="Нет связи. Проверь интернет и попробуй ещё раз.";
+    if(!sb) return fail(NET); $(".err",dlg).textContent=""; b.disabled=true; b.textContent="Подожди…";
+    try{ let r;
+      if(!reg){ if(!f.login||!f.password) return fail("Введи логин и пароль.");
+        r=await sb.auth.signInWithPassword({email:loginEmail(f.login),password:f.password}); if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Неверный логин или пароль."); }
+      else{ if(!f.first_name||!f.last_name||!f.grade||!f.password) return fail("Заполни все поля.");
+        const ph=normPhone(f.phone),pp=normPhone(f.parent_phone); if(!ph) return fail("Проверь свой номер. Пример: +7 701 123 45 67"); if(!pp) return fail("Проверь номер родителей. Пример: +7 701 123 45 67");
+        if(f.password.length<6) return fail("Пароль должен быть не короче 6 символов.");
+        const l=await sb.rpc("login_available",{p_login:ph}); if(l.error) return fail(NET); if(!l.data) return fail("С этим номером уже есть аккаунт. Нажми «Войти».");
+        r=await sb.auth.signUp({email:loginEmail(ph),password:f.password,options:{data:{role:"student",mode:"open",phone:ph,parent_phone:pp,first_name:f.first_name,last_name:f.last_name,grade:f.grade,consent:"true"}}});
+        if(r.error) return fail(/fetch|network/i.test(r.error.message)?NET:"Не получилось зарегистрироваться. Проверь данные и попробуй ещё раз."); if(!r.data.session) return fail("Регистрация не завершена. Напиши учителю."); }
+      await whoami(r.data.user); dlg.close(); done();
+    }catch(x){console.warn(x);fail(NET);}
+  };
+  if(!dlg.open) dlg.showModal();
+}
+
+/* ---------- нәтижені сақтау: attempts / answers (мұғалім кабинеті соны оқиды). Байланыс үзілсе, кезекте күтеді ---------- */
+function recorder(bank){
+  const key=()=>`${bank}-rec:${USER?USER.id:"guest"}`; let R=null, busy=null, again=false;
+  const load=()=>R||(R=store.get(key())||{attempt:null,dirty:{},fin:null}), keep=()=>store.set(key(),R);
+  const api={
+    reset(){ load(); if(Object.keys(R.dirty).length||R.fin) return api.flush().then(ok=>{ if(ok){R={attempt:null,dirty:{},fin:null};keep();} return ok; }); R={attempt:null,dirty:{},fin:null}; keep(); return Promise.resolve(true); },
+    add(row){ if(!USER) return; load().dirty[row.item_id]={level:1,...row}; keep(); api.flush(); },
+    finish(first,total){ if(!USER) return Promise.resolve(false); load().fin={first_correct:first,total,finished_at:new Date().toISOString()}; keep(); return api.flush(); },
+    flush(){ if(!USER||!sb) return Promise.resolve(false); if(busy){again=true;return busy;}
+      busy=(async()=>{ load(); do{ again=false; const rows=Object.values(R.dirty); if(!rows.length&&!R.fin) break;
+          if(!R.attempt){ const {data,error}=await sb.from("attempts").insert({bank_id:bank,mode:"practice"}).select("id").single(); if(error) throw error; R.attempt=data.id; keep(); }
+          if(rows.length){ const now=new Date().toISOString(); const {error}=await sb.from("answers").upsert(rows.map(r=>({...r,attempt_id:R.attempt,bank_id:bank,updated_at:now}))); if(error) throw error; rows.forEach(r=>{if(R.dirty[r.item_id]===r) delete R.dirty[r.item_id];}); keep(); }
+          if(R.fin&&!Object.keys(R.dirty).length){ const {error}=await sb.from("attempts").update(R.fin).eq("id",R.attempt); if(error) throw error; R.fin=null; keep(); }
+        }while(again||Object.keys(R.dirty).length); return true;
+      })().catch(e=>{console.warn(e);return false;}).finally(()=>{busy=null;}); return busy; }
+  };
+  addEventListener("online",()=>api.flush()); return api;
+}
+
+/* ---------- сөздің осы сөйлемдегі аудармасы ----------
+   GLOSS: «тіркес немесе сөз» → орысша мағынасы (content/astar-N.json, gloss). Ең ұзын тіркес бірінші сәйкеседі, сондықтан
+   «құлағына ілмеді» бір бүтін болып аударылады. Тінтуір: жақындатқанда. Саусақ: мәтінде басқанда, батырма ішінде ұстап тұрғанда. */
+/* HIDE – қазір сұралып тұрған тіркестер: аудармасы жауап бергеннен кейін ғана ашылады (hide өрісі) */
+let GLOSS={}, HIDE=new Set(); const LOCK="Это спрашивают в задании. Перевод откроется после ответа.";
+function kk(s){
+  s=String(s); const T=[...s.matchAll(/[\p{L}\p{N}-]+/gu)].map(m=>({t:m[0].toLowerCase(),a:m.index,b:m.index+m[0].length})); let out="", pos=0;
+  for(let i=0;i<T.length;){ let n=Math.min(7,T.length-i), hit="", key="";
+    for(;n>0;n--){ let ok=true; for(let k=i;k<i+n-1;k++) if(s.slice(T[k].b,T[k+1].a)!==" "){ok=false;break;} if(!ok) continue;
+      key=T.slice(i,i+n).map(x=>x.t).join(" "); hit=GLOSS[key]||""; if(hit) break; }
+    if(!hit){ i++; continue; }
+    out+=esc(s.slice(pos,T[i].a))+`<span class="w" data-ru="${esc(HIDE.has(key)?LOCK:hit)}">${esc(s.slice(T[i].a,T[i+n-1].b))}</span>`; pos=T[i+n-1].b; i+=n; }
+  return out+esc(s.slice(pos));
+}
+(()=>{ const tip=document.createElement("div"); tip.id="tip"; tip.setAttribute("role","tooltip"); tip.hidden=true; document.body.append(tip);
+  let on=null, hold=null, eat=false;
+  const hide=()=>{ on&&on.classList.remove("on"); on=null; tip.hidden=true; };
+  const show=(w,x,y)=>{ hide(); on=w; w.classList.add("on"); tip.textContent=w.dataset.ru; tip.hidden=false;
+    const R=[...w.getClientRects()], r=R.find(q=>x>=q.left-2&&x<=q.right+2&&y>=q.top-2&&y<=q.bottom+2)||R[0], t=tip.getBoundingClientRect();
+    tip.style.left=Math.max(8,Math.min(innerWidth-t.width-8,r.left+r.width/2-t.width/2))+"px"; tip.style.top=(r.top-t.height-8<8?r.bottom+8:r.top-t.height-8)+"px"; };
+  const W=e=>e.target.closest&&e.target.closest(".w");
+  document.addEventListener("pointerover",e=>{ if(e.pointerType!=="mouse") return; const w=W(e); if(!w) hide(); else if(w!==on) show(w,e.clientX,e.clientY); });
+  document.documentElement.addEventListener("pointerleave",hide);
+  document.addEventListener("pointerdown",e=>{ eat=false; clearTimeout(hold); if(e.pointerType==="mouse") return; const w=W(e); hide(); if(w&&w.closest("button")) hold=setTimeout(()=>{eat=true;show(w,e.clientX,e.clientY);},380); });
+  for(const n of ["pointerup","pointercancel"]) document.addEventListener(n,()=>clearTimeout(hold));
+  document.addEventListener("contextmenu",e=>{ if(W(e)&&e.target.closest("button")) e.preventDefault(); });
+  document.addEventListener("click",e=>{ if(eat){ eat=false; e.preventDefault(); e.stopPropagation(); return; } const w=W(e); if(w&&!w.closest("button,summary")) show(w,e.clientX,e.clientY); else hide(); },true);
+  addEventListener("scroll",hide,true);
+})();
+
+/* Ереже: әр сұрақ – 10 ұпай. Дұрыс болса – оқушыға, қате болса – Шатасбайға. Соңында реванш: қате кеткен сұраққа дұрыс жауап берсе, 5 ұпайын қайтарып алады. */
+const L={"n": 3, "bank_id": "astar-3", "hw_bank_id": "astar-3-hw", "title": "Себебі неде?", "ru": "В чём причина?", "desc": "Три маленьких текста – одна история. Учимся находить причину.", "skills": {"S1": "Сөз мағынасы, синоним", "S3": "Грамматикалық мағына", "S5": "Ақпаратты табу", "S6": "Мәтінді түсіну", "S7": "Ойлану, бағалау"}, "steps": [{"type": "cover", "lead": "Сегодня два коротких текста расскажут одну историю с разных сторон. Третий соединит их.", "goals": ["Выучишь все слова двух текстов", "Научишься находить причину по словам «сондықтан» и «бірақ»", "Соберёшь одну историю из трёх текстов"], "note": "Сабақ 50–55 минут. Екі жаңа мәтін (әңгіме және хабарландыру), содан кейін жаңа сөзі жоқ үшінші мәтін. Мақсат – әр сөзді меңгерту және себеп пен салдарды тану."}, {"type": "read", "text": "t1", "name": "Текст 1 из 3", "tip": "Прочитай один раз целиком. Потом посмотри перевод незнакомых слов: наведи курсор, а на телефоне нажми на слово.", "note": "2 минут. Оқушы мәтінді дауыстап оқысын. Аудармасын әзірге сұрамаңыз."}, {"type": "drill", "text": "t1", "name": "Все слова текста", "lead": "Каждое слово встретится два раза: сначала с казахского, потом с русского. Ошибёшься – слово вернётся.", "note": "6–7 минут. Қате кеткен сөз қайта шығады, сондықтан соңына дейін жеткен оқушы әр сөзді таныған болады."}, {"type": "cloze", "text": "t1", "name": "Верни слова в текст", "lead": "Выбирай слово для выделенного места.", "sets": [["қыста", "кішкентай", "тоңып тұрды", "сондықтан", "жылы", "тез", "іздеді", "бірақ"], ["көшеден", "тауып алды", "үйге", "берді", "ұйықтап қалды", "қуанды", "иесін", "таппады"]], "note": "4 минут. Екі айналым. Мәтінге қарамай орындауға тырыссын."}, {"type": "build", "name": "Собери предложение", "lead": "Нажимай слова по порядку.", "items": [{"ru": "Дана нашла на улице маленькую кошку.", "pre": "Дана", "w": ["көшеден", "кішкентай", "мысық", "тауып алды"], "rules": [{"last": "тауып алды", "t": "«Тауып алды» (нашла) – действие. Оно стоит в самом конце."}, {"pair": ["кішкентай", "мысық"], "t": "«Кішкентай» отвечает на вопрос «какой?». Ставь его прямо перед словом «мысық»: кішкентай мысық – маленькая кошка."}, {"pair": ["мысық", "тауып алды"], "t": "Кого нашла? Мысық. Это слово стоит прямо перед действием: мысық тауып алды."}]}, {"ru": "Мама дала кошке тёплое молоко.", "w": ["анасы", "мысыққа", "жылы", "сүт", "берді"], "rules": [{"last": "берді", "t": "«Берді» (дала) – действие. Оно стоит в самом конце."}, {"pair": ["жылы", "сүт"], "t": "«Жылы» отвечает на вопрос «какое?». Ставь его прямо перед словом «сүт»: жылы сүт – тёплое молоко."}, {"pair": ["сүт", "берді"], "t": "Что дала? Сүт. Это слово стоит прямо перед действием: сүт берді."}]}, {"ru": "Дана искала хозяина кошки, но не нашла.", "pre": "Дана", "kk": "Дана мысықтың иесін іздеді, бірақ таппады.", "w": ["мысықтың", "иесін", "іздеді", "бірақ", "таппады"], "rules": [{"last": "таппады", "t": "Сначала искала, а потом не нашла. «Таппады» стоит в самом конце."}, {"pair": ["мысықтың", "иесін"], "t": "«Мысықтың иесін» – хозяина кошки. Сначала «мысықтың» (чьего?), сразу за ним «иесін» (хозяина)."}, {"pair": ["іздеді", "бірақ"], "t": "«Бірақ» (но) стоит между двумя действиями: іздеді, бірақ таппады."}]}], "note": "3 минут. «Бірақ» екі әрекеттің арасында тұратынына назар аудартыңыз."}, {"type": "ask", "texts": ["t1"], "name": "Пойми текст", "items": [{"id": "astar3-q1", "skill": "S5", "q": "Дана мысықты қайдан тауып алды?", "o": ["Үйден", "Көшеден", "Мектептен", "Ауылдан"], "a": 1, "ev": "Қыста Дана көшеден кішкентай мысық тауып алды.", "e": "Ответ стоит прямо в первом предложении.", "hide": ["көшеден"]}, {"id": "astar3-q2", "skill": "S6", "q": "Дана мысықты неге үйге алып келді?", "o": ["Мысық тоңып тұрды.", "Мысық ұйықтап қалды.", "Мысық сүт ішті.", "Анасы мысық іздеді."], "a": 0, "ev": "Мысық тоңып тұрды, сондықтан Дана оны үйге алып келді.", "e": "Найди слово «сондықтан» (поэтому). Причина стоит перед ним: кошка мёрзла.", "hide": []}, {"id": "astar3-q3", "skill": "S5", "q": "Мысық сүт ішіп, не істеді?", "o": ["Көшеге шықты.", "Иесін іздеді.", "Ұйықтап қалды.", "Үйге келді."], "a": 2, "ev": "Мысық сүт ішіп, тез ұйықтап қалды.", "e": "Сначала кошка выпила молоко, а потом быстро уснула.", "hide": ["ұйықтап қалды"]}, {"id": "astar3-q4", "skill": "S3", "q": "Дана мысықтың иесін тапты ма?", "o": ["Дана иесін тапты.", "Дана иесін іздемеді.", "Иесі үйге келді.", "Дана иесін таба алмады."], "a": 3, "ev": "Ол мысықтың иесін іздеді, бірақ таппады.", "e": "«Бірақ» (но) предупреждает: дальше будет не то, чего ждали. Искала, но не нашла.", "hide": ["таппады", "таба алмады"]}, {"id": "astar3-q5", "skill": "S7", "q": "Мәтінге қандай атау сай келеді?", "o": ["Дананың анасы", "Дана тапқан мысық", "Бір стақан сүт", "Қысқы демалыс"], "a": 1, "ev": "Қыста Дана көшеден кішкентай мысық тауып алды.", "e": "Весь текст рассказывает о кошке, которую нашла Дана. Мама и молоко – только мелочи.", "hide": []}], "note": "4 минут. Әр жауапты мәтіннен дәлелдетіңіз: «Қай сөйлемнен білдің?»"}, {"type": "quiz", "name": "Поэтому или но?", "lead": "Выбери слово: «сондықтан» показывает результат, «бірақ» – неожиданность.", "items": [{"q": "Дана тоңды, ____ үйге тез келді.", "o": ["сондықтан", "бірақ"], "a": 0, "e": "Замёрзла – поэтому быстро пришла домой. Это результат.", "hide": ["сондықтан", "бірақ"]}, {"q": "Анасы сүт берді, ____ мысық ішпеді.", "o": ["сондықтан", "бірақ"], "a": 1, "e": "Мама дала молоко, но кошка не стала пить. Этого не ждали.", "hide": ["сондықтан", "бірақ"]}, {"q": "Дана мысық тауып алды, ____ қуанды.", "o": ["бірақ", "сондықтан"], "a": 1, "e": "Нашла кошку – поэтому обрадовалась. Это результат.", "hide": ["сондықтан", "бірақ"]}, {"q": "Мысық тоңып тұрды, ____ үйге келмеді.", "o": ["бірақ", "сондықтан"], "a": 0, "e": "Кошка мёрзла, но домой не пришла. Этого не ждали.", "hide": ["сондықтан", "бірақ"]}], "note": "3 минут. Оқушыдан әр сөйлемді орысша айтып беруін сұраңыз: «поэтому» ме, «но» ма?"}, {"type": "say", "name": "Расскажи сам", "lead": "Скажи каждое предложение по-казахски вслух. Потом проверь себя.", "items": [["Зимой Дана нашла на улице маленькую кошку.", "Қыста Дана көшеден кішкентай мысық тауып алды."], ["Кошка мёрзла, поэтому Дана принесла её домой.", "Мысық тоңып тұрды, сондықтан Дана оны үйге алып келді."], ["Мама дала кошке тёплое молоко.", "Анасы мысыққа жылы сүт берді."], ["Кошка быстро уснула.", "Мысық тез ұйықтап қалды."], ["Дана искала хозяина кошки, но не нашла.", "Дана мысықтың иесін іздеді, бірақ таппады."]], "note": "3 минут. Мағынасы дұрыс болса, сөз тәртібі сәл өзгеше болғанын да қабылдаңыз."}, {"type": "read", "text": "t2", "name": "Текст 2 из 3", "tip": "Это объявление. Прочитай и найди: кто потерялся, когда и как выглядит.", "note": "2 минут. «Кім жоғалды? Қашан? Түсі қандай?» деп сұраңыз. Бірінші мәтінмен байланысын әзірге айтпаңыз, оқушы өзі байқасын."}, {"type": "drill", "text": "t2", "name": "Все слова текста", "lead": "Каждое слово встретится два раза. Ошибёшься – слово вернётся.", "note": "6–7 минут."}, {"type": "cloze", "text": "t2", "name": "Верни слова в текст", "lead": "Выбирай слово для выделенного места.", "sets": [["жоғалды", "жұма күні", "далаға", "ақ", "балықты", "сағындым", "маған"], ["кешке", "қайтып келмеді", "кішкентай", "қара", "жақсы көреді", "көрсеңіз", "хабарласыңыз"]], "note": "4 минут."}, {"type": "build", "name": "Собери предложение", "lead": "Нажимай слова по порядку.", "items": [{"ru": "В пятницу вечером моя кошка вышла на улицу.", "w": ["жұма күні", "кешке", "мысығым", "далаға", "шықты"], "rules": [{"last": "шықты", "t": "«Шықты» (вышла) – действие. Оно стоит в самом конце."}, {"pair": ["жұма күні", "кешке"], "t": "«Жұма күні кешке» – в пятницу вечером. Сначала день, сразу за ним часть дня."}, {"pair": ["далаға", "шықты"], "t": "Куда вышла? Далаға. Это слово стоит прямо перед действием: далаға шықты."}]}, {"ru": "Я очень соскучился по своей кошке.", "w": ["мен", "мысығымды", "қатты", "сағындым"], "rules": [{"last": "сағындым", "t": "«Сағындым» (соскучился) – действие. Оно стоит в самом конце."}, {"pair": ["қатты", "сағындым"], "t": "«Қатты» (очень) усиливает действие, поэтому стоит прямо перед ним: қатты сағындым."}, {"order": ["мен", "мысығымды"], "t": "Сначала скажи, кто соскучился: «мен» (я). Потом – по кому: «мысығымды»."}]}, {"ru": "Если увидите мою кошку, сообщите мне.", "kk": "Мысығымды көрсеңіз, маған хабарласыңыз.", "w": ["мысығымды", "көрсеңіз", "маған", "хабарласыңыз"], "rules": [{"last": "хабарласыңыз", "t": "«Хабарласыңыз» (сообщите) – главная просьба. Она стоит в самом конце."}, {"pair": ["мысығымды", "көрсеңіз"], "t": "По-русски «если» стоит в начале, а по-казахски «если» спрятано в окончании: көрсеңіз – если увидите. Перед ним скажи, кого: мысығымды."}, {"pair": ["маған", "хабарласыңыз"], "t": "Кому сообщить? Маған (мне). Это слово стоит прямо перед просьбой."}]}], "note": "3 минут. «Көрсеңіз» сөзіндегі «-се» жұрнағы орысша «если» дегенді беретінін көрсетіңіз."}, {"type": "ask", "texts": ["t2"], "name": "Пойми объявление", "items": [{"id": "astar3-q6", "skill": "S5", "q": "Мысық қашан жоғалды?", "o": ["Сенбі күні кешке", "Жұма күні таңертең", "Жұма күні кешке", "Сенбі күні таңертең"], "a": 2, "ev": "Жұма күні кешке мысығым далаға шығып, қайтып келмеді.", "e": "Проверь и день, и часть дня: в пятницу вечером.", "hide": ["жұма күні кешке", "жұма күні", "кешке", "сенбі күні", "таңертең"]}, {"id": "astar3-q7", "skill": "S5", "q": "Мияудың құйрығы қандай?", "o": ["Қара", "Ақ", "Ұзын", "Қысқа"], "a": 0, "ev": "Ол кішкентай, түсі ақ, құйрығы қара.", "e": "«Ақ» – ловушка: белая сама кошка, а хвост чёрный.", "hide": ["қара", "ақ", "ұзын", "қысқа"]}, {"id": "astar3-q8", "skill": "S6", "q": "Хабарландыруды кім жазды?", "o": ["Дананың көршісі", "Дананың анасы", "Мысықты тапқан адам", "Мысықтың иесі"], "a": 3, "ev": "Мысығым жоғалды!", "e": "«Мысығым» – моя кошка. Так может написать только хозяин. Его зовут Арман.", "hide": ["мысығым", "мысықтың иесі"]}, {"id": "astar3-q9", "skill": "S6", "q": "Арманға не керек?", "o": ["Жаңа мысық керек.", "Мысығын табу керек.", "Тек балық керек.", "Үлкен үй керек."], "a": 1, "ev": "Мысығымды көрсеңіз, маған хабарласыңыз.", "e": "Арман просит сообщить, если кто-то увидит кошку. Значит, он хочет её найти.", "hide": ["мысығымды көрсеңіз", "мысығын табу керек"]}, {"id": "astar3-q10", "skill": "S7", "q": "Қай мысық – Мияу?", "o": ["Кішкентай ақ мысық, құйрығы қара", "Үлкен ақ мысық, құйрығы қара", "Кішкентай қара мысық, құйрығы ақ", "Кішкентай ақ мысық, құйрығы ақ"], "a": 0, "ev": "Ол кішкентай, түсі ақ, құйрығы қара.", "e": "Проверь три признака: размер, цвет и хвост. Все три совпадают только в одном ответе.", "hide": []}], "note": "4 минут. Жетінші сұрақ – тұзақ: екі түс те мәтінде бар."}, {"type": "say", "name": "Расскажи сам", "lead": "Скажи каждое предложение по-казахски вслух. Потом проверь себя.", "items": [["Моя кошка потерялась.", "Мысығым жоғалды."], ["В пятницу вечером она вышла на улицу и не вернулась.", "Жұма күні кешке ол далаға шығып, қайтып келмеді."], ["Цвет белый, хвост чёрный.", "Түсі ақ, құйрығы қара."], ["Мияу любит рыбу.", "Мияу балықты жақсы көреді."], ["Если увидите мою кошку, сообщите мне.", "Мысығымды көрсеңіз, маған хабарласыңыз."]], "note": "3 минут."}, {"type": "read", "text": "t3", "name": "Текст 3 из 3", "tip": "Здесь почти все слова знакомые, изменились только окончания. Попробуй прочитать без перевода и понять, как связаны три текста.", "note": "2 минут. «Хабарландыру» сөзі екінші сабақта өткен. Оқушы мазмұнын орысша айтып берсін."}, {"type": "ask", "texts": ["t3", "t1", "t2"], "name": "Соедини три текста", "items": [{"id": "astar3-q11", "skill": "S6", "q": "Дана Арманға неге хабарласты?", "o": ["Дана балық іздеді.", "Мысық сүт ішпеді.", "Үйдегі мысық – Мияу.", "Арман Дананы іздеді."], "a": 2, "ev": "Үйдегі мысықтың да түсі ақ, құйрығы қара.", "e": "Дана сравнила кошку с объявлением: цвет и хвост совпали. Значит, это Мияу.", "hide": []}, {"id": "astar3-q12", "skill": "S6", "q": "Арман неге балық алып келді?", "o": ["Дана балық іздеді.", "Мияу балықты жақсы көреді.", "Анасы балық берді.", "Мияу сүт ішпейді."], "a": 1, "ev": "Мияу балықты жақсы көреді.", "e": "В третьем тексте причины нет. Она в объявлении: Мияу любит рыбу.", "hide": []}, {"id": "astar3-q13", "skill": "S5", "q": "Дана Мияуды қайдан тапты?", "o": ["Көшеден", "Арманның үйінен", "Мектептен", "Көршісінің үйінен"], "a": 0, "ev": "Қыста Дана көшеден кішкентай мысық тауып алды.", "e": "Ответ в первом тексте. Там кошка ещё без имени, но это и есть Мияу.", "hide": []}, {"id": "astar3-q14", "skill": "S7", "q": "Бірінші мәтінде Дана кімді таппады?", "o": ["Анасын", "Көршісін", "Мияуды", "Арманды"], "a": 3, "ev": "Ол мысықтың иесін іздеді, бірақ таппады.", "e": "Дана искала хозяина кошки. Из объявления мы узнали, что хозяин – Арман.", "hide": []}, {"id": "astar3-q15", "skill": "S7", "q": "Мәтін бойынша қайсысы дұрыс емес?", "o": ["Дана хабарландыру көрді.", "Мияу Дананың үйінде қалды.", "Арман мысығын көрді.", "Мысықтың түсі ақ."], "a": 1, "ev": "Кешке Мияу үйіне қайтып келді.", "e": "Мияу вернулась к себе домой, а не осталась у Даны.", "hide": ["қалды", "қайтып келді"]}], "note": "5 минут. Он екінші және он төртінші сұрақтың жауабы екі мәтінді салыстырғанда ғана шығады. PISA-да да осылай."}, {"type": "end", "name": "Итог", "rules": ["Увидел «сондықтан» (поэтому) – причина стоит перед ним.", "Увидел «бірақ» (но) – дальше будет неожиданность.", "Один и тот же герой может быть в разных текстах. Сравнивай приметы."], "note": "2 минут. Төменде оқушы қателескен сөздер тізімі шығады. Келесі сабақты сол сөздерді қайталаудан бастаңыз."}], "texts": {"t1": {"title": "1-мәтін", "ru": "Текст 1", "body": ["Қыста Дана көшеден кішкентай мысық тауып алды. Мысық тоңып тұрды, сондықтан Дана оны үйге алып келді. Анасы мысыққа жылы сүт берді. Мысық сүт ішіп, тез ұйықтап қалды. Дана қуанды. Ол мысықтың иесін іздеді, бірақ таппады."], "words": [["қыста", "зимой"], ["көшеден", "на улице, с улицы"], ["кішкентай", "маленький"], ["мысық", "кошка"], ["тауып алды", "нашёл, нашла"], ["тоңып тұрды", "мёрзла"], ["сондықтан", "поэтому"], ["оны", "её, его"], ["үйге", "домой"], ["алып келді", "принёс, принесла"], ["анасы", "мама (его, её)"], ["жылы", "тёплый"], ["сүт", "молоко"], ["берді", "дал, дала"], ["ішіп", "выпив"], ["тез", "быстро"], ["ұйықтап қалды", "уснула"], ["қуанды", "обрадовался, обрадовалась"], ["ол", "он, она"], ["иесін", "хозяина"], ["іздеді", "искал, искала"], ["бірақ", "но"], ["таппады", "не нашёл, не нашла"]]}, "t2": {"title": "2-мәтін", "ru": "Текст 2", "body": ["Мысығым жоғалды!", "Жұма күні кешке мысығым далаға шығып, қайтып келмеді. Аты – Мияу. Ол кішкентай, түсі ақ, құйрығы қара. Мияу балықты жақсы көреді. Мен оны қатты сағындым. Мысығымды көрсеңіз, маған хабарласыңыз.", "Арман, 5-үй"], "words": [["мысығым", "моя кошка"], ["жоғалды", "потерялась"], ["жұма күні", "в пятницу"], ["кешке", "вечером"], ["далаға шығып", "выйдя на улицу"], ["қайтып келмеді", "не вернулась"], ["аты", "её имя, кличка"], ["ол кішкентай", "она маленькая"], ["түсі", "её цвет"], ["ақ", "белый"], ["құйрығы", "её хвост"], ["қара", "чёрный"], ["балықты", "рыбу"], ["жақсы көреді", "любит"], ["мен", "я"], ["оны", "её, его"], ["қатты", "сильно, очень"], ["сағындым", "соскучился"], ["көрсеңіз", "если увидите"], ["маған", "мне"], ["хабарласыңыз", "сообщите"], ["5-үй", "дом 5"]]}, "t3": {"title": "3-мәтін", "ru": "Текст 3", "body": ["Дана көшеден хабарландыру көрді. Үйдегі мысықтың да түсі ақ, құйрығы қара. Сондықтан Дана Арманға хабарласты. Арман Мияуға балық алып келді. Ол мысығын көріп, қатты қуанды. Кешке Мияу үйіне қайтып келді."]}}, "hw": {"rounds": [{"type": "odd", "title": "Найди лишнее", "intro": "Три слова подходят друг другу, одно чужое. Найди его.", "items": [{"id": "astar3h-1", "skill": "S1", "q": "Что лишнее?", "o": ["анасы", "иесі", "көше", "көршісі"], "a": 2, "e": "Мама, хозяин, сосед – это люди. А көше – улица.", "hide": ["анасы", "иесі", "көше", "көршісі"]}, {"id": "astar3h-2", "skill": "S1", "q": "Что лишнее?", "o": ["қыста", "кешке", "жұма күні", "жылы"], "a": 3, "e": "Зимой, вечером, в пятницу – это время. А жылы – тёплый.", "hide": ["қыста", "кешке", "жұма күні", "жылы"]}, {"id": "astar3h-3", "skill": "S1", "q": "Что лишнее?", "o": ["тез", "ақ", "қара", "кішкентай"], "a": 0, "e": "Белый, чёрный, маленький – так можно описать кошку. А тез – быстро.", "hide": ["тез", "ақ", "қара", "кішкентай"]}]}, {"type": "pick", "title": "Раскрой смысл", "intro": "Прочитай предложение и найди вывод, который из него следует.", "items": [{"id": "astar3h-4", "skill": "S6", "s": "Мысығым далаға шығып, қайтып келмеді.", "q": "Бұл нені білдіреді?", "o": ["Мысығым үйде ұйықтап қалды.", "Мысығым жоғалды.", "Мысығым далаға шықпады.", "Мысығым үйге тез келді."], "a": 1, "e": "Вышла и не вернулась – значит, потерялась.", "hide": ["қайтып келмеді", "жоғалды"]}, {"id": "astar3h-5", "skill": "S6", "s": "Дана қатты тоңды, сондықтан үйге тез келді.", "q": "Дана неге үйге тез келді?", "o": ["Ол тоңды.", "Ол ұйықтап қалды.", "Ол мысық тауып алды.", "Ол балық алып келді."], "a": 0, "e": "Причина стоит перед словом «сондықтан»: Дана замёрзла.", "hide": ["тоңды"]}, {"id": "astar3h-6", "skill": "S3", "s": "Мияу балықты да, сүтті де жақсы көреді.", "q": "Бұл нені білдіреді?", "o": ["Мияу тек балықты жақсы көреді.", "Мияу тек сүтті жақсы көреді.", "Мияу сүт ішпейді.", "Мияу сүтті де жақсы көреді."], "a": 3, "e": "Да/де – и, тоже. Мияу любит и рыбу, и молоко.", "hide": ["балықты да", "сүтті де"]}]}, {"type": "same", "title": "Смысл один?", "intro": "Сравни два предложения. Смотри не на слова, а на смысл.", "items": [{"id": "astar3h-7", "skill": "S6", "pair": ["Дана мысықтың иесін таппады.", "Дана мысықты таппады."], "o": ["Смысл один", "Смысл разный"], "a": 1, "e": "Не нашла хозяина кошки и не нашла кошку – это разные вещи.", "hide": ["мысықтың иесін"]}, {"id": "astar3h-8", "skill": "S3", "pair": ["Мияу – Арманның мысығы.", "Мияудың иесі – Арман."], "o": ["Смысл один", "Смысл разный"], "a": 0, "e": "Мияу – кошка Армана, значит, Арман – её хозяин. Смысл один.", "hide": ["иесі"]}, {"id": "astar3h-9", "skill": "S3", "pair": ["Мысығымды көрсеңіз, маған хабарласыңыз.", "Мен мысығымды көрдім."], "o": ["Смысл один", "Смысл разный"], "a": 1, "e": "Көрсеңіз – если увидите (ещё не видели). Көрдім – я увидел.", "hide": ["мысығымды көрсеңіз", "көрдім"]}]}, {"type": "gap", "title": "Вставь слово", "intro": "Выбери слово, которое подходит по смыслу.", "items": [{"id": "astar3h-10", "skill": "S3", "q": "Мияу жоғалды, ____ Арман хабарландыру жазды.", "o": ["қатты", "бірақ", "сондықтан", "жақсы"], "a": 2, "e": "Кошка потерялась – поэтому Арман написал объявление.", "hide": ["қатты", "бірақ", "сондықтан", "жақсы"]}, {"id": "astar3h-11", "skill": "S3", "q": "Арман мысығын іздеді, ____ таппады.", "o": ["бірақ", "сондықтан", "қатты", "жылы"], "a": 0, "e": "Искал, но не нашёл. Нужно «бірақ» (но).", "hide": ["бірақ", "сондықтан", "қатты", "жылы"]}, {"id": "astar3h-12", "skill": "S1", "q": "Мен мысығымды қатты ____.", "o": ["шықты", "жоғалды", "ішті", "сағындым"], "a": 3, "e": "Қатты сағындым – очень соскучился.", "hide": ["шықты", "жоғалды", "ішті", "сағындым"]}]}, {"type": "pick", "title": "Решающий текст", "intro": "Короткий текст и 3 вопроса. Все слова ты уже знаешь.", "text": ["Қыста Арманның анасы үйге балық алып келді. Кешке балық жоғалды. Арман балықты іздеді, бірақ таппады. Анасы Мияуға сүт берді, бірақ Мияу ішпеді. Ол тез ұйықтап қалды."], "items": [{"id": "astar3h-13", "skill": "S5", "q": "Балықты кім алып келді?", "o": ["Арман", "Арманның анасы", "Дана", "Мияу"], "a": 1, "e": "Рыбу принесла мама Армана.", "hide": []}, {"id": "astar3h-14", "skill": "S6", "q": "Балықты кім алды?", "o": ["Арман", "Дана", "Мияу", "Анасы"], "a": 2, "e": "Прямого ответа нет, но есть подсказки: Мияу любит рыбу, а молоко пить не стала. Она уже сыта!", "hide": []}, {"id": "astar3h-15", "skill": "S5", "q": "Қайсысы дұрыс?", "o": ["Арман балықты тапты.", "Мияу сүт ішті.", "Мияу балықты іздеді.", "Арман балықты таппады."], "a": 3, "e": "Искал, но не нашёл: іздеді, бірақ таппады.", "hide": ["таппады", "тапты"]}]}], "after": "Расскажи дома по-казахски, как Мияу вернулась домой: 5 предложений. Используй слова «сондықтан» и «бірақ»."}, "gloss": {"қыста": "зимой", "көшеден": "на улице, с улицы", "кішкентай": "маленький", "мысық": "кошка", "тауып алды": "нашёл, нашла", "тоңып тұрды": "мёрзла", "сондықтан": "поэтому", "оны": "её, его", "үйге": "домой", "алып келді": "принёс, принесла", "анасы": "мама (его, её)", "жылы": "тёплый", "сүт": "молоко", "берді": "дал, дала", "ішіп": "выпив", "тез": "быстро", "ұйықтап қалды": "уснула", "қуанды": "обрадовался, обрадовалась", "ол": "он, она", "иесін": "хозяина", "іздеді": "искал, искала", "бірақ": "но", "таппады": "не нашёл, не нашла", "мысығым": "моя кошка", "жоғалды": "потерялась", "жұма күні": "в пятницу", "кешке": "вечером", "далаға шығып": "выйдя на улицу", "қайтып келмеді": "не вернулась", "аты": "её имя, кличка", "ол кішкентай": "она маленькая", "түсі": "её цвет", "ақ": "белый", "құйрығы": "её хвост", "қара": "чёрный", "балықты": "рыбу", "жақсы көреді": "любит", "мен": "я", "қатты": "сильно, очень", "сағындым": "соскучился", "көрсеңіз": "если увидите", "маған": "мне", "хабарласыңыз": "сообщите", "5-үй": "дом 5", "себебі неде": "в чём причина?", "дана": "Дана (имя)", "арман": "Арман (имя)", "мияу": "Мияу (кличка)", "мысыққа": "кошке", "мысықты": "кошку", "мысықтың": "кошки, у кошки", "мысықтың иесін": "хозяина кошки", "мысықтың иесі": "хозяин кошки", "мысықтың да": "и у кошки тоже", "мысығымды": "мою кошку", "мысығымды көрсеңіз": "если увидите мою кошку", "мысығын": "свою кошку", "мысығы": "его кошка", "мысық тауып алды": "нашла кошку", "мысық іздеді": "искала кошку", "сүт ішіп": "выпив молоко", "сүт берді": "дала молоко", "сүт ішті": "выпила молоко", "сүт ішпеді": "не стала пить молоко", "сүт ішпейді": "не пьёт молоко", "сүтті": "молоко", "сүтті де": "и молоко тоже", "балықты да": "и рыбу", "балық": "рыба, рыбу", "балық іздеді": "искал(а) рыбу", "балық берді": "дала рыбу", "балық алып келді": "принёс(-ла) рыбу", "қайдан тауып алды": "где нашла?", "қайдан тапты": "где нашла?", "үйден": "дома, из дома", "мектептен": "в школе, из школы", "ауылдан": "в ауле, из аула", "неге": "почему?", "неге үйге алып келді": "почему принесла домой?", "неге хабарласты": "почему связалась?", "неге балық алып келді": "почему принёс рыбу?", "неге үйге тез келді": "почему быстро пришла домой?", "не істеді": "что сделала?", "көшеге шықты": "вышла на улицу", "көше": "улица", "үйге келді": "пришла домой", "үйге тез келді": "быстро пришла домой", "үйге келмеді": "не пришла домой", "тапты ма": "нашла ли?", "тапты": "нашёл, нашла", "іздемеді": "не искала", "иесі": "хозяин", "таба алмады": "не смогла найти", "мәтінге": "тексту", "қандай атау сай келеді": "какое название подходит?", "дананың анасы": "мама Даны", "дана тапқан мысық": "кошка, которую нашла Дана", "бір стақан сүт": "стакан молока", "қысқы демалыс": "зимние каникулы", "тоңды": "замёрзла", "ішпеді": "не стала пить", "ішті": "выпила", "шықты": "вышла", "шықпады": "не вышла", "далаға": "на улицу", "далаға шықпады": "не вышла на улицу", "далаға шықты": "вышла на улицу", "қашан жоғалды": "когда потерялась?", "сенбі күні": "в субботу", "таңертең": "утром", "мияудың": "у Мияу", "мияуға": "для Мияу, Мияу (кому?)", "мияуды": "Мияу (кого?)", "қандай": "какой?", "ұзын": "длинный", "қысқа": "короткий", "хабарландыруды": "объявление", "хабарландыру": "объявление", "хабарландыру көрді": "увидела объявление", "хабарландыру жазды": "написал объявление", "кім жазды": "кто написал?", "дананың": "Даны, у Даны", "дананы": "Дану", "көршісі": "сосед, соседка", "мысықты тапқан адам": "человек, который нашёл кошку", "арманға": "Арману", "арманды": "Армана", "арманның": "Армана (чей?)", "арманның анасы": "мама Армана", "арманның үйінен": "в доме Армана", "не керек": "что нужно?", "жаңа мысық керек": "нужна новая кошка", "мысығын табу керек": "нужно найти свою кошку", "тек": "только", "балық керек": "нужна рыба", "үлкен үй керек": "нужен большой дом", "қай мысық": "какая кошка?", "кішкентай ақ мысық": "маленькая белая кошка", "үлкен ақ мысық": "большая белая кошка", "кішкентай қара мысық": "маленькая чёрная кошка", "үйдегі": "который дома", "хабарласты": "связалась", "арманға хабарласты": "связалась с Арманом", "көріп": "увидев", "көрді": "увидел, увидела", "көрдім": "я увидел", "қатты қуанды": "очень обрадовался", "қатты тоңды": "сильно замёрзла", "қатты сағындым": "очень соскучился", "үйіне": "к себе домой", "қайтып келді": "вернулась", "көршісінің үйінен": "в доме соседа", "бірінші мәтінде": "в первом тексте", "кімді таппады": "кого не нашла?", "анасын": "маму", "көршісін": "соседа", "мәтін бойынша": "по тексту", "қайсысы дұрыс емес": "что неверно?", "қайсысы дұрыс": "что верно?", "үйінде": "в доме", "қалды": "осталась", "бұл нені білдіреді": "что это значит?", "үйде": "дома", "кім алып келді": "кто принёс?", "кім алды": "кто взял?", "жақсы": "хорошо", "жұма күні кешке": "в пятницу вечером"}}, _g=GLOSS=L.gloss||{}, H=L.hw, R=H.rounds, ALL=R.flatMap((r,ri)=>r.items.map(it=>({r,ri,it}))), TOTAL=ALL.length, P=10, BACK=5, LET="ABCD";
+const app=$("#app"), next=$("#next"), rec=recorder(L.hw_bank_id);
+const WIN=["Эх, не удалось тебя запутать!","Жаль, подвох раскрыт!","Ой, мои нитки распутываются!","На этот раз ты сильнее."], LOSE=["Хе-хе, очки мои!","Запутал я тебя!","Спасибо, твои очки мне пригодятся.","Моя ловушка сработала!"];
+let S; const KEY=()=>`${L.hw_bank_id}:${USER?USER.id:"guest"}`, fresh=()=>({ph:"start",i:0,my:0,his:0,first:0,miss:[],ri:0,a:null,best:null}), save=()=>store.set(KEY(),S);
+const loops=()=>5+Math.round(S.his/(TOTAL*P)*9);
+function board(mood){ $("#duel").hidden=S.ph==="start"||S.ph==="end"; $("#nm").textContent=NAME||"Ты"; $("#my").textContent=S.my; $("#his").textContent=S.his;
+  const x=50+(S.my-S.his)/(TOTAL*P)*46; $("#rk").style.left=x+"%"; $("#rl").style.width=`calc(${x}% + 26px)`; $("#rr").style.width=`calc(${100-x}% + 26px)`; $("#rk").innerHTML=knot(mood||"sly",loops());
+  $("#bar").style.width=Math.round(100*(S.ph==="start"?0:S.ph==="task"||S.ph==="intro"?S.i/TOTAL:1))+"%"; }
+const cur=()=>S.ph==="rev"?ALL[S.miss[S.ri]]:ALL[S.i];
+function qHTML({r,it},a){ const d=a!=null, c=i=>d?(i===it.a?"right":i===a?"wrong":""):"";
+  const two=r.type==="same"||r.type==="odd", lab=!two;
+  return `${r.text?`<div class="card text" style="margin-bottom:18px">${r.text.map(t=>`<p>${kk(t)}</p>`).join("")}</div>`:""}${it.pair?`<div class="pair">${it.pair.map(p=>`<p>${kk(p)}</p>`).join("")}</div>`:""}${it.s?`<p class="sent">${kk(it.s)}</p>`:""}${it.q?`<p class="q">${kk(it.q).replace("____",`<span class="gap">${d?kk(it.o[it.a]):"?"}</span>`)}</p>`:""}
+  <div class="opts ${two?"two":""}">${it.o.map((o,i)=>`<button class="opt ${c(i)}" type="button" data-i="${i}" aria-disabled="${d}">${lab?`<b>${LET[i]}</b>`:""}<span>${kk(o)}</span></button>`).join("")}</div>`; }
+const V={
+ start(){ next.textContent="Начать соревнование";
+  return `<div class="center"><div class="bigk">${knot("sly",9)}</div><h1>Соревнование с Шатасбаем</h1></div><p class="lead">Я – Шатасбай. Обожаю путать смысл слов. Ошибёшься – твои очки мои!</p>
+  <ul class="goals"><li>${TOTAL} вопросов, каждый по ${P} очков</li><li>Верный ответ – очки остаются у тебя</li><li>Ошибка – очки уходят Шатасбаю</li><li>Не знаешь слово? Наведи на него курсор, а на телефоне удерживай палец</li></ul>
+  ${USER?`<p class="saved ok">${NAME?esc(NAME)+", у":"У"}читель увидит твой результат.</p>`:`<p class="saved">Без входа в аккаунт учитель не увидит результат. <button class="link" type="button" data-login>Войти</button></p>`}`; },
+ intro(){ const {r,ri}=ALL[S.i]; next.textContent="Начать"; return `<p class="muted">Раунд ${ri+1} из ${R.length}</p><h1>${esc(r.title)}</h1><p class="lead">${esc(r.intro)}</p>`; },
+ task(){ return task(`${esc(cur().r.title)} · ${S.i+1} / ${TOTAL}`); },
+ revIntro(){ next.textContent="Начать реванш"; return `<div class="center"><div class="bigk">${knot("sly",loops())}</div><h1>Реванш</h1></div><p class="lead">Шатасбай забрал очки за ошибки. Вопросов для реванша: ${S.miss.length}. За каждый верный ответ вернёшь ${BACK} очков.</p>`; },
+ rev(){ return task(`Реванш · ${S.ri+1} / ${S.miss.length}`); },
+ end(){ next.textContent="Сыграть ещё раз"; const w=S.my>S.his, t=S.my===S.his;
+  return `<div class="center"><div class="bigk">${knot(w?"sad":t?"sly":"joy",loops())}</div><h1>${w?"Победа!":t?"Ничья":"На этот раз победил Шатасбай"}</h1><div class="final"><div class="me">${esc(NAME||"Ты")}<b>${S.my}</b></div><span></span><div class="he">Шатасбай<b>${S.his}</b></div></div></div>
+  <p class="lead">${w?(S.first===TOTAL?"Ни одного очка Шатасбаю! Он полностью распутан.":"Нитки Шатасбая распутываются. Посмотри свои ошибки ещё раз."):"Посмотри свои ошибки и сыграй ещё раз. Теперь ты знаешь его ловушки."}</p>
+  <p class="saved" id="saved">${USER?"Сохраняем результат…":`Результат сохранён только на этом устройстве.`}</p>
+  <div class="card"><b>Устное задание</b><p style="margin:4px 0 0">${esc(H.after)}</p></div>
+  ${S.miss.length?`<h2 style="margin-top:26px">Повтори эти вопросы</h2><div class="stack">${S.miss.map(k=>{const it=ALL[k].it;return `<div class="card">${it.pair?it.pair.map(kk).join("<br>"):kk(it.s||it.q).replace("____","…")}<p style="margin:6px 0 0"><b>${kk(it.o[it.a])}</b></p><p class="muted" style="margin:0">${esc(it.e)}</p></div>`}).join("")}</div>`:""}`; }
+};
+function task(head){ const c=cur(), d=S.a!=null, ok=d&&S.a===c.it.a, rv=S.ph==="rev"; next.hidden=!d; next.textContent="Дальше";
+  return `<p class="muted">${head}</p>${qHTML(c,S.a)}${d?`<div class="fb ${ok?"ok":"no"}" role="status"><h3>${ok?(rv?`${BACK} очков вернулись к тебе!`:`Верно! ${P} очков у тебя`):(rv?"Очки остались у Шатасбая":`${P} очков ушли Шатасбаю`)}</h3><p>${esc(c.it.e)}</p></div><div class="foe"><div>${knot(ok?"sad":"joy",loops())}</div><p>${esc(S.say||"")}</p></div>`:""}`; }
+/* сұрақ жауапсыз тұрғанда тіркесі жабық; мәтіні ортақ кезеңде алдағы сұрақтардікі де жабық */
+function locked(){ if(S.ph!=="task"&&S.ph!=="rev") return []; const c=cur(), out=S.a==null?[...(c.it.hide||[])]:[];
+  if(S.ph==="task"&&c.r.text) ALL.slice(S.i+1).filter(z=>z.r===c.r).forEach(z=>out.push(...(z.it.hide||[]))); return out; }
+function render(top){ next.hidden=false; HIDE=new Set(locked()); const h=V[S.ph](); app.innerHTML=h; const c=(S.ph==="task"||S.ph==="rev")&&S.a!=null; board(c?(S.a===cur().it.a?"sad":"joy"):"sly"); save(); if(top) scrollTo(0,0);
+  if(S.ph==="end"&&USER) rec.flush().then(ok=>{const el=$("#saved");if(el){el.className="saved"+(ok?" ok":"");el.textContent=ok?"Результат сохранён. Учитель его увидит.":"Результат сохранится, когда появится интернет.";}}); }
+function fly(btn,ok,n){ if(matchMedia("(prefers-reduced-motion:reduce)").matches) return; const a=btn.getBoundingClientRect(), b=$(ok?"#my":"#his").getBoundingClientRect(), f=document.createElement("span"); f.className="fly"; f.textContent="+"+n; f.style.cssText=`left:${a.left+a.width/2}px;top:${a.top}px;color:var(${ok?"--accent":"--yarn"});--dx:${b.left-a.left-a.width/2}px;--dy:${b.top-a.top}px`; document.body.append(f); setTimeout(()=>f.remove(),900); }
+app.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.login!=null) return openAuth("login",()=>{S=store.get(KEY())||fresh();render(true);});
+  if(b.dataset.i==null||S.a!=null) return; const c=cur(), i=+b.dataset.i, ok=i===c.it.a, rv=S.ph==="rev"; S.a=i; S.say=pick(ok?WIN:LOSE);
+  if(rv){ if(ok){S.my+=BACK;S.his-=BACK;} }
+  else { if(ok){S.my+=P;S.first++;}else{S.his+=P;S.miss.push(S.i);} rec.add({item_id:c.it.id,skill:c.it.skill,tries:ok?[]:[LET[i]],status:ok?"ok":"revealed",first_correct:ok}); }
+  if(ok||!rv) fly(b,ok,rv?BACK:P); render(); $(".foe").scrollIntoView({block:"nearest",behavior:"smooth"}); });
+next.onclick=()=>{ if(S.ph==="start") S.ph="intro";
+  else if(S.ph==="intro") S.ph="task";
+  else if(S.ph==="task"){ S.a=null; S.i++; if(S.i>=TOTAL){ rec.finish(S.first,TOTAL); S.ph=S.miss.length?"revIntro":"end"; } else if(ALL[S.i].ri!==ALL[S.i-1].ri) S.ph="intro"; }
+  else if(S.ph==="revIntro"){ S.ph="rev"; S.ri=0; }
+  else if(S.ph==="rev"){ S.a=null; S.ri++; if(S.ri>=S.miss.length) S.ph="end"; }
+  else { const b=S.best; rec.reset(); S=fresh(); S.best=b; S.ph="intro"; }
+  if(S.ph==="end") S.best=Math.max(S.best||0,S.my); render(true); };
+(async()=>{ await connect(); S=store.get(KEY())||fresh(); render(); rec.flush(); })();
+})();
+</script>
+</body>
+</html>
