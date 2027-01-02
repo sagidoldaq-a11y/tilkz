@@ -189,3 +189,38 @@ rocks.webp    https://www.pexels.com/photo/40175321/
 body.webp     https://www.pexels.com/photo/4033662/
 sticker.webp  https://www.pexels.com/photo/3660441/
 pred.webp     30239303 + 3660441 (екі фото қатар қойылған)
+
+18-сабақ «Нан қайдан келеді?» (img/oqy/18/)
+ear.webp      https://www.pexels.com/photo/32483470/
+mill.webp     https://www.pexels.com/photo/19085363/
+dough.webp    https://www.pexels.com/photo/30926952/
+combine.webp  https://www.pexels.com/photo/33091824/
+pred.webp     https://www.pexels.com/photo/33866865/
+field.webp    https://www.pexels.com/photo/17075355/
+flour.webp    https://www.pexels.com/photo/5441094/
+knead.webp    https://www.pexels.com/photo/33593099/
+oven.webp     https://www.pexels.com/photo/11952100/
+sticker.webp  https://www.pexels.com/photo/4268507/
+
+19-сабақ «Сынған құмыра» (img/oqy/19/)
+vase.webp     https://www.pexels.com/photo/8767273/
+shard.webp    https://www.pexels.com/photo/6685535/
+glue.webp     https://www.pexels.com/photo/6685533/
+regret.webp   https://www.pexels.com/photo/7302870/
+pred.webp     https://www.pexels.com/photo/32481792/
+ball.webp     https://www.pexels.com/photo/29803795/
+hug.webp      https://www.pexels.com/photo/6210257/
+fix.webp      https://www.pexels.com/photo/6685536/
+sticker.webp  https://www.pexels.com/photo/8767273/
+
+20-сабақ «Құстарға жемсауыт жасайық» (img/oqy/20/)
+feeder.webp   https://www.pexels.com/photo/34883755/
+seed.webp     https://www.pexels.com/photo/33971787/
+tit.webp      https://www.pexels.com/photo/6702238/
+endure.webp   https://www.pexels.com/photo/35522767/
+pred.webp     https://www.pexels.com/photo/35534638/
+bottle.webp   https://www.pexels.com/photo/5719820/
+cut.webp      https://www.pexels.com/photo/8535167/
+fill.webp     https://www.pexels.com/photo/28552092/
+hang.webp     https://www.pexels.com/photo/6386235/
+sticker.webp  https://www.pexels.com/photo/37521792/
