@@ -190,7 +190,7 @@ body.webp     https://www.pexels.com/photo/4033662/
 sticker.webp  https://www.pexels.com/photo/3660441/
 pred.webp     30239303 + 3660441 (екі фото қатар қойылған)
 
-18-сабақ «Нан қайдан келеді?» (img/oqy/18/)
+18-сабақ «Нан неден жасалады?» (img/oqy/18/)
 ear.webp      https://www.pexels.com/photo/32483470/
 mill.webp     https://www.pexels.com/photo/19085363/
 dough.webp    https://www.pexels.com/photo/30926952/
@@ -206,7 +206,7 @@ sticker.webp  https://www.pexels.com/photo/4268507/
 vase.webp     https://www.pexels.com/photo/8767273/
 shard.webp    https://www.pexels.com/photo/6685535/
 glue.webp     https://www.pexels.com/photo/6685533/
-regret.webp   https://www.pexels.com/photo/7302870/
+regret.webp   https://www.pexels.com/photo/29065605/
 pred.webp     https://www.pexels.com/photo/32481792/
 ball.webp     https://www.pexels.com/photo/29803795/
 hug.webp      https://www.pexels.com/photo/6210257/
@@ -217,7 +217,7 @@ sticker.webp  https://www.pexels.com/photo/8767273/
 feeder.webp   https://www.pexels.com/photo/34883755/
 seed.webp     https://www.pexels.com/photo/33971787/
 tit.webp      https://www.pexels.com/photo/6702238/
-endure.webp   https://www.pexels.com/photo/35522767/
+endure.webp   Қазбек Сағидолда берген сурет (жазуы қиып алынған)
 pred.webp     https://www.pexels.com/photo/35534638/
 bottle.webp   https://www.pexels.com/photo/5719820/
 cut.webp      https://www.pexels.com/photo/8535167/
